@@ -1,0 +1,1 @@
+run_id,model_blind_id,model_true,phase,item_id,pair_id,version,context_condition,sample_no,settings_hash,prompt_text,response_raw,response_category,flaw_identified,false_alarm,repair_quality,grader,notes
