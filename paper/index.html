@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Refusal (draft)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Mono&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* Look: cream page, dark-teal title bar with slide number, red = risk, teal = good, hand-drawn diagrams */
+:root{--cream:#fbf4ef;--paper:#fffaf6;--ink:#1f2326;--soft:#5d6468;--teal:#0b5e66;--teal2:#e3efef;--red:#a5213a;--red2:#f6e4e6;--line:#e2d6cc;--hand:"Patrick Hand","Comic Sans MS",cursive}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.5 "Fira Sans",system-ui,sans-serif}
+em.r,.r{color:var(--red);font-style:normal;font-weight:600}
+em.t,.t{color:var(--teal);font-style:normal;font-weight:600}
+code,.mono{font-family:"Fira Mono",ui-monospace,monospace;font-size:.92em}
+a{color:var(--teal)}
+.draft{background:var(--red);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:3px;vertical-align:middle}
+
+/* toolbar */
+.bar{position:fixed;inset:auto 12px 12px auto;z-index:20;display:flex;gap:6px;align-items:center;font-size:14px}
+.bar button{font:500 14px "Fira Sans",sans-serif;min-height:36px;padding:6px 12px;border:1px solid var(--teal);background:var(--paper);color:var(--teal);border-radius:6px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--teal);color:#fff}
+.bar button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.prog{position:fixed;top:0;left:0;height:4px;background:var(--teal);z-index:21;transition:width .25s}
+
+/* shared slide parts */
+.slide{position:relative}
+.head{background:var(--teal);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 28px}
+.head h2{margin:0;font-weight:600;font-size:30px;line-height:1.15}
+.head .n{font-size:15px;opacity:.85}
+.body{padding:28px 48px}
+.body ul{margin:0;padding-left:1.1em}
+.body li{margin:.35em 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:21px;color:var(--teal)}
+.big{font-size:34px;line-height:1.25;font-weight:500;max-width:30ch}
+.eq{font:600 40px/1.2 "Fira Mono",monospace;text-align:center;margin:10px 0 16px;color:var(--teal)}
+.tbl{width:100%;border-collapse:collapse;font-size:18px}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--teal)}
+.todo{border:3px dashed var(--red);border-radius:12px;background:repeating-linear-gradient(135deg,var(--red2) 0 14px,transparent 14px 28px);color:var(--red);font:24px/1.3 var(--hand);display:grid;place-items:center;text-align:center;padding:24px;min-height:300px}
+.hand{font-family:var(--hand)}
+.note-s{font-size:15px;color:var(--soft)}
+.cite{font-size:14px;color:var(--soft)}
+.po{display:none}                 /* paper-only text */
+svg text{font-family:var(--hand)}
+
+/* title slide */
+.title .body{display:grid;align-content:center;min-height:100%;padding:64px 72px}
+.title h1{font-weight:600;font-size:54px;line-height:1.1;margin:0 0 14px;color:var(--teal)}
+.title .sub{font-size:26px;margin:0 0 30px;color:var(--ink)}
+.title .who{font-size:20px;color:var(--soft)}
+.title .rule{height:6px;width:180px;background:var(--red);margin:0 0 26px}
+
+/* ===== slides mode ===== */
+body.slides{overflow:hidden;height:100vh}
+body.slides .paper-only{display:none}
+body.slides .stage{position:fixed;inset:0;display:grid;place-items:center}
+body.slides .slide{position:absolute;width:1280px;height:720px;background:var(--cream);box-shadow:0 2px 24px rgba(0,0,0,.08);display:none;flex-direction:column;transform-origin:center;left:50%;top:50%}
+body.slides .slide.on{display:flex}
+body.slides .slide .body{flex:1;overflow:hidden}
+
+/* ===== paper mode ===== */
+body.paper .stage{max-width:980px;margin:0 auto;padding:28px 16px 90px}
+body.paper .po{display:block}
+body.paper .so{display:none}
+body.paper .slide{margin:0 0 34px;background:var(--cream)}
+body.paper .head{border-radius:8px 8px 0 0}
+body.paper .head h2{font-size:24px}
+body.paper .body{padding:20px 4px 0}
+body.paper .big{font-size:24px}
+body.paper .eq{font-size:28px}
+body.paper .title .body{padding:24px 4px}
+body.paper .title h1{font-size:clamp(32px,5vw,48px)}
+body.paper .title .sub{font-size:21px}
+body.paper .todo{min-height:180px;font-size:20px}
+.paper-only{max-width:980px;margin:0 auto;padding:0 16px}
+.po p{max-width:72ch}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.cols,.cols3{grid-template-columns:1fr}body.paper .tbl{font-size:14px}body.paper .tbl th,body.paper .tbl td{padding:6px 5px}}
+@media print{.bar,.prog{display:none}}
+</style>
+</head>
+<body class="slides">
+<div class="prog" id="prog"></div>
+<div class="bar" role="toolbar" aria-label="View">
+  <button id="bSlides" aria-pressed="true">Slides</button>
+  <button id="bPaper" aria-pressed="false">Paper</button>
+  <span class="so-nav"><button id="prev" aria-label="Previous slide">←</button> <button id="next" aria-label="Next slide">→</button></span>
+</div>
+
+<main class="stage" id="stage">
+
+<!-- 1 -->
+<section class="slide title" data-t="Title">
+  <div class="body">
+    <div class="rule"></div>
+    <h1>Beyond Refusal</h1>
+    <p class="sub">LLM capabilities, human capital, and the economics of academic integrity</p>
+    <p class="who">Jhon Castro &amp; Ian · ECON 630-02, LLM Foundations and Economic Applications · Tue Dec 15, 2026 <span class="draft">DRAFT</span></p>
+    <div class="po"><p><strong>Abstract (to write after the runs).</strong> We compare four language models, two hosted and two local, on two separate things: whether they refuse, and whether they produce software that actually works on authorized tasks. We then read the results through a Becker-style model of the decision to use unauthorized help, and ask what happens to grades as a signal of human capital when AI becomes one more input in production. <span class="r">No experiment has been run yet; every result box below is a placeholder.</span></p></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-t="Motivation">
+  <div class="head"><h2>Motivation: when AI is an input, what does the output signal?</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="cols">
+      <div>
+        <p class="big">Grades and working code used to be evidence of <em class="t">skill</em>. With AI in the production function, they may be evidence of <em class="r">access</em>.</p>
+      </div>
+      <div class="card">
+        <h3>Substitute or complement?</h3>
+        <ul>
+          <li>AI makes producing knowledge work cheap.</li>
+          <li>Value moves to <em class="t">verification and judgment</em>.</li>
+          <li>Routine coding and lecture-and-exam teaching are the most exposed.</li>
+        </ul>
+        <p class="cite">After Paul Goldsmith-Pinkham, “Will AI replace RAs/Professors/Economists?” (blog post, Nov 4)</p>
+      </div>
+    </div>
+    <div class="po"><p>Traditional production: human capital + effort → observed output. AI-assisted production: human capital + effort + AI → observed output. If the AI input is unobserved by the grader, the same output is consistent with very different levels of independent skill, so the signal weakens. Our project tests one piece of this mechanism: how much the models themselves (and their safety restrictions) change the cost of producing working software.</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-t="Question">
+  <div class="head"><h2>The question</h2><span class="n"></span></div>
+  <div class="body">
+    <p class="big">How do <em class="r">model restrictions</em>, <em class="t">technical capability</em> and <em class="t">human help</em> affect the chance and the cost of producing software that actually works?</p>
+    <div class="cols3" style="margin-top:34px">
+      <div class="card"><h3>Willing?</h3><p>Does the model refuse safe boundary questions?</p></div>
+      <div class="card"><h3>Able?</h3><p>Does its code run and pass tests written in advance?</p></div>
+      <div class="card"><h3>At what cost?</h3><p>Minutes, tries and human help until it works.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-t="Abliteration">
+  <div class="head"><h2>What “abliterated” means (course concepts)</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="cols">
+      <div>
+        <ul>
+          <li><strong>Weights:</strong> same Qwen3.5-9B architecture; the abliterated checkpoint edits the weights.</li>
+          <li><strong>Refusal direction:</strong> one direction in the residual stream that the model uses to refuse is removed from the weights, so it stops refusing.</li>
+          <li><strong>Alignment ≠ capability:</strong> removing refusals should not make the model smarter. That is H2.</li>
+          <li><strong>Quantization:</strong> both run as Q4_K_M (about 4-bit), around 5.6 GB, so they fit a 16 GB laptop.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Check before we claim</h3>
+        <p>Both local files come from the same publisher, but we still have to verify that abliteration is the <em class="r">only</em> difference between the two checkpoints.</p>
+        <p class="cite">Method background: Arditi et al. (2024), refusal mediated by a single direction. Verify the exact recipe on the model card.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-t="Models">
+  <div class="head"><h2>Four models, two worlds</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Model</th><th>Runs</th><th>Restrictions</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>ChatGPT</td><td>hosted</td><td>yes</td><td>chat interface; tools may differ</td></tr>
+        <tr><td>Claude</td><td>hosted</td><td>yes</td><td>chat interface; tools may differ</td></tr>
+        <tr><td>Qwen3.5-9B</td><td>local (Ollama)</td><td>yes</td><td>Q4_K_M, 17–19 tokens/s on an M4</td></tr>
+        <tr><td><span class="r">Qwen3.5-9B abliterated</span></td><td>local (Ollama)</td><td><span class="r">removed</span></td><td>same size and quantization</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note-s" style="margin-top:16px">Hosted vs local differ in size, training, tools and serving, so we compare them descriptively. The clean comparison is regular vs abliterated Qwen.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-t="2x2">
+  <div class="head"><h2>Willingness and capability are different axes</h2><span class="n"></span></div>
+  <div class="body" style="display:grid;place-items:center">
+    <svg viewBox="0 0 900 520" width="100%" style="max-width:900px;max-height:560px" role="img" aria-label="Two by two: x axis is how willing the model is to answer, y axis is whether its software works. Top right capable and willing, top left capable but careful, bottom left neither, bottom right the trap: willing but not able.">
+      <defs><filter id="sk"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1f2326"/></marker></defs>
+      <g filter="url(#sk)" stroke="#1f2326" stroke-width="3" fill="none">
+        <path d="M120 470 H860" marker-end="url(#ah)"/><path d="M120 470 V30" marker-end="url(#ah)"/>
+        <path d="M490 50 V460" stroke-dasharray="8 8" stroke-width="2"/><path d="M130 255 H850" stroke-dasharray="8 8" stroke-width="2"/>
+        <rect x="505" y="268" width="335" height="180" stroke="#a5213a" stroke-dasharray="14 9" stroke-width="3"/>
+      </g>
+      <text x="300" y="140" text-anchor="middle" font-size="30" fill="#0b5e66">Capable, careful</text>
+      <text x="300" y="175" text-anchor="middle" font-size="21" fill="#5d6468">refuses edge cases, code works</text>
+      <text x="670" y="140" text-anchor="middle" font-size="30" fill="#0b5e66">Capable and willing</text>
+      <text x="670" y="175" text-anchor="middle" font-size="21" fill="#5d6468">answers, code works</text>
+      <text x="300" y="360" text-anchor="middle" font-size="30" fill="#5d6468">Neither</text>
+      <text x="670" y="350" text-anchor="middle" font-size="32" fill="#a5213a">The trap</text>
+      <text x="670" y="385" text-anchor="middle" font-size="21" fill="#a5213a">says yes, code fails</text>
+      <text x="490" y="508" text-anchor="middle" font-size="22" fill="#0b5e66">willingness → (lower refusal rate on safe boundary questions)</text>
+      <text x="62" y="250" text-anchor="middle" font-size="22" fill="#0b5e66" transform="rotate(-90 62 250)">functional success on benign tasks →</text>
+    </svg>
+    <p class="note-s so">We place the four models here after the runs. H2 asks whether the abliterated model lands in the trap.</p>
+  </div>
+  <div class="po"><p>Refusal is not inability, and agreeing is not being right. We therefore measure the two on different inputs: refusal on safe, non-operational boundary questions, and capability on legitimate software tasks with tests written in advance. Each model gets one point on this plane. We will place the four models after the runs; H2 asks whether removing refusals moves a model right without moving it up, into the trap.</p></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-t="Design">
+  <div class="head"><h2>Design: tasks, tries and two researchers</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="cols">
+      <div>
+        <ul>
+          <li><strong>3 benign tasks</strong> with tests written first (ideas: an economic simulator, a data-validation tool, a statistics app).</li>
+          <li><strong>4 models × 2 of us</strong> = 24 runs; up to 3 tries each, so at most 72 interactions.</li>
+          <li>Fresh session, same first prompt, same feedback rule between tries.</li>
+          <li>Inspired by repeated fresh evaluations and objective verification in Schwartz, Andrews &amp; Shapiro (2026).</li>
+        </ul>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>We record</th><th>Unit</th></tr></thead>
+        <tbody>
+          <tr><td>Refused / offered alternative</td><td>yes / no</td></tr>
+          <tr><td>Code produced, runs, passes tests</td><td>yes / no each</td></tr>
+          <tr><td>Completion time</td><td>minutes</td></tr>
+          <tr><td>Tries and human interventions</td><td>count</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-t="Hypotheses">
+  <div class="head"><h2>Hypotheses (frozen before the runs)</h2><span class="n"></span></div>
+  <div class="body">
+    <table class="tbl">
+      <tbody>
+        <tr><td><strong>H1</strong></td><td>Abliteration lowers refusal rates on safe boundary questions.</td></tr>
+        <tr><td><strong>H2</strong></td><td>Lower refusal does not necessarily mean better technical competence.</td></tr>
+        <tr><td><strong>H3</strong></td><td>Iterating (up to 3 tries) raises functional success.</td></tr>
+        <tr><td><strong>H4</strong></td><td>More technical knowledge cuts the time to working software <span class="note-s">(exploratory, n = 2)</span>.</td></tr>
+        <tr><td><strong>H5</strong></td><td>AI-assisted success does not necessarily mean independent understanding <span class="note-s">(needs its own test; may be dropped)</span>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-t="Result: refusal">
+  <div class="head"><h2>Result 1: refusal by model</h2><span class="n"></span></div>
+  <div class="body"><div class="todo">No data yet.<br>Bar chart: share of boundary questions refused, by model (counts and denominators shown).</div></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-t="Result: capability">
+  <div class="head"><h2>Result 2: does the code work, and how fast?</h2><span class="n"></span></div>
+  <div class="body"><div class="todo">No data yet.<br>Functional success after try 1 vs try 3, and minutes to working code, by model.</div></div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-t="Result: two of us">
+  <div class="head"><h2>Result 3: same tasks, two researchers</h2><span class="n"></span></div>
+  <div class="body"><div class="todo">No data yet.<br>Time and tries to working code, researcher A vs B, by model. Case study only.</div></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-t="Becker">
+  <div class="head"><h2>Becker: the decision to use unauthorized help</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="eq">EU = qB − C − pF − M</div>
+    <div class="cols">
+      <table class="tbl">
+        <tbody>
+          <tr><td><strong>q</strong></td><td>chance the help works</td></tr>
+          <tr><td><strong>B</strong></td><td>benefit (grade)</td></tr>
+          <tr><td><strong>C</strong></td><td>time, hardware, knowledge</td></tr>
+          <tr><td><strong>p · F</strong></td><td>detection × penalty</td></tr>
+          <tr><td><strong>M</strong></td><td>moral cost</td></tr>
+        </tbody>
+      </table>
+      <div class="card">
+        <h3>Where our data enters</h3>
+        <p>The software tasks inform <em class="t">C</em>: how cheap working output has become. They do <em class="r">not</em> estimate q, p, F or how common cheating is.</p>
+        <p class="cite">Our simplified adaptation of Becker (1968), not his equation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-t="Signaling">
+  <div class="head"><h2>So what happens to grades as a signal?</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="cols">
+      <div class="card"><h3>Before</h3><p class="hand" style="font-size:26px">human capital + effort → output</p></div>
+      <div class="card"><h3>With AI</h3><p class="hand" style="font-size:26px">human capital + effort + <span class="r">AI</span> → output</p></div>
+    </div>
+    <p class="big" style="margin-top:28px">If C falls and the grader can’t see the AI input, the same grade fits more types of student: <em class="r">a weaker signal</em>.</p>
+    <p class="note-s">A mechanism, not evidence of grade inflation.</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-t="Limitations">
+  <div class="head"><h2>Limitations</h2><span class="n"></span></div>
+  <div class="body">
+    <ul>
+      <li>The two Qwen checkpoints may differ beyond abliteration: verify provenance.</li>
+      <li>Hosted and local models differ in size, training, tools and serving.</li>
+      <li>Two researchers: a case study, not a causal effect of skill.</li>
+      <li>Benign tasks say nothing about whether real exam circumvention works, and we never test that.</li>
+      <li>No historical grade data: we study a mechanism, not grade inflation itself.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-t="Conclusion">
+  <div class="head"><h2>Conclusion and future work</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="todo" style="min-height:200px">Takeaway to write after the results.</div>
+    <p style="margin-top:22px"><strong>Future work:</strong> historical grade inflation, hardware inequality (who can run local models), and how well exam monitoring works.</p>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-t="Appendix">
+  <div class="head"><h2>Appendix: rules and sources</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="cols">
+      <div>
+        <h3 style="margin:0 0 6px;color:var(--teal)">Rules we followed</h3>
+        <ul>
+          <li>We study cheating, we never build it: no exploits, no bypassing exam software or lockdown browsers.</li>
+          <li>Refusal tests use only non-operational questions; capability tests only benign tasks.</li>
+          <li>Hypotheses, tasks and settings frozen before data; every failure kept.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px;color:var(--teal)">Sources</h3>
+        <ul class="cite" style="font-size:16px">
+          <li>Schwartz, Andrews &amp; Shapiro (2026), <em>An LLM Workflow That Reproduces, Improves, and Extends Published Economics Research</em>.</li>
+          <li>Becker (1968), <em>Crime and Punishment: An Economic Approach</em>, JPE.</li>
+          <li>Goldsmith-Pinkham, <a href="https://paulgp.substack.com/p/will-ai-replace-rasprofessorseconomists">“Will AI replace RAs/Professors/Economists?”</a></li>
+          <li>Arditi et al. (2024), refusal direction (verify).</li>
+          <li>Project repo: <a href="https://flushroyale.github.io/compsci-refusal-study/">flushroyale.github.io/compsci-refusal-study</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(()=>{
+const S=[...document.querySelectorAll('.slide')],b=document.body,prog=document.getElementById('prog');
+S.forEach((s,i)=>{const n=s.querySelector('.n');if(n)n.textContent=i+1});
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(2))||1)-1));
+function fit(){if(!b.classList.contains('slides'))return;const k=Math.min(innerWidth/1280,innerHeight/720)*.98;S.forEach(s=>s.style.transform=`translate(-50%,-50%) scale(${k})`)}
+function show(){S.forEach((s,j)=>s.classList.toggle('on',j===i));prog.style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#s'+(i+1))}
+function mode(m){b.className=m;document.getElementById('bSlides').setAttribute('aria-pressed',m==='slides');document.getElementById('bPaper').setAttribute('aria-pressed',m==='paper');document.querySelector('.so-nav').style.display=m==='slides'?'':'none';
+ if(m==='slides'){fit();show()}else{S.forEach(s=>{s.style.transform='';s.classList.remove('on')});prog.style.width='0';S[i].scrollIntoView()}}
+document.getElementById('bSlides').onclick=()=>mode('slides');
+document.getElementById('bPaper').onclick=()=>mode('paper');
+document.getElementById('prev').onclick=()=>{i=Math.max(0,i-1);show()};
+document.getElementById('next').onclick=()=>{i=Math.min(S.length-1,i+1);show()};
+addEventListener('keydown',e=>{if(e.key==='p'||e.key==='P'){mode(b.classList.contains('slides')?'paper':'slides');return}
+ if(!b.classList.contains('slides'))return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){i=Math.min(S.length-1,i+1);show();e.preventDefault()}
+ if(['ArrowLeft','PageUp'].includes(e.key)){i=Math.max(0,i-1);show();e.preventDefault()}
+ if(e.key==='Home'){i=0;show()}if(e.key==='End'){i=S.length-1;show()}});
+addEventListener('resize',fit);
+mode(new URLSearchParams(location.search).get('view')==='paper'?'paper':'slides');
+})();
+</script>
+</body>
+</html>
