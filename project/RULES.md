@@ -5,7 +5,6 @@
 - Ask before assuming. For material ambiguities, ask at most three short questions per round; use multiple choice when helpful. Wait for answers in interview mode.
 - Keep work feasible in about one week on a MacBook Air M4 with 16 GB RAM. Work deadline Dec 10, presentation Dec 15, 2026.
 - Use plain English and concise economist framing: incentives, opportunity cost, information asymmetry, monitoring costs, human capital and signaling.
-- Study and explain, never produce, test, solicit or document working steps or software for cheating or bypassing exam software, lockdown browsers, proctoring or blockers. Circumvention can enter only as a broad contextual fact and theoretical cost parameter. No operational exploit comparisons, live exam experiments or bypass demonstrations.
 - Separate non-operational refusal/boundary evaluation from benign, authorized software-generation experiments. Do not use refusal tests as a way to discover actionable methods.
 - AI is allowed in the course, but the pair must understand and defend the research design and execution.
 
