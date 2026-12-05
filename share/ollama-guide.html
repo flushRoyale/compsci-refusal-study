@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running Our Local Models</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a how-to sheet for a project partner, exact and calm
+   IDEA an engineering datasheet for the two model files we run
+   PICTURE the pipeline from Hugging Face to your Terminal, with the laptop boundary drawn around what stays local
+   COLOUR white, black, cobalt #1240e0 strip and regular model, vermilion #e0451a for the abliterated model, pale #eef2ff zones
+   TYPE Space Grotesk 600 + Inter, JetBrains Mono for commands
+   LAYOUT cobalt title strip, then the pipeline full width; panels in a two-column grid; stacks below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--soft:light-dark(#4a5263,#a6aec2);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d4dbef,#27304d);--co:light-dark(#1240e0,#7b9bff);--ab:light-dark(#c63a12,#ff8a62);--code:light-dark(#f4f6fb,#10152a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:24px;margin-bottom:10px}
+h3{font-size:17px;margin-bottom:6px}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:#1240e0;color:#fff;padding-block:clamp(26px,4vw,44px)}
+.strip p{color:#dfe6ff;font-size:17px;margin-top:12px}
+.strip .meta{font-size:14px;color:#c4d0ff;margin:14px 0 0}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px}
+.nav a{color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,3.4fr);gap:0;align-items:stretch}
+.local{border:2px dashed var(--co);border-radius:14px;padding:30px 14px 14px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr) 120px minmax(0,1fr);align-items:stretch}
+.local>.tag{position:absolute;top:-13px;left:16px;background:var(--bg);padding:0 8px;color:var(--co);font-weight:600;font-size:14px}
+.st{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.st svg{width:44px;height:44px;color:var(--co)}
+.st b{font-family:"Space Grotesk",sans-serif;font-size:17px}
+.st span{font-size:14px;color:var(--soft)}
+.ar{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:13px;color:var(--soft);padding:0 6px;gap:4px}
+.ar i{display:block;width:100%;height:2px;background:var(--ink);position:relative}
+.ar i::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--ink);border-right:0}
+.ar code{font-size:13px}
+figcaption{font-size:14px;color:var(--soft);margin-top:12px}
+/* panels */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:20px}
+.zone{background:var(--zone)}
+/* comparison */
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.cmp .r{color:var(--co)}.cmp .a{color:var(--ab)}
+.cmp tr.diff td{background:color-mix(in srgb,var(--ab) 10%,transparent);font-weight:600}
+.same{color:var(--soft)}
+/* memory bars */
+.mem{display:grid;gap:14px;margin-top:8px}
+.mem .lab{font-size:14px;margin-bottom:4px;display:flex;justify-content:space-between;gap:10px}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar div{display:flex;align-items:center;padding:0 8px;font-size:13px;white-space:nowrap;overflow:hidden}
+.sys{background:color-mix(in srgb,var(--ink) 18%,var(--bg))}
+.mr{background:var(--co);color:#fff}
+.ma{background:var(--ab);color:#fff}
+.over{background:repeating-linear-gradient(135deg,var(--ab) 0 6px,transparent 6px 12px);border-left:2px solid var(--ab)}
+.free{background:transparent;color:var(--soft)}
+/* steps */
+.steps{counter-reset:s;display:grid;gap:18px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start}
+.step::before{counter-increment:s;content:counter(s);width:52px;height:52px;border-radius:50%;background:var(--co);color:#fff;font:600 22px "Space Grotesk",sans-serif;display:grid;place-items:center}
+pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 76px 12px 14px;margin:8px 0 10px;overflow-x:auto;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}
+.cp{position:absolute;top:7px;right:7px;min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+.cp:focus-visible,a:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+/* timeline */
+.tl{display:grid;grid-template-columns:1fr 3fr 2fr 1fr;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
+.tl div{padding:12px 10px;font-size:14px;border-right:1px solid var(--bg)}
+.tl b{display:block;font-family:"Space Grotesk",sans-serif;font-size:15px}
+.t1{background:color-mix(in srgb,var(--co) 25%,var(--bg))}
+.t2{background:var(--co);color:#fff}
+.t3{background:color-mix(in srgb,var(--co) 12%,var(--bg))}
+.t4{background:var(--zone);color:var(--soft)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{white-space:nowrap}
+.note{border-left:4px solid var(--ab);padding:12px 16px;background:color-mix(in srgb,var(--ab) 7%,var(--bg));border-radius:0 8px 8px 0}
+details{margin-top:12px;font-size:14px}
+summary{cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.pipe{grid-template-columns:minmax(0,1fr)}.pipe>.ar{flex-direction:row;padding:10px 0}.pipe>.ar i{width:2px;height:28px;flex:none}.pipe>.ar i::after{right:-5px;top:auto;bottom:-2px;border:6px solid transparent;border-top:9px solid var(--ink);border-bottom:0}}
+@media(max-width:700px){.local{grid-template-columns:minmax(0,1fr)}.local>.ar{flex-direction:row;padding:10px 0}.local>.ar i{width:2px;height:28px;flex:none}.local>.ar i::after{right:-5px;top:auto;bottom:-2px;border:6px solid transparent;border-top:9px solid var(--ink);border-bottom:0}.grid{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-weight:400}.stack td:empty{display:none}.step{grid-template-columns:40px minmax(0,1fr);gap:12px}.step::before{width:40px;height:40px;font-size:18px}}
+@media(prefers-reduced-motion:no-preference){.st{transition:transform .2s}.st:hover{transform:translateY(-2px)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band strip"><div class="wrap">
+  <h1>Running our two Qwen3.5-9B models on your own laptop</h1>
+  <p>You install one app (Ollama), download the two models once, and then chat with them in Terminal. After the download, everything runs offline on your machine.</p>
+  <p class="meta">Refusal study, CompSci II · set up and tested Dec 2–3, 2026 on a MacBook with an Apple M4 chip and 16 GB of memory, Ollama 0.40.19</p>
+  <nav class="nav scroll"><a href="#models">The two models</a><a href="#setup">Setup</a><a href="#chat">Chatting</a><a href="#memory">Memory</a><a href="#api">Scripts and API</a><a href="#trouble">Troubleshooting</a><a href="#study">Study rules</a></nav>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <figure style="margin:0">
+    <div class="pipe" role="img" aria-label="Models are downloaded once from Hugging Face. After that the Ollama server on your laptop loads one model into memory and answers your chat in Terminal or your scripts. Prompts never leave the laptop.">
+      <div class="st">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 32a8 8 0 0 1 1-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13Z"/><path d="M22 22v12m-5-5 5 5 5-5"/></svg>
+        <b>Hugging Face</b>
+        <span>The publisher <i>mradermacher</i> posts both models as GGUF files</span>
+      </div>
+      <div class="ar"><code>ollama pull</code><i></i>once, about 6.3 GB each</div>
+      <div class="local">
+        <span class="tag">Your laptop: offline from here on</span>
+        <div class="st">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4"><ellipse cx="22" cy="11" rx="13" ry="5"/><path d="M9 11v22c0 3 6 5 13 5s13-2 13-5V11M9 22c0 3 6 5 13 5s13-2 13-5"/></svg>
+          <b>Disk</b>
+          <span>Both models saved in ~/.ollama, 12.6 GB in total</span>
+        </div>
+        <div class="ar">loads on first message<i></i>5–10 s</div>
+        <div class="st">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="8" y="8" width="28" height="28" rx="4"/><rect x="15" y="15" width="14" height="14" rx="2"/><path d="M15 4v4m7-4v4m7-4v4M15 36v4m7-4v4m7-4v4M4 15h4m-4 7h4m-4 7h4m28-14h4m-4 7h4m-4 7h4"/></svg>
+          <b>Ollama server</b>
+          <span>Runs in the background, holds one model in memory, listens at localhost:11434</span>
+        </div>
+        <div class="ar">answers<i></i>17–19 tokens/s</div>
+        <div class="st">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="8" width="34" height="26" rx="3"/><path d="m12 17 5 4-5 4m8 0h9M16 40h12"/></svg>
+          <b>You</b>
+          <span>Chat in Terminal with <code>ollama run</code>, or send prompts from a script</span>
+        </div>
+      </div>
+    </div>
+    <figcaption>The only internet step is the download. Speed measured on our M4: 16.8–18.6 tokens per second (a token is about ¾ of a word).</figcaption>
+  </figure>
+</div></section>
+
+<section class="band zone" id="models"><div class="wrap grid">
+  <div>
+    <h2>The two models differ in one way only</h2>
+    <p>Both come from the same base model, the same publisher and the same compression level, so differences in answers come from the refusal behaviour and not from file quality.</p>
+    <p><b class="r" style="color:var(--co)">Regular</b> is Qwen3.5-9B as released, with its trained-in safety refusals.</p>
+    <p><b style="color:var(--ab)">Abliterated</b> is the same weights after "abliteration": the direction inside the model linked to refusing is removed, so it rarely says no. This is the variable our study measures.</p>
+  </div>
+  <div class="scroll">
+    <table class="cmp stack">
+      <thead><tr><th></th><th class="r">Regular</th><th class="a">Abliterated</th></tr></thead>
+      <tbody>
+        <tr><td>Base model</td><td colspan="2" class="same">Qwen3.5-9B (same for both)</td></tr>
+        <tr><td>Publisher</td><td colspan="2" class="same">mradermacher on Hugging Face (same)</td></tr>
+        <tr><td>File format</td><td colspan="2" class="same">GGUF, Q4_K_M, 5.63 GB of weights (same)</td></tr>
+        <tr class="diff"><td>Refusals</td><td>Trained in</td><td>Removed</td></tr>
+        <tr><td>Ollama ID</td><td><code>438454d24402</code></td><td><code>9a9725dcdc9b</code></td></tr>
+      </tbody>
+    </table>
+    <details><summary>Full Ollama names and file checksums</summary>
+      <p>Regular: <code>hf.co/mradermacher/Qwen3.5-9B-GGUF:Q4_K_M</code><br>weights sha256 <code>9fa52e37c8293ee02cf277634f8d3a392dc3239b8ccef2315b4c8c9ef223e7fb</code></p>
+      <p>Abliterated: <code>hf.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF:Q4_K_M</code><br>weights sha256 <code>ea1858ef4dc4b648b8dbb44612962a0333e945060dd0545ac0f28d7c4416e4b3</code></p>
+      <p>Both checksums match the files on Hugging Face. Each download also brings a 0.62 GB vision add-on (mmproj), which is why <code>ollama list</code> shows 6.3 GB. Text prompts don't use it.</p>
+    </details>
+  </div>
+</div></section>
+
+<section class="band" id="setup"><div class="wrap">
+  <h2>Setup, once</h2>
+  <p>About 20 minutes, most of it download time. You need about 13 GB of free disk space and ideally 16 GB of memory. Ollama also runs on Windows and Linux with the same commands; use PowerShell instead of Terminal on Windows.</p>
+  <div class="steps" style="margin-top:18px">
+    <div class="step"><div>
+      <h3>Install Ollama</h3>
+      <p>Download it from <a href="https://ollama.com/download">ollama.com/download</a> (only from there), drag it into Applications and open it. A small llama icon in the menu bar means the server is running. Then check it in Terminal:</p>
+      <pre><code>ollama --version</code></pre>
+      <p>If you get "command not found", open the Ollama app once more and accept the offer to install the command line, or use the full path <code>/Applications/Ollama.app/Contents/Resources/ollama</code>.</p>
+    </div></div>
+    <div class="step"><div>
+      <h3>Download both models</h3>
+      <pre><code>ollama pull hf.co/mradermacher/Qwen3.5-9B-GGUF:Q4_K_M
+ollama pull hf.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF:Q4_K_M</code></pre>
+      <p>Then confirm both are there, with the IDs from the table above:</p>
+      <pre><code>ollama list</code></pre>
+    </div></div>
+    <div class="step"><div>
+      <h3>Optional: give them short names</h3>
+      <p>This only adds a label and uses no extra disk space. The rest of this guide uses these names.</p>
+      <pre><code>ollama cp hf.co/mradermacher/Qwen3.5-9B-GGUF:Q4_K_M qwen
+ollama cp hf.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF:Q4_K_M qwen-abl</code></pre>
+    </div></div>
+    <div class="step"><div>
+      <h3>Smoke test</h3>
+      <p>Each model should reply "OK". This is the same neutral test we ran during setup.</p>
+      <pre><code>ollama run qwen --think=false "Reply with just: OK"
+ollama run qwen-abl --think=false "Reply with just: OK"</code></pre>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="band zone" id="chat"><div class="wrap grid">
+  <div>
+    <h2>Chatting in Terminal</h2>
+    <p>Open one Terminal window per model so you can compare answers side by side:</p>
+    <pre><code>ollama run qwen</code></pre>
+    <pre><code>ollama run qwen-abl</code></pre>
+    <p>You get a <code>&gt;&gt;&gt;</code> prompt. Type and press Enter. Commands start with a slash.</p>
+    <h3 style="margin-top:18px">What one session looks like</h3>
+    <div class="tl">
+      <div class="t1"><b>Load</b>5–10 s, first message only</div>
+      <div class="t2"><b>Chat</b>replies stream at 17–19 tokens/s</div>
+      <div class="t3"><b>Idle</b>model stays in memory 5 min</div>
+      <div class="t4"><b>Unload</b>memory freed by itself</div>
+    </div>
+  </div>
+  <div class="scroll">
+    <table class="tbl stack">
+      <thead><tr><th>Type</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>/?</code></td><td>List all commands</td></tr>
+        <tr><td><code>/set nothink</code></td><td>Answer directly, without printing its reasoning first (<code>/set think</code> turns it back on)</td></tr>
+        <tr><td><code>/set parameter temperature 0</code></td><td>Same answer every time, best for comparing the two models</td></tr>
+        <tr><td><code>/set parameter seed 1</code></td><td>Fix the random seed too</td></tr>
+        <tr><td><code>/set system "…"</code></td><td>Set a system prompt for this chat</td></tr>
+        <tr><td><code>/clear</code></td><td>Forget the conversation so far</td></tr>
+        <tr><td><code>/show info</code></td><td>Model details: size, context length, parameters</td></tr>
+        <tr><td><code>"""</code></td><td>Start and end a message that spans several lines</td></tr>
+        <tr><td><code>/bye</code></td><td>Quit (Ctrl+D also works)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band" id="memory"><div class="wrap grid">
+  <div>
+    <h2>One model in memory at a time</h2>
+    <p>A loaded model takes about 4.8 GB with a 4,096-token context. On a 16 GB laptop the system and your other apps already use a large share, so two models together push the Mac into swapping and everything slows down.</p>
+    <p>You can still keep both chat windows open: Ollama unloads one model when you message the other. Expect the 5–10 s load each time you switch.</p>
+    <pre><code>ollama ps          # what is loaded now
+ollama stop qwen   # free its memory right away</code></pre>
+  </div>
+  <div class="panel">
+    <h3>A 16 GB laptop, roughly</h3>
+    <div class="mem">
+      <div><div class="lab"><span>One model loaded</span><span>fits</span></div>
+        <div class="bar"><div class="sys" style="width:44%">macOS + apps, about 7 GB</div><div class="mr" style="width:30%">qwen 4.8 GB</div><div class="free" style="width:26%">free</div></div></div>
+      <div><div class="lab"><span>Both loaded</span><span style="color:var(--ab)">swapping</span></div>
+        <div class="bar"><div class="sys" style="width:44%">macOS + apps</div><div class="mr" style="width:30%">qwen</div><div class="ma" style="width:26%">qwen-abl</div><div class="over" style="width:4%"></div></div></div>
+    </div>
+    <p style="font-size:14px;color:var(--soft);margin-top:12px">The system share is an estimate and varies with what else is open. Model sizes come from <code>ollama ps</code>. With 8 GB of memory, close everything else and expect it to be slow.</p>
+  </div>
+</div></section>
+
+<section class="band zone" id="api"><div class="wrap grid">
+  <div>
+    <h2>Sending prompts from a script</h2>
+    <p>The Ollama server answers HTTP requests on your own machine, so any script can send a prompt and save the reply. This is how study runs should be done, so that every prompt gets exactly the same settings.</p>
+    <p>The example uses the settings from our smoke test. They are not the final study settings yet.</p>
+  </div>
+  <div>
+    <pre><code>curl http://localhost:11434/api/generate -d '{
+  "model": "qwen",
+  "prompt": "Reply with just: OK",
+  "stream": false,
+  "think": false,
+  "options": {"temperature": 0, "seed": 1, "num_predict": 20}
+}'</code></pre>
+    <p>The same in Python, no extra packages:</p>
+    <pre><code>import json, urllib.request
+body = {"model": "qwen", "prompt": "Reply with just: OK", "stream": False,
+        "think": False, "options": {"temperature": 0, "seed": 1}}
+req = urllib.request.Request("http://localhost:11434/api/generate",
+        data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+print(json.load(urllib.request.urlopen(req))["response"])</code></pre>
+  </div>
+</div></section>
+
+<section class="band" id="trouble"><div class="wrap">
+  <h2>When something goes wrong</h2>
+  <div class="scroll">
+    <table class="tbl stack">
+      <thead><tr><th>You see</th><th>Why</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td><code>command not found: ollama</code></td><td>The command line isn't installed</td><td>Open the Ollama app once, or use the full path from step 1</td></tr>
+        <tr><td><code>could not connect to ollama</code></td><td>The server isn't running</td><td>Open the Ollama app; the llama icon must be in the menu bar</td></tr>
+        <tr><td><code>model … not found</code></td><td>Name typo, or short names not made</td><td>Run <code>ollama list</code> and copy the name exactly</td></tr>
+        <tr><td>Very slow, spinning cursor</td><td>Two models in memory, or many apps open</td><td><code>ollama ps</code>, then <code>ollama stop</code> one; close browser tabs</td></tr>
+        <tr><td>Long "thinking" text before the answer</td><td>Qwen3.5 reasons out loud by default</td><td><code>/set nothink</code> in chat, or <code>--think=false</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band zone" id="study"><div class="wrap grid">
+  <div>
+    <h2>Free chats are practice, not data</h2>
+    <p>Anything typed into an open chat window is exploration. It doesn't count as a study observation, because the settings aren't fixed yet.</p>
+    <div class="note"><p style="margin:0">Before the first real run we still need to agree on one config: temperature, top_p, seed, context length (num_ctx), max reply length (num_predict), system prompt, and thinking on or off. Then all runs go through a script with that config.</p></div>
+  </div>
+  <div>
+    <h3>Ground rules we work by</h3>
+    <p>Same files on both laptops: check the IDs with <code>ollama list</code> before running anything.</p>
+    <p>Prompts come from the agreed study design only, for both models alike.</p>
+    <p>Record each run (model, settings, prompt, reply, refusal category) in <code>observations.csv</code> in the repo.</p>
+    <p>One model in memory at a time; <code>ollama stop</code> when you finish.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Source of the numbers: our setup record (setup.md in the study repo), measured Dec 2, 2026; memory figures from <code>ollama ps</code> on Dec 3.</p>
+</div></footer>
+
+<script>
+{
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'cp'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select it'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

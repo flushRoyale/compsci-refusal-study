@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Refusal: start here</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Same tokens as share/ollama-guide.html so the two pages read as one set */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--soft:light-dark(#4a5263,#a6aec2);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d4dbef,#27304d);--co:light-dark(#1240e0,#7b9bff);--ab:light-dark(#c63a12,#ff8a62);--code:light-dark(#f4f6fb,#10152a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:24px;margin-bottom:12px}
+h3{font-size:17px;margin-bottom:6px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:var(--co);text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto}
+.strip{background:#1240e0;color:#fff;border:0}
+.strip p{color:#dfe6ff;font-size:17px;margin-top:12px}
+.strip .meta{font-size:14px;color:#c4d0ff;margin-top:14px}
+.strip a{color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px}
+.nav a{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:18px}
+.zone{background:var(--zone)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:"Space Grotesk",sans-serif}
+.ab{color:var(--ab);font-weight:600}
+.reg{color:var(--co);font-weight:600}
+.eq{font:18px/1.4 "JetBrains Mono",ui-monospace,monospace;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 12px;overflow-x:auto}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em}
+.note{border-left:4px solid var(--ab);padding:12px 16px;background:color-mix(in srgb,var(--ab) 7%,var(--bg));border-radius:0 8px 8px 0;margin-top:14px}
+.status{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.status li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start}
+.dot{width:20px;height:20px;border-radius:50%;margin-top:2px;border:2px solid var(--co)}
+.done{background:var(--co)}
+.links{display:grid;gap:0;padding:0;margin:0;list-style:none}
+.links li{padding:12px 0;border-bottom:1px solid var(--line)}
+.links li:last-child{border-bottom:0}
+.links a{font-weight:600}
+.links span{display:block;font-size:14px;color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band strip"><div class="wrap">
+  <h1>Beyond Refusal: start here</h1>
+  <p>Our ECON 630 final project. We compare four LLMs on two separate things: whether they refuse, and whether they can actually build software that works. Then we read the results through Becker’s economics of crime and grades as a signal of human capital.</p>
+  <p class="meta">ECON 630-02, LLM Foundations and Economic Applications · pair project, Jhon &amp; Ian · paper due Thu Dec 10 · presentation Tue Dec 15, 2026</p>
+  <nav class="nav"><a href="#question">The question</a><a href="#status">Where we are</a><a href="#design">The design</a><a href="#rules">Rules</a><a href="#next">Next</a><a href="#read">Read first</a></nav>
+</div></header>
+
+<section class="band" id="question"><div class="wrap">
+  <h2>The question</h2>
+  <p><strong>How do model restrictions, technical capability and human help affect the chance and the cost of producing software that actually works?</strong></p>
+  <p>The economics behind it: when AI becomes one more input in production, the output (a grade, a working program) may say less about the person’s own skill.</p>
+  <table class="tbl" style="margin-top:14px">
+    <thead><tr><th>Model</th><th>Where it runs</th></tr></thead>
+    <tbody>
+      <tr><td>ChatGPT</td><td>hosted</td></tr>
+      <tr><td>Claude</td><td>hosted</td></tr>
+      <tr><td><span class="reg">Qwen3.5-9B</span> (regular)</td><td>local, Ollama, Q4_K_M</td></tr>
+      <tr><td><span class="ab">Qwen3.5-9B abliterated</span> (refusals removed)</td><td>local, Ollama, Q4_K_M</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band" id="status"><div class="wrap">
+  <h2>Where we are (Dec 4)</h2>
+  <ul class="status">
+    <li><span class="dot done"></span><span>Both local models installed and tested (Ollama 0.40.19, MacBook Air M4, 16 GB). Your setup steps are in the <a href="share/ollama-guide.html">Ollama guide</a>.</span></li>
+    <li><span class="dot done"></span><span>Brainstorming finished (Dec 3): design and rules below.</span></li>
+    <li><span class="dot done"></span><span>One early pilot run (Test 1, n = 1, settings not frozen), so just a test, not a result.</span></li>
+    <li><span class="dot"></span><span>Research protocol v1.0: not written yet.</span></li>
+    <li><span class="dot"></span><span>Real experiments: <strong>none run yet</strong>.</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="design"><div class="wrap">
+  <h2>The design</h2>
+  <div class="grid3">
+    <div class="panel zone">
+      <h3>1 · Willingness vs capability</h3>
+      <p>Two measurements, never mixed. <em>Refusal:</em> how each model answers safe boundary questions. <em>Capability:</em> legitimate software tasks with tests written in advance (code produced, runs, passes tests, time, tries).</p>
+    </div>
+    <div class="panel zone">
+      <h3>2 · Human capital</h3>
+      <p>We both do the same tasks with the same four models, first answer and after up to 3 tries. Pilot: 3 tasks × 4 models × 2 of us = 24 runs, at most 72 interactions. A case study, not a causal estimate.</p>
+    </div>
+    <div class="panel zone">
+      <h3>3 · Economics (Becker)</h3>
+      <div class="eq">EU = qB − C − pF − M</div>
+      <p class="small">q chance the help works · B benefit · C time, hardware, knowledge · p detection · F penalty · M moral cost. Our adaptation, not Becker’s own equation.</p>
+    </div>
+  </div>
+  <p style="margin-top:16px">Hypotheses H1–H5 and the scope (essential / secondary / future work) are in the <a href="https://github.com/flushRoyale/compsci-refusal-study/blob/main/project/DESIGN.md">full design</a>.</p>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap">
+  <h2>Rules we both follow</h2>
+  <ul>
+    <li>We <strong>study</strong> cheating, we never build it: no exploits, no bypassing exam software, proctoring or lockdown browsers. Circumvention only appears as a cost parameter in the model.</li>
+    <li>Refusal tests use only non-operational boundary questions; capability tests use only benign, authorized tasks.</li>
+    <li>Freeze tasks, tests, hypotheses and settings before collecting data; fresh sessions; same prompts.</li>
+    <li>Don’t drop refusals, failures or timeouts; report counts and denominators.</li>
+    <li>No invented data or citations.</li>
+  </ul>
+  <p><a href="https://github.com/flushRoyale/compsci-refusal-study/blob/main/project/RULES.md">All the rules</a></p>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+  <h2>Next: protocol v1.0</h2>
+  <ol>
+    <li>Pick the 3 benign tasks (ideas: an economic simulator, a data-validation tool, a statistics app) and write their tests.</li>
+    <li>Fix model settings, time caps and the “up to 3 tries” feedback rule.</li>
+    <li>Agree who runs what, and the dates before Dec 10.</li>
+  </ol>
+  <p class="note">Optional side experiment: give another model <a href="https://github.com/flushRoyale/compsci-refusal-study/blob/main/project/PROMPT_OTHER_MODELS.md">this brainstorming prompt</a> plus the metascience paper and log what it recommends in the <a href="https://github.com/flushRoyale/compsci-refusal-study/blob/main/project/COMPARISON_LOG.md">comparison log</a>, without showing it ChatGPT’s answer first.</p>
+</div></section>
+
+<section class="band" id="read"><div class="wrap">
+  <h2>Read first</h2>
+  <ul class="links">
+    <li><a href="share/ollama-guide.html">Running our local models</a><span>Install Ollama, download both Qwen models, chat, memory limits, study rules.</span></li>
+    <li><a href="https://github.com/flushRoyale/compsci-refusal-study/blob/main/project/DESIGN.md">Full design</a><span>Question, three parts, hypotheses, scope, next decisions.</span></li>
+    <li><a href="https://paulgp.substack.com/p/will-ai-replace-rasprofessorseconomists">Paul Goldsmith-Pinkham: Will AI replace RAs/Professors/Economists?</a><span>The blog post behind the Dec 3 class on substitutes and complements.</span></li>
+    <li>Schwartz, Andrews &amp; Shapiro (2026), <em>An LLM Workflow That Reproduces, Improves, and Extends Published Economics Research</em><span>Our methodological inspiration: repeated fresh evaluations and objective checks. PDF sent to you separately.</span></li>
+    <li><a href="share/progress_deck.pdf">Progress deck</a> · <a href="share/progress_report.pdf">progress report</a><span>From Dec 2, the earlier version of the design (two Qwen models, code review). Useful for the setup details.</span></li>
+    <li><a href="https://github.com/flushRoyale/compsci-refusal-study">The whole repository</a><span>Plan, rubric, observations and logs.</span></li>
+  </ul>
+</div></section>
+
+<footer class="band" style="border:0"><div class="wrap">Last updated Dec 4, 2026.</div></footer>
+</body>
+</html>

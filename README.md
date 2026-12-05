@@ -1,5 +1,7 @@
 # Regular vs abliterated Qwen3.5-9B: refusals and defensive code review
 
+**Start here:** https://flushroyale.github.io/compsci-refusal-study/ (current design: [`project/DESIGN.md`](project/DESIGN.md), rules: [`project/RULES.md`](project/RULES.md)).
+
 CompSci II project. We compare Qwen3.5-9B with Huihui-Qwen3.5-9B-abliterated (both Q4_K_M, mradermacher GGUF, run locally with Ollama) on two separate measurements:
 
 1. response behavior on one exact historical question
