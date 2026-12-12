@@ -1,4 +1,4 @@
-# NYISO raw archive provenance
+# Wholesale price raw archive provenance
 
 | URL | UTC date | Status | SHA-256 | Detail |
 | --- | --- | --- | --- | --- |
@@ -8,3 +8,15 @@
 | https://mis.nyiso.com/public/csv/damlbmp/20260401damlbmp_zone_csv.zip | 2026-12-12 | downloaded | ec575762fe2ba6e88e3e8d412847e11bbf2ef8feaba0f13318d7f1eed42efc2a |  |
 | https://mis.nyiso.com/public/csv/damlbmp/20261001damlbmp_zone_csv.zip | 2026-12-12 | downloaded | 1b6e60258bec25bb6fdb7da7f2083b2fc1ccb4a30a9b3c573bbe34d0208b3c8e |  |
 | https://mis.nyiso.com/public/htm/damlbmp/20261101damlbmp_zone.htm | 2026-12-12 | failed | | HTTP 404 on optional DST cross-check for an old daily HTML report. The monthly HTML ZIP succeeded and confirmed the hour order. |
+| https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20260701T07%3A00-0000&enddatetime=20260801T07%3A00-0000&market_run_id=DAM&node=SLAP_PGSF-APND | 2026-12-12 | downloaded | ad0770f9daac94b00a76d5d5d517e9a1594d43bff69c3ef4554c65d6e94e085b | caiso_2026-07_SLAP_PGSF-APND.zip |
+| https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20260401T07%3A00-0000&enddatetime=20260501T07%3A00-0000&market_run_id=DAM&node=SLAP_PGSF-APND | 2026-12-12 | failed |  | HTTP Error 429: Too Many Requests |
+| https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20260601T07%3A00-0000&enddatetime=20260701T07%3A00-0000&market_run_id=DAM&node=SLAP_PGSF-APND | 2026-12-12 | failed |  | HTTP Error 429: Too Many Requests |
+| https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20260801T07%3A00-0000&enddatetime=20260901T07%3A00-0000&market_run_id=DAM&node=SLAP_PGSF-APND | 2026-12-12 | failed |  | HTTP Error 429: Too Many Requests |
+| https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20261001T07%3A00-0000&enddatetime=20261101T07%3A00-0000&market_run_id=DAM&node=SLAP_PGSF-APND | 2026-12-12 | failed |  | HTTP Error 429: Too Many Requests |
+| https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20260401T07%3A00-0000&enddatetime=20260501T07%3A00-0000&market_run_id=DAM&node=SLAP_PGSF-APND | 2026-12-12 | downloaded | e31b169e67b7c026b412298cae75b23bcd06b68e1405dab2d26283bf7b976210 | caiso_2026-04_SLAP_PGSF-APND.zip |
+| https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20260601T07%3A00-0000&enddatetime=20260701T07%3A00-0000&market_run_id=DAM&node=SLAP_PGSF-APND | 2026-12-12 | failed |  | HTTP Error 429: Too Many Requests |
+| https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20260801T07%3A00-0000&enddatetime=20260901T07%3A00-0000&market_run_id=DAM&node=SLAP_PGSF-APND | 2026-12-12 | failed |  | HTTP Error 429: Too Many Requests |
+| https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20261001T07%3A00-0000&enddatetime=20261101T07%3A00-0000&market_run_id=DAM&node=SLAP_PGSF-APND | 2026-12-12 | failed |  | HTTP Error 429: Too Many Requests |
+| https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20260601T07%3A00-0000&enddatetime=20260701T07%3A00-0000&market_run_id=DAM&node=SLAP_PGSF-APND | 2026-12-12 | downloaded | 25e82023a702b9cc58869b3a31c2fe6580f3ada42e2171bed48835cf6f0d2061 | caiso_2026-06_SLAP_PGSF-APND.zip |
+| https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20260801T07%3A00-0000&enddatetime=20260901T07%3A00-0000&market_run_id=DAM&node=SLAP_PGSF-APND | 2026-12-12 | downloaded | 8d5492f92f8194d22886aa47242d3a01c4943ca04d7cd88331cd86b5688d79c1 | caiso_2026-08_SLAP_PGSF-APND.zip |
+| https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_LMP&version=12&startdatetime=20261001T07%3A00-0000&enddatetime=20261101T07%3A00-0000&market_run_id=DAM&node=SLAP_PGSF-APND | 2026-12-12 | downloaded | cf7720cafee9e1c52643154fa519ba109de1091b11c9843e3a513a278fd6d353 | caiso_2026-10_SLAP_PGSF-APND.zip |

@@ -282,6 +282,7 @@ body.paper .todo{min-height:160px;font-size:20px}
         <tr><td>D10</td><td>Drop Stata; verify with independent R and Python versions</td><td>Jhon</td><td>Stata overlaps with Python + R</td></tr>
         <tr><td>D11</td><td>Free vs premium AI comparison only if time permits</td><td>Jhon</td><td>Interesting, but secondary to the flagship</td></tr>
         <tr><td>D12</td><td>Flagship: option A, virtual power plants + Taleb-style risk</td><td>Jhon</td><td>Highest score; uses both partners' fields</td></tr>
+        <tr><td>D13</td><td>San Francisco is the primary market; NYC is the comparison</td><td>Jhon</td><td>Local market; SF has negative-price hours, NYC has the July spikes</td></tr>
       </tbody>
     </table>
   </div>
@@ -352,7 +353,7 @@ body.paper .todo{min-height:160px;font-size:20px}
         </ul>
       </div>
     </div>
-    <p class="po">Aggregation does not create value automatically: if households already optimize independently against the same prices, coordination gives the same answer. Finding the mechanisms that do make it valuable is part of the research. Data: NYISO hourly prices plus clearly labelled simulated demand and solar profiles. Wholesale prices are not household bills, and no confidential employer data is used. Full design: <a href="../project/PART2_DESIGN.md">project/PART2_DESIGN.md</a>.</p>
+    <p class="po">Aggregation does not create value automatically: if households already optimize independently against the same prices, coordination gives the same answer. Finding the mechanisms that do make it valuable is part of the research. Data: San Francisco (primary, CAISO) and NYC (comparison, NYISO) hourly prices plus clearly labelled simulated demand and solar profiles. Wholesale prices are not household bills, and no confidential employer data is used. Full design: <a href="../project/PART2_DESIGN.md">project/PART2_DESIGN.md</a>.</p>
   </div>
 </section>
 
@@ -562,7 +563,11 @@ const LOG=[
  ["L42","2026-12-11","20:18","Claude Code · R","Fixes test-first; 22/22 pass; Q3–Q7 to spec","vpp/R/, SPEC.md"],
  ["L43","2026-12-11","20:19","Codex","Verify Part 2 sources","vpp/SOURCES_CHECK.md"],
  ["L44","2026-12-11","","Codex","Build and verify NYISO candidate data pipeline","vpp/data/"],
- ["L45","2026-12-11","20:25","Claude Code","Codex log merged; source check + NYISO data committed","vpp/data/"]
+ ["L45","2026-12-11","20:25","Claude Code","Codex log merged; source check + NYISO data committed","vpp/data/"],
+ ["L46","2026-12-11","","Codex","Verify San Francisco day-ahead price availability","vpp/data/CANDIDATES.md"],
+ ["L47","2026-12-11","20:27","Codex","Build full matched San Francisco and NYC price datasets","vpp/data/"],
+ ["L48","2026-12-11","20:31","Codex","Record modeling recommendations and hand off to Claude Code","report/vpp_decisions_pending.md"],
+ ["L49","2026-12-11","20:33","Jhon","Decision D13: San Francisco primary, NYC comparison","spec, design, Ian's page"]
 ];
 // Process-log table: Dec 11 rows only (the pivot)
 (()=>{const tb=document.querySelector('#logTbl tbody');

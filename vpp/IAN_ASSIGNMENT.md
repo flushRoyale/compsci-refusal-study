@@ -27,7 +27,7 @@ The [decide] items in `vpp/SPEC.md` need your energy-economics judgment. For eac
    - (d) diversity of household peaks
 
    Suggest a value or a range, and say where real VPPs differ from our model.
-3. **NYISO zone and months:** one zone, one spiky month and one calm month.
+3. **Study months:** San Francisco is the primary market (CAISO) and NYC the comparison (NYISO). Five matched 2026 months are already downloaded (`vpp/data/CANDIDATES.md`). Pick the baseline and highlighted months. San Francisco has negative-price hours in April and June, so also say how exports should be paid when prices are negative.
 4. **Battery defaults:** 10 kWh, 5 kW, 95% / 95% efficiency, 20% reserve. Keep or change them.
 5. **Cross-language tolerance** for comparing the Python and R results.
 
@@ -41,7 +41,7 @@ Build the model in `vpp/python/` from `SPEC.md` only.
 
 - Scenarios S1–S4 as linear programs. Suggested tools: `cvxpy` or `scipy.optimize.linprog` (HiGHS), plus `pandas` and `pytest`.
 - Write the tests first, with the expected values worked out by hand from the spec: T1–T6 in SPEC §8. T4 is the two-period benchmark; do it on paper first.
-- Inputs: small synthetic data first, then the cleaned NYISO prices from `vpp/data/clean/` once they exist.
+- Inputs: small synthetic data first, then the cleaned San Francisco prices (and NYC for comparison) from `vpp/data/clean/`.
 - Outputs in the format of SPEC §9, under `vpp/results/python/<run_id>/`.
 - **Independence:** do not open `vpp/R/`, and tell your AI agent not to either. If the spec is unclear, ask Jhon and record the answer in the spec's change log.
 
@@ -87,7 +87,7 @@ Leave a time blank if you didn't note it; don't guess it later. If you can, note
 | When | You give | You get |
 |---|---|---|
 | Sat morning | answers to the [decide] items | frozen `SPEC.md` v1.0 |
-| Sat evening | Python passes T1–T6 | cleaned NYISO prices (if not already in `data/clean/`) |
+| Sat evening | Python passes T1–T6 | nothing: San Francisco and NYC prices are already in `data/clean/` |
 | Sun | Python results for S1–S4 | R results for the comparison |
 | Mon | charts + `VALIDATION.md` | draft slides to review |
 

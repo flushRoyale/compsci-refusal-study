@@ -148,7 +148,7 @@ footer{font-size:14px;color:var(--soft)}
           <tr><td>S4</td><td>coordinated through a VPP operator</td></tr>
         </tbody>
       </table></div>
-      <p class="small" style="margin-top:8px">Each is a linear program: minimize electricity cost subject to energy balance, battery dynamics, capacity, power and reserve limits. Prices: NYISO day-ahead hourly. Demand and solar: clearly labelled synthetic profiles.</p>
+      <p class="small" style="margin-top:8px">Each is a linear program: minimize electricity cost subject to energy balance, battery dynamics, capacity, power and reserve limits. Prices: day-ahead hourly, San Francisco (primary) and New York City (comparison). Demand and solar: clearly labelled synthetic profiles.</p>
     </div>
     <div class="panel zone">
       <h3 style="margin-top:0">The key economics question</h3>
@@ -212,7 +212,7 @@ footer{font-size:14px;color:var(--soft)}
     <ol>
       <li><strong>Export price:</strong> sell exported energy at the wholesale price, or only a fraction of it?</li>
       <li><strong>Why aggregation creates value:</strong> pick 1–2 mechanisms (group peak charge, feeder limit, minimum market size, diversity of peaks), suggest values or a range, and note where real VPPs differ from our model.</li>
-      <li><strong>NYISO zone and months:</strong> one zone, one spiky month and one calm month.</li>
+      <li><strong>Study months:</strong> San Francisco is our primary market (CAISO) and NYC the comparison (NYISO). Five matched 2026 months are already downloaded (<code>vpp/data/CANDIDATES.md</code>). Pick the baseline and highlighted months, and say how exports are paid when prices go negative (San Francisco has negative-price hours in April and June).</li>
       <li><strong>Battery defaults:</strong> 10 kWh, 5 kW, 95% / 95% efficiency, 20% reserve. Keep or change them.</li>
       <li><strong>Cross-language tolerance</strong> for comparing the Python and R results.</li>
     </ol>
@@ -225,7 +225,7 @@ footer{font-size:14px;color:var(--soft)}
     <ul>
       <li>Scenarios S1–S4 as linear programs in <code>vpp/python/</code>, built from the spec only. Suggested: <code>cvxpy</code> or <code>scipy.optimize.linprog</code> (HiGHS), <code>pandas</code>, <code>pytest</code>.</li>
       <li>Tests first, with the expected values worked out by hand: tests T1–T6 in the spec. T4 is the two-period benchmark; do it on paper first.</li>
-      <li>Small synthetic data first, then cleaned NYISO prices once they're in <code>vpp/data/clean/</code>.</li>
+      <li>Small synthetic data first, then the cleaned San Francisco prices (NYC for comparison) in <code>vpp/data/clean/</code>.</li>
       <li>Outputs in the spec's format under <code>vpp/results/python/&lt;run_id&gt;/</code>.</li>
       <li><strong>Independence:</strong> don't open <code>vpp/R/</code>, and tell your agent not to either. If the spec is unclear, ask Jhon and record the answer in the change log.</li>
     </ul>
@@ -272,7 +272,7 @@ footer{font-size:14px;color:var(--soft)}
     <thead><tr><th>When</th><th>You give</th><th>You get</th></tr></thead>
     <tbody>
       <tr><td>Sat morning</td><td>answers to the <code>[decide]</code> items</td><td>frozen spec v1.0</td></tr>
-      <tr><td>Sat evening</td><td>Python passes T1–T6</td><td>cleaned NYISO prices</td></tr>
+      <tr><td>Sat evening</td><td>Python passes T1–T6</td><td>nothing: prices are already in <code>data/clean/</code></td></tr>
       <tr><td>Sun</td><td>Python results for S1–S4</td><td>R results for the comparison</td></tr>
       <tr><td>Mon</td><td>charts + <code>VALIDATION.md</code></td><td>draft slides to review</td></tr>
     </tbody>

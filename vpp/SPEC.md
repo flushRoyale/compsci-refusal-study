@@ -23,7 +23,7 @@ Time: hours t = 1..T, Δt = 1 h. Households: i = 1..N.
 
 | Symbol | Meaning | Unit | Default |
 |---|---|---|---|
-| p_t | wholesale day-ahead price | $/kWh (NYISO $/MWh ÷ 1000) | data |
+| p_t | wholesale day-ahead price | $/kWh (market $/MWh ÷ 1000) | data |
 | q_t | price received for exported energy | $/kWh | [decide] p_t, or a fraction of p_t |
 | d_{i,t} | household demand | kWh | synthetic, documented |
 | s_{i,t} | household solar output | kWh | synthetic, documented |
@@ -86,7 +86,7 @@ Three operating strategies, each optimized and then evaluated:
 
 ## 7. Data
 
-- **Prices:** NYISO day-ahead hourly zonal prices (LBMP) from the official NYISO archive. Zone and period [decide]; suggestion: one zone, one summer month with price spikes, plus one calm month. Record the URL, download date and a SHA-256 checksum of each raw file. Never edit raw files; cleaning code writes to a separate file.
+- **Prices:** day-ahead hourly prices. **Primary market: San Francisco**, CAISO PG&E San Francisco sub-load aggregation point `SLAP_PGSF-APND` (OASIS). **Comparison market: New York City**, NYISO zone J (P-2A zonal LBMP). Both are downloaded for the same five months of 2026 (Apr, Jun, Jul, Aug, Oct); see `vpp/data/CANDIDATES.md`. Study and highlighted months [decide]. Record the URL, download date and a SHA-256 checksum of each raw file. Never edit raw files; cleaning code writes to a separate file.
 - **Demand and solar:** synthetic profiles from a documented generator with a fixed random seed (daily shape + noise; solar zero at night). Each output is labelled "synthetic". OEDI profiles are optional, only if time allows.
 - **Never:** invented prices, confidential employer data, customer data.
 
@@ -132,3 +132,4 @@ Three operating strategies, each optimized and then evaluated:
   - **Q5, peak charge in S1/S2 and the T5 comparison.** Decide whether baselines S1/S2 pay a peak charge (and as a group or per household), whether `total_cost` includes peak charges, and state that T5 compares energy costs at λ = 0.
   - **Q6, tariff wording.** Define the export price q for negative-price hours, and reword "never optimal" for simultaneous charge/discharge: it is feasible in the LP, can tie at q = 0, and is reported whenever it happens.
   - **Q7, zero-cost tolerance for T6/T7.** Use |a − b| ≤ max(abs_tol, rel_tol·|b|) and fix both values (R currently uses rel 1e-6, abs 1e-9).
+- 2026-12-11: **Decision (Jhon): San Francisco (CAISO SLAP_PGSF-APND) is the primary market; NYC (NYISO zone J) is the comparison.** San Francisco has negative-price hours (88 in Apr, 38 in Jun 2026, per Codex's screening), so Q1/Q6 (export price in negative-price hours) must be settled before real runs. Codex's modeling recommendations, pending Jhon and Ian: `report/vpp_decisions_pending.md`.

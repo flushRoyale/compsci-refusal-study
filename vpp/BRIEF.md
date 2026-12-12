@@ -57,7 +57,7 @@ These are logical roles, not simultaneous agents. Start with 2–3 parallel task
 | # | Role | Person | Output |
 |---|---|---|---|
 | 1 | Literature and assumptions check: verify each source in `project/PART2_DESIGN.md` exists and says what we claim | Jhon | `vpp/SOURCES_CHECK.md` |
-| 2 | Data: find the official NYISO archive, download, checksum, clean | Jhon | `vpp/data/` |
+| 2 | Data: CAISO (San Francisco, primary) and NYISO (NYC, comparison) archives; download, checksum, clean (done by Codex, Dec 11) | Jhon | `vpp/data/` |
 | 3 | R model + risk layer | Jhon | `vpp/R/`, results |
 | 4 | Website and documentation | Jhon | `vpp/app/`, `report/` |
 | 5 | Python model | Ian | `vpp/python/`, results |
@@ -125,7 +125,7 @@ The [decide] items in `SPEC.md`:
 
 - export price q
 - the coupling mechanism(s) that give the VPP value, and λ or F
-- NYISO zone and months
+- study months (San Francisco primary, NYC comparison; five matched months are downloaded)
 - the cross-language tolerance
 - r_high
 

@@ -49,14 +49,14 @@ Compare three operating strategies: expected-cost optimization; optimization wit
 
 ## Data and references (found by ChatGPT, not yet checked by us)
 
-- NYISO historical day-ahead prices (public monthly CSV archives; real hourly prices).
+- **Primary (decided Dec 11): San Francisco**, CAISO OASIS day-ahead prices at PG&E San Francisco (`SLAP_PGSF-APND`). **Comparison: New York City**, NYISO zone J day-ahead prices. Five matched 2026 months are downloaded (`vpp/data/`).
 - US DOE virtual power plant material; Berkeley Lab VPP inventory (industry context).
 - Open Energy Data Initiative: simulated building demand profiles (candidate).
 - Taleb, Canetti, Kinda, Loukoianova & Schmieder (2012), *A New Heuristic Measure of Fragility and Tail Risks: Application to Stress Testing*, IMF Working Paper.
 - Schwartz, Andrews & Shapiro (2026), for the AI-research method (reproduce, improve, extend, evaluate; numerical validation).
 - Capability vs use: Anthropic, *Labor market impacts of AI*; METR, task-completion time horizons; Goldsmith-Pinkham, *Will AI replace RAs/Professors/Economists?*
 
-Minimum version: NYISO prices plus transparent, clearly labelled simulated household demand and solar profiles.
+Minimum version: San Francisco prices (NYC as comparison) plus transparent, clearly labelled simulated household demand and solar profiles.
 
 **Cautions.** Wholesale prices are not household tariffs, so modeled system savings are not bill savings. No confidential employer documents or customer data are used.
 
