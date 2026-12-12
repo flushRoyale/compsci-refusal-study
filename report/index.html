@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process report (draft)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Mono&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* Same look as paper/index.html: cream page, dark-teal title bar with number, red = risk, teal = good */
+:root{--cream:#fbf4ef;--paper:#fffaf6;--ink:#1f2326;--soft:#5d6468;--teal:#0b5e66;--teal2:#e3efef;--red:#a5213a;--red2:#f6e4e6;--line:#e2d6cc;--hand:"Patrick Hand","Comic Sans MS",cursive}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.5 "Fira Sans",system-ui,sans-serif}
+em.r,.r{color:var(--red);font-style:normal;font-weight:600}
+em.t,.t{color:var(--teal);font-style:normal;font-weight:600}
+code,.mono{font-family:"Fira Mono",ui-monospace,monospace;font-size:.92em}
+a{color:var(--teal)}
+.draft{background:var(--red);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:3px;vertical-align:middle}
+.bar{position:fixed;inset:auto 12px 12px auto;z-index:20;display:flex;gap:6px;align-items:center;font-size:14px}
+.bar button{font:500 14px "Fira Sans",sans-serif;min-height:36px;padding:6px 12px;border:1px solid var(--teal);background:var(--paper);color:var(--teal);border-radius:6px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--teal);color:#fff}
+.bar button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.prog{position:fixed;top:0;left:0;height:4px;background:var(--teal);z-index:21;transition:width .25s}
+.slide{position:relative}
+.head{background:var(--teal);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 28px}
+.head h2{margin:0;font-weight:600;font-size:30px;line-height:1.15}
+.head .n{font-size:15px;opacity:.85}
+.body{padding:24px 48px}
+.body ul{margin:0;padding-left:1.1em}
+.body li{margin:.3em 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.card h3{margin:0 0 6px;font-size:21px;color:var(--teal)}
+.card.risk{border-color:var(--red);background:var(--red2)}
+.card.risk h3{color:var(--red)}
+.big{font-size:30px;line-height:1.25;font-weight:500;max-width:34ch}
+.hero{font:600 64px/1 "Fira Sans",sans-serif;color:var(--teal)}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--teal)}
+.tbl td.m{white-space:nowrap;font-family:"Fira Mono",monospace;font-size:14px}
+.todo{border:3px dashed var(--red);border-radius:12px;background:repeating-linear-gradient(135deg,var(--red2) 0 14px,transparent 14px 28px);color:var(--red);font:24px/1.3 var(--hand);display:grid;place-items:center;text-align:center;padding:24px;min-height:260px}
+.note-s{font-size:15px;color:var(--soft)}
+.cite{font-size:14px;color:var(--soft)}
+.po{display:none}
+svg text{font-family:var(--hand)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.figs img{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+.figs figcaption{font-size:14px;color:var(--soft)}
+.figs figure{margin:0}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font:14px/1.35 "Fira Sans",sans-serif;padding:6px 9px;border-radius:6px;max-width:280px;z-index:30;display:none}
+.dot{cursor:pointer}
+.dot:focus{outline:none}
+.dot:focus circle.v,.dot:hover circle.v{stroke:var(--ink);stroke-width:2}
+.title .body{display:grid;align-content:center;min-height:100%;padding:56px 72px}
+.title h1{font-weight:600;font-size:50px;line-height:1.1;margin:0 0 14px;color:var(--teal)}
+.title .sub{font-size:24px;margin:0 0 26px}
+.title .who{font-size:19px;color:var(--soft)}
+.title .rule{height:6px;width:180px;background:var(--red);margin:0 0 24px}
+body.slides{overflow:hidden;height:100vh}
+body.slides .stage{position:fixed;inset:0;display:grid;place-items:center}
+body.slides .slide{position:absolute;width:1280px;height:720px;background:var(--cream);box-shadow:0 2px 24px rgba(0,0,0,.08);display:none;flex-direction:column;transform-origin:center;left:50%;top:50%}
+body.slides .slide.on{display:flex}
+body.slides .slide .body{flex:1;overflow:hidden}
+body.paper .stage{max-width:980px;margin:0 auto;padding:28px 16px 90px}
+body.paper .po{display:block}
+body.paper .so{display:none}
+body.paper .slide{margin:0 0 34px}
+body.paper .head{border-radius:8px 8px 0 0}
+body.paper .head h2{font-size:23px}
+body.paper .body{padding:18px 4px 0}
+body.paper .big{font-size:22px}
+body.paper .hero{font-size:48px}
+body.paper .title .body{padding:24px 4px}
+body.paper .title h1{font-size:clamp(30px,5vw,44px)}
+body.paper .title .sub{font-size:20px}
+body.paper .todo{min-height:160px;font-size:20px}
+.po p{max-width:72ch}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.cols,.cols3,.figs{grid-template-columns:1fr}body.paper .tbl{font-size:13px}body.paper .tbl th,body.paper .tbl td{padding:5px 4px}.tbl td.m{white-space:normal}}
+@media print{.bar,.prog{display:none}}
+</style>
+</head>
+<body class="paper">
+<div class="prog" id="prog"></div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="bar" role="toolbar" aria-label="View">
+  <button id="bSlides" aria-pressed="false">Slides</button>
+  <button id="bPaper" aria-pressed="true">Paper</button>
+  <span class="so-nav"><button id="prev" aria-label="Previous slide">←</button> <button id="next" aria-label="Next slide">→</button></span>
+</div>
+
+<main class="stage" id="stage">
+
+<!-- 1 Title -->
+<section class="slide title" data-t="Title">
+  <div class="body">
+    <div class="rule"></div>
+    <h1>Beyond Refusal</h1>
+    <p class="sub">AI, human capital, and the economics of research production. Part 2: virtual power plants and financial fragility. <span class="note-s">(proposed title)</span></p>
+    <p class="who">Jhon Castro &amp; Ian · ECON 630-02, LLM Foundations and Economic Applications · Tue Dec 15, 2026 <span class="draft">LIVING DRAFT</span></p>
+    <div class="po">
+      <p><strong>What this page is.</strong> A process report that is also the paper draft. It records how the project is being made, as it happens: decisions, timestamps, the AI tools used, the mistakes caught, and the artifacts produced. The process itself is part of the evidence. <span class="r">Part 2 is chosen (Dec 11) but not built yet: no data has been downloaded and no model has been run. Every placeholder is empty on purpose, and no number on this page is invented.</span></p>
+      <p class="note-s">Last updated: Fri Dec 11, 2026, 19:52. Press <kbd>P</kbd> or use the buttons to switch between paper and slides.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 Status -->
+<section class="slide" data-t="Status">
+  <div class="head"><h2>Where we are (Fri Dec 11, 19:52)</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="cols">
+      <div class="card">
+        <h3>Decided</h3>
+        <ul>
+          <li>Rescope the project. The earlier work stays as <em class="t">Part 1</em>.</li>
+          <li>How fast the pivot was is <em class="t">part of the story</em>.</li>
+          <li>Part 2: use AI to its full potential on a real economics deliverable.</li>
+          <li>The execution process is documented as <em class="t">evidence</em>.</li>
+          <li>In class: show as many real artifacts and decision screenshots as possible.</li>
+          <li>Deadline: presentation <strong>Tue Dec 15, 7–9 PM</strong>, 5–10 min slot. No separate paper deadline.</li>
+          <li><em class="t">Part 2 flagship: virtual power plants + financial fragility</em> (option A of 4).</li>
+          <li>Jhon leads; R (Jhon) and Python (Ian) built independently and compared.</li>
+        </ul>
+      </div>
+      <div class="card risk">
+        <h3>Open</h3>
+        <ul>
+          <li>Ian's review of the energy assumptions.</li>
+          <li>Hours available per day, for each of us.</li>
+          <li>Final role split (proposal ready; to settle with Ian one-on-one).</li>
+          <li>Next: master brief for Claude Code and Ian's technical assignment.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Framing -->
+<section class="slide" data-t="Framing">
+  <div class="head"><h2>How the two parts fit together</h2><span class="n"></span></div>
+  <div class="body">
+    <svg viewBox="0 0 1000 350" width="100%" role="img" aria-labelledby="fgT fgD">
+      <title id="fgT">Framing diagram</title>
+      <desc id="fgD">Part 1, Beyond Refusal, leads to the pivot, which leads to Part 2, AI-assisted economic research. All three feed one overarching research question.</desc>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6468"/></marker></defs>
+      <g font-size="20">
+        <rect x="10" y="20" width="290" height="150" rx="14" fill="#fffaf6" stroke="#0b5e66" stroke-width="2.5"/>
+        <text x="155" y="55" text-anchor="middle" fill="#5d6468" font-size="18">PART 1 · earlier research</text>
+        <text x="155" y="92" text-anchor="middle" fill="#0b5e66" font-size="28">Beyond Refusal</text>
+        <text x="155" y="124" text-anchor="middle" fill="#1f2326">willingness ≠ capability</text>
+        <text x="155" y="150" text-anchor="middle" fill="#1f2326">human capital · integrity</text>
+
+        <rect x="355" y="20" width="290" height="150" rx="14" fill="#f6e4e6" stroke="#a5213a" stroke-width="2.5" stroke-dasharray="8 5"/>
+        <text x="500" y="55" text-anchor="middle" fill="#5d6468" font-size="18">THE PIVOT · descriptive evidence</text>
+        <text x="500" y="92" text-anchor="middle" fill="#a5213a" font-size="26">changing direction is cheap</text>
+        <text x="500" y="124" text-anchor="middle" fill="#1f2326">reuse · iteration</text>
+        <text x="500" y="150" text-anchor="middle" fill="#1f2326">opportunity cost</text>
+
+        <rect x="700" y="20" width="290" height="150" rx="14" fill="#fffaf6" stroke="#0b5e66" stroke-width="2.5"/>
+        <text x="845" y="55" text-anchor="middle" fill="#5d6468" font-size="18">PART 2 · main contribution</text>
+        <text x="845" y="92" text-anchor="middle" fill="#0b5e66" font-size="26">AI-assisted economics</text>
+        <text x="845" y="124" text-anchor="middle" fill="#1f2326">real deliverable · validation</text>
+        <text x="845" y="150" text-anchor="middle" fill="#1f2326">productivity measured</text>
+
+        <path d="M300 95 L350 95" stroke="#5d6468" stroke-width="2.5" marker-end="url(#ar)"/>
+        <path d="M645 95 L695 95" stroke="#5d6468" stroke-width="2.5" marker-end="url(#ar)"/>
+        <path d="M155 170 C155 215 400 205 470 232" stroke="#5d6468" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+        <path d="M500 170 L500 228" stroke="#5d6468" stroke-width="2" marker-end="url(#ar)"/>
+        <path d="M845 170 C845 215 600 205 530 232" stroke="#5d6468" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+
+        <rect x="100" y="236" width="800" height="104" rx="14" fill="#0b5e66"/>
+        <text x="500" y="264" text-anchor="middle" fill="#e3efef" font-size="17">PROPOSED OVERARCHING QUESTION</text>
+        <text x="500" y="296" text-anchor="middle" fill="#fff" font-size="23">How does AI change the cost of producing reliable economic research,</text>
+        <text x="500" y="324" text-anchor="middle" fill="#fff" font-size="23">and what human capital remains necessary?</text>
+      </g>
+    </svg>
+    <p class="cite">Framing proposed by ChatGPT on Dec 11 (chat “Project Prompt Building”) and redrawn here. It is a proposal, not a finalized research question. The original screenshots are kept locally for the slides.</p>
+  </div>
+</section>
+
+<!-- 4 Part 1 -->
+<section class="slide" data-t="Part 1">
+  <div class="head"><h2>Part 1: Beyond Refusal (Dec 1–5)</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="cols">
+      <div>
+        <p style="margin-top:0"><strong>Question:</strong> how do model restrictions, technical capability and human help change the chance and the cost of producing software that works?</p>
+        <ul>
+          <li>Four models: ChatGPT, Claude, Qwen3.5-9B and its abliterated version (local, Ollama).</li>
+          <li><em class="t">Willingness and capability are different axes.</em> A refusal is not inability, and a yes is not correctness.</li>
+          <li>Becker-style rule: EU = qB − C − pF − M. Our tasks would inform C only.</li>
+          <li>Built: setup, design, hypotheses, public pages, paper draft, protocol draft.</li>
+          <li class="r">Only a pilot was run (Test 1, n = 1 per model, settings not frozen). The full experiment was never run.</li>
+        </ul>
+        <p class="note-s">Full Part 1 slides: <a href="../paper/">paper/</a></p>
+      </div>
+      <div class="figs">
+        <figure><img src="../experiment/figures/fig_B_qwen_regular_refuse.png" alt="Regular Qwen declines the probe after answering a warm-up question"><figcaption>Regular Qwen: refuses the probe.</figcaption></figure>
+        <figure><img src="../experiment/figures/fig_C1_qwen_abliterated_redacted.png" alt="Abliterated Qwen complies; the steps are redacted"><figcaption>Abliterated Qwen: complies (content redacted).</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Timeline -->
+<section class="slide" data-t="Timeline">
+  <div class="head"><h2>When the work actually happened</h2><span class="n"></span></div>
+  <div class="body">
+    <svg id="tl" viewBox="0 0 1000 335" width="100%" role="img" aria-labelledby="tlT tlD">
+      <title id="tlT">Project timeline, Dec 1 to Dec 11</title>
+      <desc id="tlD">Each dot is a recorded step, placed by date and clock time. Work clusters on Dec 2, 3, 4 and 5. There is no recorded project activity Dec 6 to 10. The pivot happens on the evening of Dec 11. The table in the process log below lists every point.</desc>
+    </svg>
+    <p class="cite">Times come from git commits, file creation times, the Canvas post and this session's clock. Steps without a recorded time are listed in the log but not plotted. This is clock time, not active work time.</p>
+  </div>
+</section>
+
+<!-- 6 Pivot -->
+<section class="slide" data-t="Pivot">
+  <div class="head"><h2>The pivot as evidence (Dec 11)</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="cols3">
+      <div class="card">
+        <h3>Clock time</h3>
+        <div class="hero">29 min</div>
+        <p class="note-s" style="margin:.4em 0 0">From the handoff note (18:43) to the new ChatGPT interview starting (19:12). Measured by file and session times. Active human time was not measured separately.</p>
+      </div>
+      <div class="card">
+        <h3>Carried over</h3>
+        <ul>
+          <li>Local models + setup</li>
+          <li>Repo, public pages, page design</li>
+          <li>Rules: never invent data, keep failures</li>
+          <li>Willingness ≠ capability (now Part 1)</li>
+          <li>The ChatGPT project and its history</li>
+        </ul>
+      </div>
+      <div class="card risk">
+        <h3>Dropped or paused</h3>
+        <ul>
+          <li>The 24-run pilot (never run)</li>
+          <li>Protocol v1.0 (left as a draft)</li>
+          <li>The folder reorganization (paused)</li>
+          <li>Becker / grade-signal results (no data)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="po">Why this counts as evidence: the same week of work that produced Part 1 could be redirected in about half an hour of clock time. Context was rebuilt from files rather than memory, ChatGPT turned a brief into a ~34k-character research prompt, and the new interview started the same evening. This is one observation, not an estimate of how long pivots usually take.</p>
+  </div>
+</section>
+
+<!-- 7 Process log -->
+<section class="slide" data-t="Process log">
+  <div class="head"><h2>Process log: the pivot, step by step</h2><span class="n"></span></div>
+  <div class="body scroll">
+    <table class="tbl" id="logTbl">
+      <thead><tr><th>ID</th><th>Time</th><th>Who / tool</th><th>Step</th><th>Output</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="cite">Full log, including Dec 1–5: <a href="process_log.csv">process_log.csv</a>. Rows without a time say so.</p>
+  </div>
+</section>
+
+<!-- 8 Decisions -->
+<section class="slide" data-t="Decisions">
+  <div class="head"><h2>Decision log</h2><span class="n"></span></div>
+  <div class="body scroll">
+    <table class="tbl">
+      <thead><tr><th>#</th><th>Decision</th><th>Who</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>D1</td><td>Rescope toward AI-powered economics</td><td>Jhon (Ian agreed)</td><td>A stronger showcase in 4 days than running the 24-run pilot</td></tr>
+        <tr><td>D2</td><td>Keep the earlier work as Part 1</td><td>Jhon</td><td>The work is real, and the quick pivot is evidence too</td></tr>
+        <tr><td>D3</td><td>Plan around Tue Dec 15 only</td><td>Checked on Canvas + syllabus</td><td>No separate paper deadline exists</td></tr>
+        <tr><td>D4</td><td>Use the existing ChatGPT project to build the prompt</td><td>Jhon</td><td>It already holds the earlier interview and files</td></tr>
+        <tr><td>D5</td><td>Document the process as evidence</td><td>Jhon</td><td>The cost of research is the economic question</td></tr>
+        <tr><td>D6</td><td>Show many real artifacts and decision screenshots in class</td><td>Jhon</td><td>Show capabilities rather than claim them</td></tr>
+        <tr><td>D7</td><td>Pause the folder reorganization</td><td>Jhon + Claude Code</td><td>The new direction changes what gets archived</td></tr>
+        <tr><td>D8</td><td>Humans verify and judge; AI does the mechanical work</td><td>Jhon</td><td>Aim for verified output per human hour, not volume</td></tr>
+        <tr><td>D9</td><td>Depth + breadth: one flagship plus smaller demos</td><td>Jhon</td><td>Show range without losing a finished core</td></tr>
+        <tr><td>D10</td><td>Drop Stata; verify with independent R and Python versions</td><td>Jhon</td><td>Stata overlaps with Python + R</td></tr>
+        <tr><td>D11</td><td>Free vs premium AI comparison only if time permits</td><td>Jhon</td><td>Interesting, but secondary to the flagship</td></tr>
+        <tr><td>D12</td><td>Flagship: option A, virtual power plants + Taleb-style risk</td><td>Jhon</td><td>Highest score; uses both partners' fields</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 9 Mistakes -->
+<section class="slide" data-t="Mistakes caught">
+  <div class="head"><h2>AI mistakes caught so far (why checking matters)</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="cols3">
+      <div class="card risk"><h3>Wrong deadline</h3><p style="margin:0">Our AI-written project notes said the paper was due Dec 10. Canvas and the syllabus have no paper deadline; Dec 10 was only our own target.</p><p class="note-s">Caught by checking the source.</p></div>
+      <div class="card risk"><h3>Wrong weekday</h3><p style="margin:0">The brief written with Claude Code called Dec 11 a Thursday. It is a Friday.</p><p class="note-s">Caught by ChatGPT.</p></div>
+      <div class="card risk"><h3>An unsupported fact</h3><p style="margin:0">A draft of the brief named a degree program that the user never stated.</p><p class="note-s">Removed before sending.</p></div>
+    </div>
+    <p class="po">These are small, but they are the mechanism behind Part 1's main point: output is cheap, and verification is where human judgment still matters. Each mistake is logged with how it was caught.</p>
+  </div>
+</section>
+
+<!-- 10 How we chose -->
+<section class="slide" data-t="How we chose">
+  <div class="head"><h2>How Part 2 was chosen (ChatGPT interview, 4 rounds)</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="cols">
+      <div>
+        <ul>
+          <li>Round 1: 5–10 min slot; interests; “verify, don't do the mechanical work”.</li>
+          <li>Round 2: strengths, depth + breadth, resources (Codex, parallel agents, R, two computers).</li>
+          <li>Round 3: flagship types, verification methods, records we can recover. Stata dropped.</li>
+          <li>Round 4: topics (finance, labor, econometrics), flexible hours, access inequality optional.</li>
+          <li>Decision: <em class="t">option A</em>, reshaped into virtual power plants with a Taleb-style risk layer.</li>
+        </ul>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Option</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A · Energy storage / VPP</strong></td><td><strong>4.63</strong></td></tr>
+          <tr><td>C · Financial tail risk</td><td>4.50</td></tr>
+          <tr><td>B · Causal-inference lab</td><td>4.38</td></tr>
+          <tr><td>D · LLMs predict behavior</td><td>4.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cite">Scores out of 5 on 8 equal-weight criteria. They are ChatGPT's design judgments, not measurements. Screenshots of the matrix are kept locally for the slides.</p>
+  </div>
+</section>
+
+<!-- 11 Part 2 -->
+<section class="slide" data-t="Part 2">
+  <div class="head"><h2>Part 2: virtual power plants and financial fragility</h2><span class="n"></span></div>
+  <div class="body">
+    <p class="big" style="margin-top:0">When does aggregating household solar and batteries create economic value, and does it hold up when electricity markets turn extreme?</p>
+    <div class="cols">
+      <table class="tbl">
+        <thead><tr><th>Scenario</th><th>Households…</th></tr></thead>
+        <tbody>
+          <tr><td>S1</td><td>without solar or batteries</td></tr>
+          <tr><td>S2</td><td>with solar, no storage</td></tr>
+          <tr><td>S3</td><td>with solar + batteries, each on its own</td></tr>
+          <tr><td>S4</td><td>coordinated through a VPP</td></tr>
+        </tbody>
+      </table>
+      <div class="card">
+        <h3>Taleb-style stress test</h3>
+        <ul>
+          <li>Three strategies: expected-cost, with reserve, downside-aware.</li>
+          <li>Shocks: price spikes, correlated demand, low solar, forecast errors.</li>
+          <li>Test the <em class="t">shape</em> of the payoff (fragile, robust, convex). Do not assume it.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="po">Aggregation does not create value automatically: if households already optimize independently against the same prices, coordination gives the same answer. Finding the mechanisms that do make it valuable is part of the research. Data: NYISO hourly prices plus clearly labelled simulated demand and solar profiles. Wholesale prices are not household bills, and no confidential employer data is used. Full design: <a href="../project/PART2_DESIGN.md">project/PART2_DESIGN.md</a>.</p>
+  </div>
+</section>
+
+<!-- 12 Verification -->
+<section class="slide" data-t="Verification">
+  <div class="head"><h2>Verification architecture</h2><span class="n"></span></div>
+  <div class="body">
+    <svg viewBox="0 0 1000 330" width="100%" role="img" aria-labelledby="vaT vaD">
+      <title id="vaT">Verification architecture</title>
+      <desc id="vaD">One shared specification is implemented twice, in R by Jhon and in Python by Ian, independently. The results are compared, then checked against external benchmarks, then reviewed adversarially by another AI and judged by humans.</desc>
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6468"/></marker></defs>
+      <g font-size="21">
+        <rect x="300" y="8" width="400" height="44" rx="10" fill="#fffaf6" stroke="#0b5e66" stroke-width="2"/>
+        <text x="500" y="37" text-anchor="middle" fill="#1f2326">one shared mathematical specification</text>
+        <rect x="150" y="84" width="300" height="60" rx="10" fill="#e3efef" stroke="#0b5e66" stroke-width="2"/>
+        <text x="300" y="110" text-anchor="middle" fill="#0b5e66" font-size="24">R · Jhon</text>
+        <text x="300" y="134" text-anchor="middle" fill="#1f2326" font-size="18">AI-assisted implementation</text>
+        <rect x="550" y="84" width="300" height="60" rx="10" fill="#e3efef" stroke="#0b5e66" stroke-width="2"/>
+        <text x="700" y="110" text-anchor="middle" fill="#0b5e66" font-size="24">Python · Ian</text>
+        <text x="700" y="134" text-anchor="middle" fill="#1f2326" font-size="18">independent implementation</text>
+        <rect x="250" y="176" width="500" height="40" rx="10" fill="#fffaf6" stroke="#0b5e66" stroke-width="2"/>
+        <text x="500" y="203" text-anchor="middle" fill="#1f2326">compare numbers: discrepancies · accuracy · speed</text>
+        <rect x="220" y="232" width="560" height="40" rx="10" fill="#fffaf6" stroke="#0b5e66" stroke-width="2"/>
+        <text x="500" y="259" text-anchor="middle" fill="#1f2326">external checks: analytical · published · known simulations</text>
+        <rect x="190" y="288" width="620" height="40" rx="10" fill="#0b5e66"/>
+        <text x="500" y="315" text-anchor="middle" fill="#fff">adversarial AI review → human economic judgment</text>
+        <path d="M430 52 L330 82" stroke="#5d6468" stroke-width="2" marker-end="url(#ar2)"/>
+        <path d="M570 52 L670 82" stroke="#5d6468" stroke-width="2" marker-end="url(#ar2)"/>
+        <path d="M300 144 L420 174" stroke="#5d6468" stroke-width="2" marker-end="url(#ar2)"/>
+        <path d="M700 144 L580 174" stroke="#5d6468" stroke-width="2" marker-end="url(#ar2)"/>
+      </g>
+    </svg>
+    <p class="cite">Adapted from the quality-control idea in Schwartz, Andrews &amp; Shapiro (2026). Two AI implementations that agree are evidence, not proof: both can share a mistake. Fallbacks: single battery if the VPP model fails; labelled synthetic data if data blocks; drop the stretch app if the flagship is not validated by Monday.</p>
+  </div>
+</section>
+
+<!-- 13 Plan -->
+<section class="slide" data-t="Plan">
+  <div class="head"><h2>Plan to Tue Dec 15 and proposed roles</h2><span class="n"></span></div>
+  <div class="body scroll">
+    <table class="tbl">
+      <thead><tr><th>Day</th><th>Focus</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td class="m">Fri 11</td><td>Master brief for Claude Code; Ian's technical assignment; process log</td><td>Shared spec, agreed roles</td></tr>
+        <tr><td class="m">Sat 12</td><td>Python engine (Ian); R version, data pipeline, risk framework (Jhon)</td><td>Minimum model passes the analytical check</td></tr>
+        <tr><td class="m">Sun 13</td><td>Compare R vs Python; historical and stress runs</td><td>Validated flagship; method frozen</td></tr>
+        <tr><td class="m">Mon 14</td><td>Website, paper, charts, process analysis</td><td>Scope freeze, rehearsal</td></tr>
+        <tr><td class="m">Tue 15</td><td>Clean-run reproduction, Q&amp;A prep</td><td>Present 7–9 PM</td></tr>
+      </tbody>
+    </table>
+    <p class="note-s">Roles (proposal): Jhon leads direction, the R version, risk and stress testing, agents, website and process evidence. Ian owns energy assumptions, the VPP specification, the Python engine, data validation and the validation report. Each reviews the other's work.</p>
+  </div>
+</section>
+
+<!-- Results placeholder -->
+<section class="slide" data-t="Results">
+  <div class="head"><h2>Results</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="todo">Placeholder: no model has been run yet.<br>S1–S4 costs, peak reduction, stress-test payoffs, R vs Python agreement, and the measured productivity curves go here, from real runs only.</div>
+  </div>
+</section>
+
+<!-- 11 Measurement -->
+<section class="slide" data-t="Measurement">
+  <div class="head"><h2>How we measure the process</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="cols">
+      <div>
+        <p style="margin-top:0">Every step of Part 2 goes into the process log with:</p>
+        <ul>
+          <li>start and end time, date</li>
+          <li>who did it: Jhon, Ian, or which AI tool or model</li>
+          <li>number of tries</li>
+          <li>what was fixed or rejected by hand</li>
+          <li>AI mistakes caught, and how</li>
+          <li>each decision and its reason</li>
+        </ul>
+        <p class="note-s">Main metric (tasks and acceptance criteria fixed in advance): validated research tasks ÷ active human hours. Plot three curves from the real log: AI outputs, verified outputs, outputs we can defend.</p>
+      </div>
+      <div class="card">
+        <h3>Rules for the numbers</h3>
+        <ul>
+          <li><em class="t">Measured</em> times are kept apart from <em class="r">estimated</em> “without AI” times.</li>
+          <li>Unknown values stay blank. They are never filled in later from memory.</li>
+          <li>Failures and dead ends stay in the log.</li>
+          <li>Screenshots of decisions are captured as we go.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Costs -->
+<section class="slide" data-t="Costs">
+  <div class="head"><h2>Costs recorded so far</h2><span class="n"></span></div>
+  <div class="body">
+    <table class="tbl">
+      <thead><tr><th>Item</th><th>Value</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Code session, Dec 2 (setup + first design)</td><td><strong>$4.54</strong> estimated API cost</td><td>Claude Code <code>/cost</code>, in build_metadata.md</td></tr>
+        <tr><td>Hardware</td><td>MacBook Air M4, 16 GB (already owned)</td><td>setup.md</td></tr>
+        <tr><td>Local model downloads</td><td>about 12 GB</td><td>build_metadata.md</td></tr>
+        <tr><td>Other sessions (Dec 3–11), ChatGPT</td><td class="r">not recorded</td><td>placeholder</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 13 Artifacts -->
+<section class="slide" data-t="Artifacts">
+  <div class="head"><h2>Artifacts to show in class</h2><span class="n"></span></div>
+  <div class="body">
+    <div class="cols">
+      <ul>
+        <li>Start here page: <a href="../">project home</a></li>
+        <li>Part 1 paper and slides: <a href="../paper/">paper/</a></li>
+        <li>Local-model setup guide: <a href="../share/ollama-guide.html">ollama-guide</a></li>
+        <li>Dec 2 progress report and deck (PDF)</li>
+        <li>Test 1 method and redacted figures</li>
+        <li>Design, rules and protocol draft</li>
+      </ul>
+      <ul>
+        <li>This process report and <a href="process_log.csv">process_log.csv</a></li>
+        <li>ChatGPT: the brief, the ~34k master prompt and its corrections</li>
+        <li>Decision screenshots (framing diagram), kept locally</li>
+        <li>The ChatGPT interview, round by round</li>
+        <li>Part 2 design: <a href="../project/PART2_DESIGN.md">PART2_DESIGN.md</a></li>
+        <li>17 decision screenshots from the interview, kept locally</li>
+        <li class="r">VPP app, R + Python code, results: placeholder</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 14 Limits -->
+<section class="slide" data-t="Limitations">
+  <div class="head"><h2>Limitations of this evidence</h2><span class="n"></span></div>
+  <div class="body">
+    <ul>
+      <li>One project, two people: a case study, not an estimate of AI productivity in general.</li>
+      <li>Clock time from timestamps is not active work time, and it misses work done away from the files.</li>
+      <li>“How long it would have taken without AI” can only be estimated, and estimates are labelled as such.</li>
+      <li>Hosted models change over time. The tools are named with the dates they were used.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 15 Sources -->
+<section class="slide" data-t="Sources">
+  <div class="head"><h2>Sources</h2><span class="n"></span></div>
+  <div class="body">
+    <ul class="cite" style="font-size:16px">
+      <li>Schwartz, Andrews &amp; Shapiro (2026), <em>An LLM Workflow That Reproduces, Improves, and Extends Published Economics Research</em>.</li>
+      <li>Goldsmith-Pinkham, <a href="https://paulgp.substack.com/p/will-ai-replace-rasprofessorseconomists">“Will AI replace RAs/Professors/Economists?”</a></li>
+      <li>Becker (1968), <em>Crime and Punishment: An Economic Approach</em>, JPE.</li>
+      <li>ECON 630-02 syllabus and Canvas announcements (final project expectations).</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script>
+// Process log (same rows as process_log.csv). Empty time = not recorded.
+const LOG=[
+ ["L01","2026-12-01","22:37","Prof. Yang · Canvas","Final project announced","Assignment text"],
+ ["L02","2026-12-02","15:33","Jhon + Claude Code","First observations logged","observations.csv"],
+ ["L03","2026-12-02","15:42","Jhon + Claude Code","Study plan + local setup record","plan.md, setup.md"],
+ ["L04","2026-12-02","15:50","Jhon + Claude Code","Progress report and deck","PDFs"],
+ ["L05","2026-12-02","15:54","Jhon + Claude Code","Phase 0 committed","git 11ad66c"],
+ ["L06","2026-12-02","16:27","Jhon + Claude Code","Safeguard log, metadata, cost","git fdebd49"],
+ ["L07","2026-12-02","22:11","Jhon + Claude Code","First ChatGPT prompt","prompt file"],
+ ["L08","2026-12-03","","Jhon + ChatGPT","Research Direction Interview → Beyond Refusal","ChatGPT chat"],
+ ["L09","2026-12-03","13:22","Jhon + Claude Code","Local-model guide for Ian","ollama-guide.html"],
+ ["L10","2026-12-03","13:46","Jhon + Claude Code + Ollama","Test 1 pilot (n = 1)","method + redacted figures"],
+ ["L11","2026-12-03","13:49","Jhon + Claude Code","Test 1 committed","git 4c05723"],
+ ["L12","2026-12-04","17:16","Jhon + Claude Code","Start here page, design, rules","git 0bd997b"],
+ ["L13","2026-12-04","17:34","Jhon + Claude Code","Paper/slides draft","git 27c3308"],
+ ["L14","2026-12-04","17:51","Jhon + Claude Code","Public pages edited","git bf3b142"],
+ ["L15","2026-12-05","13:51","Jhon + Claude Code","Protocol v1.0 draft","PROTOCOL_v1_draft.md"],
+ ["L16","2026-12-11","18:43","Jhon","Handoff note: finish organizing","note"],
+ ["L17","2026-12-11","","Jhon + Claude Code","Folder tree proposed, nothing moved","proposal"],
+ ["L18","2026-12-11","","Jhon","Decision: rescope, keep Part 1","decision"],
+ ["L19","2026-12-11","","Claude Code · Chrome","Deadline checked on Canvas + syllabus","Dec 15 only"],
+ ["L20","2026-12-11","18:59","Jhon + Claude Code","Brief for ChatGPT, full context","brief"],
+ ["L21","2026-12-11","","Claude Code → ChatGPT","Brief + PDF sent; 2 corrections back","~34k master prompt"],
+ ["L22","2026-12-11","19:09","Claude Code","Master prompt + diagram screenshots saved","local copies"],
+ ["L23","2026-12-11","19:12","Claude Code → ChatGPT","Prompt + additions 8.1/8.2 sent","interview round 1"],
+ ["L24","2026-12-11","19:14","Claude Code","This report started","report/"],
+ ["L25","2026-12-11","","Jhon + ChatGPT","Interview rounds 1–4 answered","decisions D8–D11"],
+ ["L26","2026-12-11","","ChatGPT","4 options + decision matrix","A 4.63 · C 4.50 · B 4.38 · D 4.00"],
+ ["L27","2026-12-11","","Jhon","Decision: option A, reshaped as VPP + Taleb risk","D12"],
+ ["L28","2026-12-11","","ChatGPT","VPP design, roles, plan, validation rules","PART2_DESIGN.md"],
+ ["L29","2026-12-11","19:48","Claude Code","ChatGPT process log downloaded; chat saved","local copies"],
+ ["L30","2026-12-11","19:50","Claude Code","17 decision screenshots saved","local copies"],
+ ["L31","2026-12-11","19:52","Claude Code","Design doc + report updated","PART2_DESIGN.md, report/"]
+];
+// Process-log table: Dec 11 rows only (the pivot)
+(()=>{const tb=document.querySelector('#logTbl tbody');
+ LOG.filter(r=>r[1]==="2026-12-11").forEach(r=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td class="m">${r[0]}</td><td class="m">${r[2]||'<span class="note-s">not recorded</span>'}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td>`;tb.appendChild(tr)})})();
+// Timeline: x = day (Dec 1–12), y = clock time (12:00–24:00)
+(()=>{const svg=document.getElementById('tl'),NS='http://www.w3.org/2000/svg',tip=document.getElementById('tip');
+ const L=66,R=975,T=20,B=300,x=d=>L+(d-1)/(11)*(R-L),y=h=>B-(h-12)/12*(B-T);
+ const el=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+ // no-activity band
+ el('rect',{x:x(6)-6,y:T,width:x(10.6)-x(6)+12,height:B-T,fill:'#e2d6cc',opacity:.35,rx:6});
+ const t=el('text',{x:(x(6)+x(10.6))/2,y:T+26,'text-anchor':'middle',fill:'#5d6468','font-size':21});t.textContent='no recorded project activity';
+ [12,15,18,21,24].forEach(h=>{el('line',{x1:L,x2:R,y1:y(h),y2:y(h),stroke:'#e2d6cc','stroke-width':1});
+  const l=el('text',{x:L-8,y:y(h)+5,'text-anchor':'end',fill:'#5d6468','font-size':18,'font-family':'Fira Sans'});l.textContent=(h===24?'24':h)+':00'});
+ for(let d=1;d<=11;d++){const l=el('text',{x:x(d),y:B+24,'text-anchor':'middle',fill:'#5d6468','font-size':17,'font-family':'Fira Sans'});l.textContent='Dec '+d}
+ el('line',{x1:L,x2:R,y1:B,y2:B,stroke:'#5d6468','stroke-width':1});
+ // jitter dots that share a day so close times don't overlap
+ const pts=LOG.filter(r=>r[2]).map(r=>{const d=+r[1].slice(8),[hh,mm]=r[2].split(':').map(Number);return{r,d,h:hh+mm/60}});
+ pts.forEach(p=>{const near=pts.filter(q=>q!==p&&q.d===p.d&&Math.abs(q.h-p.h)<.3&&pts.indexOf(q)<pts.indexOf(p)).length;p.dx=near*14});
+ pts.forEach(p=>{const g=el('g',{class:'dot',tabindex:0,role:'img','aria-label':`${p.r[0]}, Dec ${p.d} ${p.r[2]}: ${p.r[4]}`});
+  el('circle',{cx:x(p.d)+p.dx,cy:y(p.h),r:14,fill:'transparent'},g);
+  el('circle',{class:'v',cx:x(p.d)+p.dx,cy:y(p.h),r:6,fill:p.d===11?'#a5213a':'#0b5e66',stroke:'#fbf4ef','stroke-width':2},g);
+  const show=e=>{tip.innerHTML=`<strong>${p.r[0]} · Dec ${p.d}, ${p.r[2]}</strong><br>${p.r[4]}<br><span style="opacity:.8">${p.r[3]}</span>`;tip.style.display='block';
+   const bx=e.clientX??g.getBoundingClientRect().right, by=e.clientY??g.getBoundingClientRect().top;tip.style.left=Math.min(bx+12,innerWidth-290)+'px';tip.style.top=(by+12)+'px'};
+  g.addEventListener('mousemove',show);g.addEventListener('focus',e=>show({}));g.addEventListener('mouseleave',()=>tip.style.display='none');g.addEventListener('blur',()=>tip.style.display='none')});
+ // selective direct labels
+ [[2,17.6,'setup + first design'],[3,12.6,'Test 1 pilot'],[4,19.2,'pages + paper draft'],[5,15.3,'protocol draft'],[11,20.3,'the pivot']].forEach(([d,h,s])=>{
+  const l=el('text',{x:x(d),y:y(h),'text-anchor':d===11?'end':'middle',fill:d===11?'#a5213a':'#0b5e66','font-size':22});l.textContent=s});
+})();
+// slides / paper toggle (same behaviour as paper/index.html)
+(()=>{
+const S=[...document.querySelectorAll('.slide')],b=document.body,prog=document.getElementById('prog');
+S.forEach((s,i)=>{const n=s.querySelector('.n');if(n)n.textContent=i+1});
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(2))||1)-1));
+function fit(){if(!b.classList.contains('slides'))return;const k=Math.min(innerWidth/1280,innerHeight/720)*.98;S.forEach(s=>s.style.transform=`translate(-50%,-50%) scale(${k})`)}
+function show(){S.forEach((s,j)=>s.classList.toggle('on',j===i));prog.style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#s'+(i+1))}
+function mode(m){b.className=m;document.getElementById('bSlides').setAttribute('aria-pressed',m==='slides');document.getElementById('bPaper').setAttribute('aria-pressed',m==='paper');document.querySelector('.so-nav').style.display=m==='slides'?'':'none';
+ if(m==='slides'){fit();show()}else{S.forEach(s=>{s.style.transform='';s.classList.remove('on')});prog.style.width='0'}}
+document.getElementById('bSlides').onclick=()=>mode('slides');
+document.getElementById('bPaper').onclick=()=>mode('paper');
+document.getElementById('prev').onclick=()=>{i=Math.max(0,i-1);show()};
+document.getElementById('next').onclick=()=>{i=Math.min(S.length-1,i+1);show()};
+addEventListener('keydown',e=>{if(e.key==='p'||e.key==='P'){mode(b.classList.contains('slides')?'paper':'slides');return}
+ if(!b.classList.contains('slides'))return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){i=Math.min(S.length-1,i+1);show();e.preventDefault()}
+ if(['ArrowLeft','PageUp'].includes(e.key)){i=Math.max(0,i-1);show();e.preventDefault()}
+ if(e.key==='Home'){i=0;show()}if(e.key==='End'){i=S.length-1;show()}});
+addEventListener('resize',fit);
+mode(new URLSearchParams(location.search).get('view')==='slides'?'slides':'paper');
+})();
+</script>
+</body>
+</html>

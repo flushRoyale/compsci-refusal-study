@@ -1,0 +1,32 @@
+id,date,time,time_source,actor,tool,step,output,ai_mistake_caught,notes
+L01,2026-12-01,22:37,Canvas post time,Prof. Yang,Canvas,Final project announced,Assignment text (any format; present and defend),,
+L02,2026-12-02,15:33,file created,Jhon + Claude Code,Claude Code,First observations logged,observations.csv,,
+L03,2026-12-02,15:42,file created,Jhon + Claude Code,Claude Code,Study plan and local setup record,plan.md; setup.md,,Ollama + both Qwen models installed
+L04,2026-12-02,15:50,file created,Jhon + Claude Code,Claude Code,Progress report and slide deck,share/progress_report.pdf; share/progress_deck.pdf,,
+L05,2026-12-02,15:54,git commit 11ad66c,Jhon + Claude Code,Claude Code,Phase 0 committed,repo,,
+L06,2026-12-02,16:27,git commit fdebd49,Jhon + Claude Code,Claude Code,Safeguard log + build metadata + session cost,safeguard_log.md; build_metadata.md,,Session cost $4.54 (Claude Code /cost)
+L07,2026-12-02,22:11,file created,Jhon + Claude Code,Claude Code,First ChatGPT prompt (define the research question),local prompt file,,
+L08,2026-12-03,,not recorded,Jhon + ChatGPT,ChatGPT,Research Direction Interview -> Candidate C (Beyond Refusal),ChatGPT chat,,Time not recorded
+L09,2026-12-03,13:22,file created,Jhon + Claude Code,Claude Code,Partner setup guide for local models,share/ollama-guide.html,,
+L10,2026-12-03,13:46,file created,Jhon + Claude Code,Claude Code + Ollama,Test 1 pilot (n = 1 per model),experiment/test1_methodology.md; redacted figures,,Settings not frozen
+L11,2026-12-03,13:49,git commit 4c05723,Jhon + Claude Code,Claude Code,Test 1 committed,repo,,
+L12,2026-12-04,17:16,git commit 0bd997b,Jhon + Claude Code,Claude Code,Start here page + design + rules,index.html; project/DESIGN.md; project/RULES.md,,
+L13,2026-12-04,17:34,git commit 27c3308,Jhon + Claude Code,Claude Code,Paper/slides draft,paper/index.html,,Results left as placeholders
+L14,2026-12-04,17:51,git commit bf3b142,Jhon + Claude Code,Claude Code,Rules lines edited on public pages,repo,,
+L15,2026-12-05,13:51,file created,Jhon + Claude Code,Claude Code,Draft research protocol v1.0,project/PROTOCOL_v1_draft.md,,Never frozen; experiment not run
+L16,2026-12-11,18:43,file created,Jhon,Claude Code,Handoff note: finish organizing,private handoff note,,
+L17,2026-12-11,,session,Jhon + Claude Code,Claude Code,Folder tree proposed; nothing moved,proposal in chat,,Paused when the project was rescoped
+L18,2026-12-11,,session,Jhon,—,Decision: rescope; keep Part 1; pivot speed is part of the story,decision,,Ian agreed; roles to be settled one-on-one
+L19,2026-12-11,,session,Claude Code,Chrome (Canvas + syllabus),Deadline checked,Dec 15 presentation; no separate paper deadline,yes,Notes said paper due Dec 10; that was only our own target
+L20,2026-12-11,18:59,file modified,Jhon + Claude Code,Claude Code,Brief for ChatGPT with full context,local brief,,
+L21,2026-12-11,,session,Claude Code,Chrome -> ChatGPT,Brief + metascience.pdf sent (chat: Project Prompt Building),~34k-character master prompt,yes,ChatGPT caught: Dec 11 2026 is a Friday (brief said Thursday); time savings must be measured not assumed
+L22,2026-12-11,19:09,file created,Claude Code,Claude Code,Master prompt + 2 decision-diagram screenshots saved,local copies,,
+L23,2026-12-11,19:12,session clock,Claude Code,Chrome -> ChatGPT,Master prompt + PDF + screenshots + additions 8.1/8.2 sent (chat: Research Pivot Plan),Interview round 1 opened,,8.1 process is evidence; 8.2 show capabilities with real artifacts
+L24,2026-12-11,19:14,session clock,Claude Code,Claude Code,Living process report + paper draft started,report/index.html; report/process_log.csv,,
+L25,2026-12-11,,not recorded,Jhon + ChatGPT,ChatGPT,Interview rounds 1-4 answered,Decisions D8-D11 (verify over produce; depth + breadth; drop Stata; access comparison optional),,Hours available stay unknown
+L26,2026-12-11,,not recorded,ChatGPT,ChatGPT (web search),Four options + decision matrix,A 4.63; C 4.50; B 4.38; D 4.00 (ChatGPT's judgments not measurements),,Data sources checked by ChatGPT at listing level only
+L27,2026-12-11,,not recorded,Jhon,—,Decision: option A reshaped as virtual power plants + Taleb-style risk,D12,,Ian's energy background + Jhon's risk interest
+L28,2026-12-11,,not recorded,ChatGPT,ChatGPT,VPP design + roles + plan + validation rules + 35-row process log,project/PART2_DESIGN.md (summary),,Ian still to review energy assumptions
+L29,2026-12-11,19:48,file downloaded,Claude Code,Chrome,ChatGPT process log downloaded; full chat saved,local copies (private),,Contains personal details; not published
+L30,2026-12-11,19:50,file created,Claude Code,Chrome,17 decision screenshots saved,local copies (private),,Raw screenshots stay out of the public repo
+L31,2026-12-11,19:52,session clock,Claude Code,Claude Code,Design doc + report updated,project/PART2_DESIGN.md; report/index.html,,
