@@ -1,0 +1,9 @@
+Negative-price behaviour, SF April 2026, S3 and S4 at SPEC v1.0 defaults (Claude Code, 2026-12-12).
+Run on the Claude build (branch prices-claude) with negative_price_check.R; its outputs equal the Codex build's to 1e-16 (cross_build_comparison.log).
+
+S3 simultaneous household-hours: 7213  in negative-price hours: 7000  in hours >= 0: 213 
+   battery losses in negative hours (kWh): 3607.9 
+   grid import in negative hours (kWh): 20784.1  vs demand: 3751.3 ; solar curtailed: 23937.5 of 23937.5 
+S4 simultaneous household-hours: 7000  in negative-price hours: 7000  in hours >= 0: 0 
+   battery losses in negative hours (kWh): 3607.9 
+   grid import in negative hours (kWh): 20784.1  vs demand: 3751.3 ; solar curtailed: 23937.5 of 23937.5 

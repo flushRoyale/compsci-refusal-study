@@ -1,0 +1,14 @@
+Cross-build comparison (Claude Code, 2026-12-12 15:44 PST): the Codex build (branch prices-codex) vs the independent Claude build (branch prices-claude), same task, same base commit abc7e62, neither saw the other's code.
+Compared: every numeric field of summary.csv and value.csv, and demand, solar, price, charge, discharge, soc, grid_import, grid_export, curtailed in dispatch.csv, for all ten market-months.
+
+sf 2026-04 dispatch max diff 6.938893903907228e-18 cols 9
+sf 2026-06 dispatch max diff 6.938893903907228e-18 cols 9
+sf 2026-07 dispatch max diff 1.3877787807814457e-17 cols 9
+sf 2026-08 dispatch max diff 1.3877787807814457e-17 cols 9
+sf 2026-10 dispatch max diff 2.7755575615628914e-17 cols 9
+nyc 2026-04 dispatch max diff 1.3877787807814457e-17 cols 9
+nyc 2026-06 dispatch max diff 2.7755575615628914e-17 cols 9
+nyc 2026-07 dispatch max diff 1.1102230246251565e-16 cols 9
+nyc 2026-08 dispatch max diff 1.3877787807814457e-17 cols 9
+nyc 2026-10 dispatch max diff 1.3877787807814457e-17 cols 9
+numbers compared: 490 largest difference: 1.1102230246251565e-16

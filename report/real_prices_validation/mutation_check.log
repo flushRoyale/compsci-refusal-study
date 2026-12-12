@@ -1,0 +1,15 @@
+Mutation check of the real-price tests (Claude Code, 2026-12-12 15:49 PST)
+Question: can the new tests fail? Each line breaks one thing in a scratch copy of vpp/
+(prices.R or run.R), runs tests/testthat/test-prices.R (6 test cases), then restores.
+
+M1 local hour taken in UTC instead of local time   : 2 of 6 tests fail
+M2 duplicate-hour check removed                    : 1 of 6 tests fail
+M3 complete-local-month check removed              : 1 of 6 tests fail
+M4 zone check removed                              : 1 of 6 tests fail
+M5 $/kWh = $/MWh / 1000 check removed              : 1 of 6 tests fail
+M6 solar ignores local time                        : 1 of 6 tests fail
+M7 negative prices clipped to 0                    : 2 of 6 tests fail
+M8 sort check removed                              : 1 of 6 tests fail
+original code                                      : 0 of 6 tests fail
+
+Result: all 8 deliberate bugs are caught.

@@ -147,8 +147,11 @@ run_one <- function(market = NULL, month = NULL) {
   parent <- file.path("..", "results", "R")
   dir.create(parent, recursive = TRUE, showWarnings = FALSE)
   repeat {
-    run_id <- paste(format(Sys.time(), "%Y%m%d-%H%M%S"), sprintf("%04d", sample.int(9999, 1)),
-                    suffix, sep = "_")
+    # Milliseconds plus the process id, not sample.int(): the synthetic
+    # generators call set.seed(), so a sample.int() suffix repeated across
+    # runs (1905, 0977, ...). Found by the parallel Claude build, Dec 12.
+    stamp <- sub(".", "", format(Sys.time(), "%Y%m%d-%H%M%OS3"), fixed = TRUE)
+    run_id <- paste(stamp, Sys.getpid(), suffix, sep = "_")
     out_dir <- file.path(parent, run_id)
     if (dir.create(out_dir, showWarnings = FALSE)) break
     if (!dir.exists(out_dir)) stop("could not create run folder: ", out_dir)
