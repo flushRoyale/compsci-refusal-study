@@ -1,0 +1,5 @@
+Accepted 10 real runs, 200 checks, 40 identical replay CSVs.
+Verified every price vector passed to the R model against the binary64 values parsed independently from the clean CSVs. inputs.csv records the hashes, using little-endian doubles in UTC row order.
+Verified every saved dispatch import-price token against its source token, export tariffs against scenario rules, UTC to local date/hour in an independent time-zone implementation, and sampled solar night values and daily peaks.
+Verified every run's min/max, negative count, defaults, code hashes, complete scenario/check pairs, pass thresholds, value decomposition at the default tariff, and annualization. Replayed manifests match after excluding run ID and wall time.
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 118 ]

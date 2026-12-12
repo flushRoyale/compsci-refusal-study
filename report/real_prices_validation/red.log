@@ -1,0 +1,142 @@
+prices: 123456789abcdef...g
+
+══ Failed ══════════════════════════════════════════════════════════════════════
+── 1. Error ('test-prices.R:23:5'): both markets start at local midnight and ret
+Error in `load_prices(market, "2026-04", put_fixture(rows, market))`: could not find function "load_prices"
+
+── 2. Failure ('test-prices.R:34:3'): missing, duplicate, out-of-order and out-o
+`read_sf(rows[-15, ])` threw an error with unexpected message.
+Expected match: "missing|gap"
+Actual message: "could not find function \"load_prices\""
+Backtrace:
+    ▆
+ 1. ├─testthat::expect_error(read_sf(rows[-15, ]), "missing|gap") at test-prices.R:34:3
+ 2. │ └─testthat:::quasi_capture(...)
+ 3. │   ├─testthat (local) .capture(...)
+ 4. │   │ └─base::withCallingHandlers(...)
+ 5. │   └─rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 6. └─read_sf(rows[-15, ])
+
+── 3. Failure ('test-prices.R:35:3'): missing, duplicate, out-of-order and out-o
+`read_sf(rows[c(1, seq_len(nrow(rows))), ])` threw an error with unexpected message.
+Expected match: "duplicate"
+Actual message: "could not find function \"load_prices\""
+Backtrace:
+    ▆
+ 1. ├─testthat::expect_error(...) at test-prices.R:35:3
+ 2. │ └─testthat:::quasi_capture(...)
+ 3. │   ├─testthat (local) .capture(...)
+ 4. │   │ └─base::withCallingHandlers(...)
+ 5. │   └─rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 6. └─read_sf(rows[c(1, seq_len(nrow(rows))), ])
+
+── 4. Failure ('test-prices.R:36:3'): missing, duplicate, out-of-order and out-o
+`read_sf(rows[c(2, 1, 3:nrow(rows)), ])` threw an error with unexpected message.
+Expected match: "sort|order"
+Actual message: "could not find function \"load_prices\""
+Backtrace:
+    ▆
+ 1. ├─testthat::expect_error(...) at test-prices.R:36:3
+ 2. │ └─testthat:::quasi_capture(...)
+ 3. │   ├─testthat (local) .capture(...)
+ 4. │   │ └─base::withCallingHandlers(...)
+ 5. │   └─rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 6. └─read_sf(rows[c(2, 1, 3:nrow(rows)), ])
+
+── 5. Failure ('test-prices.R:37:3'): missing, duplicate, out-of-order and out-o
+`read_sf(fixture_month("2026-04-01 08:00:00"))` threw an error with unexpected message.
+Expected match: "month|midnight"
+Actual message: "could not find function \"load_prices\""
+Backtrace:
+    ▆
+ 1. ├─testthat::expect_error(...) at test-prices.R:37:3
+ 2. │ └─testthat:::quasi_capture(...)
+ 3. │   ├─testthat (local) .capture(...)
+ 4. │   │ └─base::withCallingHandlers(...)
+ 5. │   └─rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 6. └─read_sf(fixture_month("2026-04-01 08:00:00"))
+
+── 6. Failure ('test-prices.R:39:3'): missing, duplicate, out-of-order and out-o
+`read_sf(rows)` threw an error with unexpected message.
+Expected match: "UTC|timestamp"
+Actual message: "could not find function \"load_prices\""
+Backtrace:
+    ▆
+ 1. ├─testthat::expect_error(read_sf(rows), "UTC|timestamp") at test-prices.R:39:3
+ 2. │ └─testthat:::quasi_capture(...)
+ 3. │   ├─testthat (local) .capture(...)
+ 4. │   │ └─base::withCallingHandlers(...)
+ 5. │   └─rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 6. └─read_sf(rows)
+
+── 7. Failure ('test-prices.R:48:3'): both prices must be finite, agree in units
+`bad("price_usd_per_mwh", NA_real_)` threw an error with unexpected message.
+Expected match: "finite"
+Actual message: "could not find function \"load_prices\""
+Backtrace:
+    ▆
+ 1. ├─testthat::expect_error(bad("price_usd_per_mwh", NA_real_), "finite") at test-prices.R:48:3
+ 2. │ └─testthat:::quasi_capture(...)
+ 3. │   ├─testthat (local) .capture(...)
+ 4. │   │ └─base::withCallingHandlers(...)
+ 5. │   └─rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 6. └─bad("price_usd_per_mwh", NA_real_)
+
+── 8. Failure ('test-prices.R:49:3'): both prices must be finite, agree in units
+`bad("price_usd_per_kwh", Inf)` threw an error with unexpected message.
+Expected match: "finite"
+Actual message: "could not find function \"load_prices\""
+Backtrace:
+    ▆
+ 1. ├─testthat::expect_error(bad("price_usd_per_kwh", Inf), "finite") at test-prices.R:49:3
+ 2. │ └─testthat:::quasi_capture(...)
+ 3. │   ├─testthat (local) .capture(...)
+ 4. │   │ └─base::withCallingHandlers(...)
+ 5. │   └─rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 6. └─bad("price_usd_per_kwh", Inf)
+
+── 9. Failure ('test-prices.R:50:3'): both prices must be finite, agree in units
+`bad("price_usd_per_kwh", 50)` threw an error with unexpected message.
+Expected match: "1000|1000-fold"
+Actual message: "could not find function \"load_prices\""
+Backtrace:
+    ▆
+ 1. ├─testthat::expect_error(bad("price_usd_per_kwh", 50), "1000|1000-fold") at test-prices.R:50:3
+ 2. │ └─testthat:::quasi_capture(...)
+ 3. │   ├─testthat (local) .capture(...)
+ 4. │   │ └─base::withCallingHandlers(...)
+ 5. │   └─rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 6. └─bad("price_usd_per_kwh", 50)
+
+── 10. Failure ('test-prices.R:51:3'): both prices must be finite, agree in unit
+`bad("zone", "N.Y.C.")` threw an error with unexpected message.
+Expected match: "zone"
+Actual message: "could not find function \"load_prices\""
+Backtrace:
+    ▆
+ 1. ├─testthat::expect_error(bad("zone", "N.Y.C."), "zone") at test-prices.R:51:3
+ 2. │ └─testthat:::quasi_capture(...)
+ 3. │   ├─testthat (local) .capture(...)
+ 4. │   │ └─base::withCallingHandlers(...)
+ 5. │   └─rlang::eval_bare(quo_get_expr(.quo), quo_get_env(.quo))
+ 6. └─bad("zone", "N.Y.C.")
+  ... and 6 more
+
+
+Maximum number of 10 failures reached, some test results may be missing.
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+                                                                                   test
+                     both markets start at local midnight and retain every signed price
+               missing, duplicate, out-of-order and out-of-month UTC hours are rejected
+               both prices must be finite, agree in units, and belong to the named zone
+                     local month boundaries handle the missing and repeated clock hours
+     profile shapes and shared daily clouds follow wall time across the fall transition
+ real CLI reads a complete month, labels and checks every scenario, and repeats exactly
+ nb passed failed error warning skipped
+  0      0      0  TRUE       0   FALSE
+  5      0      5 FALSE       0   FALSE
+  5      0      5 FALSE       0   FALSE
+  0      0      0  TRUE       0   FALSE
+  0      0      0  TRUE       0   FALSE
+  6      3      3 FALSE       0   FALSE

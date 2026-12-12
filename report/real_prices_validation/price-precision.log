@@ -1,0 +1,37 @@
+prices: ..........................1.....2...........3......
+
+══ Failed ══════════════════════════════════════════════════════════════════════
+── 1. Failure ('test-prices.R:105:3'): real CLI reads a complete month, labels a
+Expected `loaded$price_usd_per_kwh` to be identical to `expected_price`.
+Differences:
+Objects equal but not identical
+
+── 2. Failure ('test-prices.R:125:5'): real CLI reads a complete month, labels a
+Expected `c(meta$min_price_usd_per_kwh, meta$max_price_usd_per_kwh)` to be identical to `range(expected_price)`.
+Differences:
+Objects equal but not identical
+
+── 3. Failure ('test-prices.R:141:5'): real CLI reads a complete month, labels a
+Expected `dispatch_text$price[dispatch_text$scenario == "S4"]` to be identical to `rows$price_usd_per_kwh`.
+Differences:
+480/720 mismatches
+x[1]: "-0.0119417"
+y[1]: "-0.011941700000000001"
+
+x[3]: "0.02675099"
+y[3]: "0.026750990000000002"
+
+x[4]: "-0.0119417"
+y[4]: "-0.011941700000000001"
+
+x[6]: "0.02675099"
+y[6]: "0.026750990000000002"
+
+x[7]: "-0.0119417"
+y[7]: "-0.011941700000000001"
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+ passed  failed   error skipped warning 
+     48       3       0       0       0 
+Error: !any(r$failed | r$error) is not TRUE
+Execution halted

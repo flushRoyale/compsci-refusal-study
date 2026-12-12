@@ -1,0 +1,5 @@
+During setup the results listing reported "vpp/results/R: No such file or directory". This checkout had no R run directories before the task.
+Version discovery: hi_solver_version() reported 'argument "solver" is missing, with no default'. Trying hi_new_solver() without its model reported 'argument "model" is missing, with no default'. Passing a HiGHS model to the version-query handle returned the solver version in each real manifest. This handle is used only to query the library version.
+A rawConnection() probe for read.csv() failed with "can only push back on text-mode connections". The loader reads the bytes once for hashing, then passes their text to the CSV reader.
+The first precision expectation parsed both sides in base R. It passed while an independent decimal reader still detected changed input bits. precision-same-parser.log and price-precision.log retain the two test outcomes.
+HiGHS printed its setLogCallback deprecation notice on solver initialization. The final R test reporter counted zero warnings, failures and skips. Both the clean input and real output archives were checked independently of those notices.
