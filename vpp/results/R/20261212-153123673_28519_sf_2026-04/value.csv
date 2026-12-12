@@ -1,0 +1,2 @@
+"N","hours","alpha","beta","signup","coordination_value","market_access_value","total_value","value_per_household_year","household_payment_year","aggregator_margin_year","signup_payback_years","data"
+100,720,0,0,500,0,785.115750656604,785.115750656604,95.5224163298869,0,95.5224163298869,5.23437345086884,"real prices (CAISO DAM LMP, PG&E San Francisco sub-LAP SLAP_PGSF-APND), synthetic demand and solar"

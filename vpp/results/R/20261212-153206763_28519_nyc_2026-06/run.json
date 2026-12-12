@@ -1,0 +1,52 @@
+{
+  "run_id": "20261212-153206763_28519_nyc_2026-06",
+  "data": "real prices (NYISO DAM LBMP, zone J (N.Y.C.)), synthetic demand and solar",
+  "households": 100,
+  "hours": 720,
+  "seed": 42,
+  "prices": {
+    "market": "nyc",
+    "zone": "N.Y.C.",
+    "tz": "America/New_York",
+    "source": "NYISO DAM LBMP, zone J (N.Y.C.)",
+    "file": "../data/clean/2026-06_N.Y.C..csv",
+    "sha256": "7f4dbd91ab269a22e0acb73edc6283833c2d190448b2dd204651d2d64e6e363f",
+    "start_local": "2026-06-01",
+    "end_local": "2026-07-01",
+    "hours": 720,
+    "negative_hours": 0,
+    "min_usd_per_mwh": 25,
+    "max_usd_per_mwh": 165.65,
+    "mean_usd_per_mwh": 51.6204583333333,
+    "first_utc": "2026-06-01T04:00:00Z",
+    "last_utc": "2026-07-01T03:00:00Z",
+    "month": "2026-06"
+  },
+  "lambda": 0,
+  "alpha": 0,
+  "beta": 0,
+  "b_min_kW": 100,
+  "signup": 500,
+  "battery": {
+    "E": 10,
+    "P": 5,
+    "eta_c": 0.95,
+    "eta_d": 0.95,
+    "reserve": 0.2,
+    "e0": 5
+  },
+  "solver": "HiGHS via R package highs",
+  "solver_version": "1.14.0.2",
+  "r_version": "R version 4.4.3 (2025-02-28)",
+  "wall_time_s": 6.59709501266479,
+  "wall_time_by_scenario_s": {
+    "S1": 0.297880887985229,
+    "S2": 0.298815965652466,
+    "S3": 1.04849100112915,
+    "S4": 1.7581250667572,
+    "S4n": 3.19378209114075
+  },
+  "git_commit": "abc7e62",
+  "uncommitted_changes": true,
+  "spec": "vpp/SPEC.md v1.0 (frozen 2026-12-12)"
+}

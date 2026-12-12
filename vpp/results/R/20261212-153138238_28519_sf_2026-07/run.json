@@ -1,0 +1,52 @@
+{
+  "run_id": "20261212-153138238_28519_sf_2026-07",
+  "data": "real prices (CAISO DAM LMP, PG&E San Francisco sub-LAP SLAP_PGSF-APND), synthetic demand and solar",
+  "households": 100,
+  "hours": 744,
+  "seed": 42,
+  "prices": {
+    "market": "sf",
+    "zone": "SLAP_PGSF-APND",
+    "tz": "America/Los_Angeles",
+    "source": "CAISO DAM LMP, PG&E San Francisco sub-LAP SLAP_PGSF-APND",
+    "file": "../data/clean/2026-07_SLAP_PGSF-APND.csv",
+    "sha256": "9dbe946a2b07e7bbcc85ee16a6a248882fe07859add10d848541200e19ca0a90",
+    "start_local": "2026-07-01",
+    "end_local": "2026-08-01",
+    "hours": 744,
+    "negative_hours": 0,
+    "min_usd_per_mwh": 5.006,
+    "max_usd_per_mwh": 100.31708,
+    "mean_usd_per_mwh": 40.6150181048387,
+    "first_utc": "2026-07-01T07:00:00Z",
+    "last_utc": "2026-08-01T06:00:00Z",
+    "month": "2026-07"
+  },
+  "lambda": 0,
+  "alpha": 0,
+  "beta": 0,
+  "b_min_kW": 100,
+  "signup": 500,
+  "battery": {
+    "E": 10,
+    "P": 5,
+    "eta_c": 0.95,
+    "eta_d": 0.95,
+    "reserve": 0.2,
+    "e0": 5
+  },
+  "solver": "HiGHS via R package highs",
+  "solver_version": "1.14.0.2",
+  "r_version": "R version 4.4.3 (2025-02-28)",
+  "wall_time_s": 6.99830174446106,
+  "wall_time_by_scenario_s": {
+    "S1": 0.30753493309021,
+    "S2": 0.296031951904297,
+    "S3": 1.1206910610199,
+    "S4": 1.83765196800232,
+    "S4n": 3.43639183044434
+  },
+  "git_commit": "abc7e62",
+  "uncommitted_changes": true,
+  "spec": "vpp/SPEC.md v1.0 (frozen 2026-12-12)"
+}

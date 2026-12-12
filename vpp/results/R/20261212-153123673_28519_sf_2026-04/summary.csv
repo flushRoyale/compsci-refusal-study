@@ -1,0 +1,6 @@
+"scenario","strategy","stress","total_cost","energy_cost","peak_cost","peak_kW","export_kWh","curtailed_kWh","simultaneous_hours","below_min_bid_hours","cvar95","worst_case","data"
+"S1",NA,NA,952.599642185434,952.599642185434,0,136.379892146841,0,0,0,NA,NA,NA,"real prices (CAISO DAM LMP, PG&E San Francisco sub-LAP SLAP_PGSF-APND), synthetic demand and solar"
+"S2",NA,NA,669.653049860937,669.653049860937,0,136.379892146841,0,56555.9227053373,0,NA,NA,NA,"real prices (CAISO DAM LMP, PG&E San Francisco sub-LAP SLAP_PGSF-APND), synthetic demand and solar"
+"S3",NA,NA,-29.6350426122727,-29.6350426122727,0,544.565869379859,0,47330.0569988483,7213,NA,NA,NA,"real prices (CAISO DAM LMP, PG&E San Francisco sub-LAP SLAP_PGSF-APND), synthetic demand and solar"
+"S4",NA,NA,-814.750793268877,-814.750793268877,0,621.849538404137,65767.6965800097,23937.5348717796,7000,49,NA,NA,"real prices (CAISO DAM LMP, PG&E San Francisco sub-LAP SLAP_PGSF-APND), synthetic demand and solar"
+"S4n",NA,NA,-29.6350426122727,-29.6350426122727,0,544.565869379859,0,47296.9712601836,7313,0,NA,NA,"real prices (CAISO DAM LMP, PG&E San Francisco sub-LAP SLAP_PGSF-APND), synthetic demand and solar"

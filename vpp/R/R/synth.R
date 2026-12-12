@@ -4,9 +4,12 @@
 
 #' Household demand (kWh per hour): a base load, a morning bump and an evening
 #' peak, scaled per household, with noise. Fixed seed for reproducibility.
-synthetic_demand <- function(n, hours, seed) {
+#' local_hour (optional): the local clock hour (0-23) of each step; by default
+#' step 1 is local midnight. Used to align with real price timestamps.
+synthetic_demand <- function(n, hours, seed, local_hour = NULL) {
   set.seed(seed)
-  h <- (seq_len(hours) - 1) %% 24
+  h <- if (is.null(local_hour)) (seq_len(hours) - 1) %% 24 else local_hour
+  if (length(h) != hours) stop("local_hour needs one value per hour")
   shape <- 0.35 + 0.35 * exp(-((h - 8)^2) / 4) + 0.9 * exp(-((h - 19)^2) / 6)
   scale <- exp(rnorm(n, 0, 0.25))                       # household size differences
   noise <- matrix(exp(rnorm(n * hours, 0, 0.15)), n, hours)
@@ -16,10 +19,13 @@ synthetic_demand <- function(n, hours, seed) {
 #' Rooftop solar (kWh per hour): a half-sine between 06:00 and 18:00, scaled by
 #' a per-household system size (kW) and a daily cloud factor shared by everyone
 #' (clouds are correlated across nearby houses).
-synthetic_solar <- function(n, hours, seed, kw = 5) {
+#' local_hour, day (optional): local clock hour and local day index (1, 2, ...)
+#' of each step, so the sun follows local time with real prices.
+synthetic_solar <- function(n, hours, seed, kw = 5, local_hour = NULL, day = NULL) {
   set.seed(seed + 1000)
-  h <- (seq_len(hours) - 1) %% 24
-  day <- (seq_len(hours) - 1) %/% 24 + 1
+  h <- if (is.null(local_hour)) (seq_len(hours) - 1) %% 24 else local_hour
+  if (is.null(day)) day <- (seq_len(hours) - 1) %/% 24 + 1
+  if (length(h) != hours || length(day) != hours) stop("local_hour and day need one value per hour")
   shape <- ifelse(h >= 6 & h <= 18, sin(pi * (h - 6) / 12), 0)
   cloud <- runif(max(day), 0.3, 1)[day]
   size <- kw * runif(n, 0.6, 1.2)

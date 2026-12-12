@@ -1,0 +1,6 @@
+"scenario","strategy","stress","total_cost","energy_cost","peak_cost","peak_kW","export_kWh","curtailed_kWh","simultaneous_hours","below_min_bid_hours","cvar95","worst_case","data"
+"S1",NA,NA,2480.8667841795,2480.8667841795,0,136.379892146841,0,0,0,NA,NA,NA,"real prices (NYISO DAM LBMP, zone J (N.Y.C.)), synthetic demand and solar"
+"S2",NA,NA,1532.83206582425,1532.83206582425,0,136.379892146841,0,55350.6066892426,0,NA,NA,NA,"real prices (NYISO DAM LBMP, zone J (N.Y.C.)), synthetic demand and solar"
+"S3",NA,NA,205.659802807033,205.659802807033,0,140.405266153934,0,31556.1861615619,0,NA,NA,NA,"real prices (NYISO DAM LBMP, zone J (N.Y.C.)), synthetic demand and solar"
+"S4",NA,NA,-2229.60746235673,-2229.60746235673,0,549.615624349313,74309.7958037737,0,0,66,NA,NA,"real prices (NYISO DAM LBMP, zone J (N.Y.C.)), synthetic demand and solar"
+"S4n",NA,NA,205.659802807033,205.659802807033,0,140.405266153934,0,31556.2659285006,0,0,NA,NA,"real prices (NYISO DAM LBMP, zone J (N.Y.C.)), synthetic demand and solar"
