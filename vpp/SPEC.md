@@ -123,3 +123,12 @@ Three operating strategies, each optimized and then evaluated:
 ## Change log
 
 - 2026-12-11: v0 draft from the Part 2 design (`project/PART2_DESIGN.md`). Not frozen.
+- 2026-12-11 (questions raised by the R build, for the v1.0 freeze):
+  - **Q1, export price vs import price.** If q_t > p_t in any hour, the LP is unbounded (buy and sell the same energy without limit). Both implementations must reject such inputs. Note: with negative prices, q = share × p with share < 1 gives q > p, so the [decide] on q must say what happens in negative-price hours.
+  - **Q2, peak floor.** If the group exports in every hour, K is negative and λK pays the group. Proposal: K ≥ 0.
+- 2026-12-11 (from the Codex review of the R code; see `vpp/reviews/2026-12-11_codex_review_R.md`):
+  - **Q3, T4 scope.** State T4 for 0 ≤ p₁ < p₂, use the profit coefficient (η_d·p₂ − p₁/η_c) instead of the price ratio, and require P ≥ max(E/η_c, η_d·E). With negative prices, same-hour cycling can earn money, so the ratio rule fails.
+  - **Q4, peak billing and reporting.** K ≥ 0 is the billed peak (already in §3; Q2 is resolved that way in the R code). Decide whether `peak_kW` in outputs reports the billed peak or the raw signed maximum net import.
+  - **Q5, peak charge in S1/S2 and the T5 comparison.** Decide whether baselines S1/S2 pay a peak charge (and as a group or per household), whether `total_cost` includes peak charges, and state that T5 compares energy costs at λ = 0.
+  - **Q6, tariff wording.** Define the export price q for negative-price hours, and reword "never optimal" for simultaneous charge/discharge: it is feasible in the LP, can tie at q = 0, and is reported whenever it happens.
+  - **Q7, zero-cost tolerance for T6/T7.** Use |a − b| ≤ max(abs_tol, rel_tol·|b|) and fix both values (R currently uses rel 1e-6, abs 1e-9).

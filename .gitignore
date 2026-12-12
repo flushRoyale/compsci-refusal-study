@@ -1,3 +1,6 @@
 .DS_Store
 share/refusal-study-package.zip
 chatgpt/
+
+# Synthetic dry-run outputs (kept locally; real runs are committed)
+vpp/results/*/*_synthetic/
