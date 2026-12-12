@@ -30,3 +30,6 @@ L28,2026-12-11,,not recorded,ChatGPT,ChatGPT,VPP design + roles + plan + validat
 L29,2026-12-11,19:48,file downloaded,Claude Code,Chrome,ChatGPT process log downloaded; full chat saved,local copies (private),,Contains personal details; not published
 L30,2026-12-11,19:50,file created,Claude Code,Chrome,17 decision screenshots saved,local copies (private),,Raw screenshots stay out of the public repo
 L31,2026-12-11,19:52,session clock,Claude Code,Claude Code,Design doc + report updated,project/PART2_DESIGN.md; report/index.html,,
+L32,2026-12-11,19:54,file created,Claude Code,Claude Code,Shared VPP spec v0 + master brief for Claude Code + Ian's technical assignment drafted,vpp/SPEC.md; vpp/BRIEF.md; vpp/IAN_ASSIGNMENT.md,yes,Caught in own draft: two-period benchmark needed a non-binding power limit (P = 2) for the closed-form profit to hold; one personal detail removed from a draft before publishing
+L33,2026-12-11,19:58,Drive upload time,Claude Code,Chrome -> Google Drive,Full project backup (zip; incl. private files; no git history) uploaded,Google Drive (private to owner),,4.3 MB; 89 files; access checked: private to owner
+L34,2026-12-11,20:03,session clock,Claude Code,Claude Code,Pivot summary page for Ian with his assignment at the end,pivot/index.html,,Checked in browser (dark mode); privacy scan clean

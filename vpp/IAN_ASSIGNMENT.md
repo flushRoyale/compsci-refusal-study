@@ -1,0 +1,98 @@
+# Ian's technical assignment: VPP model in Python (v0 DRAFT, Dec 11, 2026)
+
+Hi Ian. This is your part of Part 2, written so you can start without reading the whole chat history. It is a proposal: change anything that doesn't fit, and tell Jhon.
+
+**You are the technical and validation lead:** the energy assumptions, the Python model, and checking that the results are right.
+
+## The project in 30 seconds
+
+- **Overarching question:** how does AI change the cost of producing reliable economic research, and what human capital remains necessary?
+- **Our applied case:** when does grouping household solar and batteries into a virtual power plant (VPP) create economic value, and does it hold up when prices spike?
+- **How we check it:** the model is built twice, independently. You build it in Python; Jhon builds it in R. We compare the two and test both against hand-solved benchmarks. Agreement only counts if the two were built separately.
+- **The process is evidence too.** We log time, tries, AI mistakes and fixes.
+
+Read next: `vpp/SPEC.md` (the shared math, about 2 pages) and `vpp/BRIEF.md` §4 (independence rule) and §8 (logging).
+
+## Your tasks
+
+### Task 1: review the spec (Fri Dec 11 → Sat morning)
+
+The [decide] items in `vpp/SPEC.md` need your energy-economics judgment. For each one, write your choice and a one-line reason in the spec's change log:
+
+1. **Export price q:** is it realistic to sell exported energy at the wholesale price, or only a fraction of it?
+2. **Why aggregation creates value:** pick 1–2 mechanisms from SPEC §5:
+   - (a) aggregate peak charge λ
+   - (b) feeder limit F
+   - (c) minimum market size
+   - (d) diversity of household peaks
+
+   Suggest a value or a range, and say where real VPPs differ from our model.
+3. **NYISO zone and months:** one zone, one spiky month and one calm month.
+4. **Battery defaults:** 10 kWh, 5 kW, 95% / 95% efficiency, 20% reserve. Keep or change them.
+5. **Cross-language tolerance** for comparing the Python and R results.
+
+Use only public information and your general knowledge. **Do not use confidential documents or data from any employer or its customers.**
+
+**Done when:** every [decide] item has an answer, and Jhon agrees to freeze `SPEC.md` as v1.0.
+
+### Task 2: Python engine (Sat Dec 12)
+
+Build the model in `vpp/python/` from `SPEC.md` only.
+
+- Scenarios S1–S4 as linear programs. Suggested tools: `cvxpy` or `scipy.optimize.linprog` (HiGHS), plus `pandas` and `pytest`.
+- Write the tests first, with the expected values worked out by hand from the spec: T1–T6 in SPEC §8. T4 is the two-period benchmark; do it on paper first.
+- Inputs: small synthetic data first, then the cleaned NYISO prices from `vpp/data/clean/` once they exist.
+- Outputs in the format of SPEC §9, under `vpp/results/python/<run_id>/`.
+- **Independence:** do not open `vpp/R/`, and tell your AI agent not to either. If the spec is unclear, ask Jhon and record the answer in the spec's change log.
+
+**Done when:** T1–T6 pass, and S1–S4 run on synthetic data and on one month of real prices.
+
+### Task 3: validation (Sun Dec 13)
+
+- Run the comparison with the R results: T7. Investigate every discrepancy and find which side is wrong, or whether the spec was ambiguous.
+- Check T8 (no look-ahead) on Jhon's risk strategies.
+- Write `vpp/VALIDATION.md`: each test, pass or fail, every discrepancy found and how it was fixed, and any AI mistake your tests caught.
+
+**Done when:** T1–T9 pass on both sides, or every failure is explained in `VALIDATION.md`.
+
+### Task 4: results and talk (Mon Dec 14 – Tue Dec 15)
+
+- Charts for S1–S4: total cost, the group's peak, and the value of coordination (S4 vs S3).
+- Your two presentation blocks, about 1 min 20 s each: "VPP economics and the optimization model" and "Independent validation and results".
+- A short note on where our model differs from real commercial VPPs. This is your energy expertise; it is one of the strongest parts of the defense.
+
+## Working with AI agents
+
+Let the agent write the code. Your job is to specify, test and understand it.
+
+Here is a starting prompt you can paste into Claude Code or Codex, run inside `vpp/python/`:
+
+> Read `../BRIEF.md` (sections 4, 7, 8) and `../SPEC.md`. Do not open or search `../R/`. Implement scenarios S1–S4 from SPEC §2–§5 as linear programs in Python. Write the pytest tests for T1–T6 from SPEC §8 first, with expected values derived from the spec, and show me the hand derivation for T4 before coding. Then implement until the tests pass. Write outputs in the SPEC §9 format. If anything in the spec is ambiguous, stop and ask me instead of guessing. Never invent data.
+
+## Logging (5 seconds per task)
+
+After each task, add one row to `report/process_log.csv` (format in `vpp/BRIEF.md` §8):
+
+- start time
+- what you did
+- which tool you used
+- number of tries
+- what you fixed by hand
+- whether an AI mistake was caught
+
+Leave a time blank if you didn't note it; don't guess it later. If you can, note active minutes (time you actually spent working, not time the agent was running).
+
+## Hand-off points with Jhon
+
+| When | You give | You get |
+|---|---|---|
+| Sat morning | answers to the [decide] items | frozen `SPEC.md` v1.0 |
+| Sat evening | Python passes T1–T6 | cleaned NYISO prices (if not already in `data/clean/`) |
+| Sun | Python results for S1–S4 | R results for the comparison |
+| Mon | charts + `VALIDATION.md` | draft slides to review |
+
+## Open questions for you
+
+- Your available hours each day until Tue. A rough number is fine.
+- Fork or collaborator access to the repo: which is easier for you?
+- Which AI tools you'll use: Claude Code, Codex, or both.

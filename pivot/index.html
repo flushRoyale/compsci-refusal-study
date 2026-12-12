@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project pivot for Ian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Same tokens as index.html and share/ollama-guide.html so the pages read as one set */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--soft:light-dark(#4a5263,#a6aec2);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d4dbef,#27304d);--co:light-dark(#1240e0,#7b9bff);--ab:light-dark(#c63a12,#ff8a62);--code:light-dark(#f4f6fb,#10152a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:24px;margin-bottom:12px}
+h3{font-size:17px;margin:14px 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+ul,ol{margin:0 0 10px;padding-left:1.2em;max-width:72ch}
+li{margin:.25em 0}
+a{color:var(--co);text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto}
+.strip{background:#1240e0;color:#fff;border:0}
+.strip p{color:#dfe6ff;font-size:17px;margin-top:12px}
+.strip .meta{font-size:14px;color:#c4d0ff;margin-top:14px}
+.strip a{color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px}
+.nav a{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:18px}
+.zone{background:var(--zone)}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:"Space Grotesk",sans-serif}
+.ab{color:var(--ab);font-weight:600}
+.reg{color:var(--co);font-weight:600}
+.big{font:600 clamp(20px,2.6vw,26px)/1.3 "Space Grotesk",sans-serif;max-width:40ch;margin:0 0 12px}
+.hero{font:600 44px/1 "Space Grotesk",sans-serif;color:var(--co)}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em}
+.prompt{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0 12px;white-space:pre-wrap}
+.note{border-left:4px solid var(--ab);padding:12px 16px;background:color-mix(in srgb,var(--ab) 7%,var(--bg));border-radius:0 8px 8px 0;margin-top:14px}
+.task{border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.task h3{margin-top:0}
+.done{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--zone);color:var(--co);border:1px solid var(--line);vertical-align:middle}
+.small{font-size:14px;color:var(--soft)}
+svg text{font-family:Inter,system-ui,sans-serif}
+.box{fill:var(--zone);stroke:var(--co);stroke-width:2}
+.box2{fill:var(--bg);stroke:var(--ab);stroke-width:2;stroke-dasharray:7 5}
+.boxq{fill:#1240e0}
+.t1{fill:var(--soft);font-size:15px}
+.t2{fill:var(--ink);font-size:21px;font-weight:600}
+.t3{fill:var(--ink);font-size:16px}
+.tq{fill:#fff;font-size:18px}
+.tq1{fill:#dfe6ff;font-size:14px}
+.arr{stroke:var(--soft);stroke-width:2;fill:none}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:minmax(0,1fr)}.tbl{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="band strip"><div class="wrap">
+  <h1>We pivoted. Here's the new plan, and your part.</h1>
+  <p>On Fri Dec 11 we rescoped our ECON 630 final. The earlier work stays as Part 1. The main project is now a real piece of economic research made with AI agents: virtual power plants and financial fragility. Your assignment is at the end of this page.</p>
+  <p class="meta">ECON 630-02 · Jhon &amp; Ian · presentation <strong>Tue Dec 15, 7–9 PM</strong>, 5–10 min slot · no separate paper deadline (checked on Canvas and the syllabus) · draft of Dec 11</p>
+  <nav class="nav"><a href="#why">Why we pivoted</a><a href="#new">The new project</a><a href="#how">How we decided</a><a href="#model">The model</a><a href="#verify">How we check it</a><a href="#plan">Plan and roles</a><a href="#ian">Your assignment</a></nav>
+</div></header>
+
+<section class="band" id="why"><div class="wrap">
+  <h2>Why we pivoted</h2>
+  <div class="grid">
+    <div>
+      <ul>
+        <li>The <em>Beyond Refusal</em> experiment (24 runs) was designed but never run, and the protocol was never frozen. With four days left, running it would leave little to show.</li>
+        <li>The assignment says to use AI however we want and then defend the idea and the execution. A real, verified research product shows that better than a small pilot.</li>
+        <li>With AI, changing direction is cheap: the setup, pages and drafts could be reused or rebuilt in hours. <strong>That speed is itself evidence</strong> for our new question, so the pivot becomes part of the story.</li>
+      </ul>
+    </div>
+    <div class="panel zone">
+      <div class="hero">29 min</div>
+      <p class="small" style="margin-top:8px">Clock time on Dec 11 from opening the work session (18:43) to a new ChatGPT research interview running (19:12), with the rescope decision, the deadline check, the brief and the master prompt done in between. Measured from file and session timestamps; active work time was not measured.</p>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div class="panel"><h3 style="margin-top:0">Kept (Part 1, short)</h3><ul><li>Local models + setup (the Ollama guide)</li><li>Test 1 pilot and its redacted figures</li><li>Main lesson: <span class="reg">willingness ≠ capability</span>, so AI output must be checked</li><li>Public pages, repo, rules (never invent data, keep failures)</li></ul></div>
+    <div class="panel"><h3 style="margin-top:0">Dropped or paused</h3><ul><li>The 24-run refusal/capability pilot</li><li>Protocol v1.0 (left as a draft)</li><li>Becker and grade-signal results (no data)</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="new"><div class="wrap">
+  <h2>The new project</h2>
+  <p class="big">Beyond Refusal: AI, Human Capital, and the Economics of Research Production <span class="tag">proposed title</span></p>
+  <svg viewBox="0 0 1000 300" width="100%" role="img" aria-labelledby="dT dD" style="max-width:900px;margin:6px 0 10px">
+    <title id="dT">How the parts fit</title>
+    <desc id="dD">Part 1, Beyond Refusal, leads to the pivot, which leads to Part 2, the virtual power plant research. All three feed one overarching question about the cost of reliable research and the human capital it still needs.</desc>
+    <rect class="box" x="10" y="10" width="290" height="130" rx="14"/>
+    <text class="t1" x="155" y="42" text-anchor="middle">PART 1 · earlier work</text>
+    <text class="t2" x="155" y="78" text-anchor="middle">Beyond Refusal</text>
+    <text class="t3" x="155" y="108" text-anchor="middle">willingness ≠ capability</text>
+    <rect class="box2" x="355" y="10" width="290" height="130" rx="14"/>
+    <text class="t1" x="500" y="42" text-anchor="middle">THE PIVOT · evidence</text>
+    <text class="t2" x="500" y="78" text-anchor="middle">changing course is cheap</text>
+    <text class="t3" x="500" y="108" text-anchor="middle">reuse · iteration · opportunity cost</text>
+    <rect class="box" x="700" y="10" width="290" height="130" rx="14"/>
+    <text class="t1" x="845" y="42" text-anchor="middle">PART 2 · main contribution</text>
+    <text class="t2" x="845" y="78" text-anchor="middle">Virtual power plants</text>
+    <text class="t3" x="845" y="108" text-anchor="middle">+ financial fragility</text>
+    <path class="arr" d="M300 75 L350 75"/><path class="arr" d="M645 75 L695 75"/>
+    <path class="arr" d="M155 140 C155 185 400 175 470 200"/><path class="arr" d="M500 140 L500 198"/><path class="arr" d="M845 140 C845 185 600 175 530 200"/>
+    <rect class="boxq" x="90" y="204" width="820" height="88" rx="14"/>
+    <text class="tq1" x="500" y="232" text-anchor="middle">OVERARCHING QUESTION</text>
+    <text class="tq" x="500" y="258" text-anchor="middle">How does AI change the cost of producing reliable economic research,</text>
+    <text class="tq" x="500" y="280" text-anchor="middle">and what human capital remains necessary?</text>
+  </svg>
+  <p><strong>Applied question (Part 2):</strong> under what conditions does aggregating household solar and battery resources create economic value and improve resilience to extreme electricity market conditions?</p>
+  <p>The applied question is the real economics; the overarching question is what we learn about doing research with AI. AI agents do the mechanical work (code, data plumbing, tests, charts). We set the questions and assumptions, check everything, and judge the economics. <strong>The process is evidence too:</strong> we log time, tries, AI mistakes and fixes.</p>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How we decided</h2>
+  <p>Jhon ran a structured interview with ChatGPT (4 rounds: presentation length, interests, resources, how to verify, topics, time budget). It proposed four options and scored them on 8 equal-weight criteria. <span class="small">These scores are ChatGPT's design judgments, not measurements.</span></p>
+  <div class="scroll"><table class="tbl" style="max-width:640px">
+    <thead><tr><th>Option</th><th>Score (of 5)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A · Energy storage → virtual power plants</strong> (chosen)</td><td><strong>4.63</strong></td></tr>
+      <tr><td>C · Financial tail risk</td><td>4.50</td></tr>
+      <tr><td>B · Causal-inference (DiD) lab</td><td>4.38</td></tr>
+      <tr><td>D · Can LLMs predict human economic behavior?</td><td>4.00</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px">Option A won because it sits where both our fields meet: your energy-economics background (aggregating households into a virtual power plant) and Jhon's interest in probability and Taleb-style risk, which became a stress-testing layer inside the flagship. Stata is out; we verify with two independent implementations, R and Python.</p>
+</div></section>
+
+<section class="band" id="model"><div class="wrap">
+  <h2>The model</h2>
+  <div class="grid">
+    <div>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Scenario</th><th>Households…</th></tr></thead>
+        <tbody>
+          <tr><td>S1</td><td>without solar or batteries</td></tr>
+          <tr><td>S2</td><td>with solar, no storage</td></tr>
+          <tr><td>S3</td><td>with solar + batteries, each optimizing on its own</td></tr>
+          <tr><td>S4</td><td>coordinated through a VPP operator</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small" style="margin-top:8px">Each is a linear program: minimize electricity cost subject to energy balance, battery dynamics, capacity, power and reserve limits. Prices: NYISO day-ahead hourly. Demand and solar: clearly labelled synthetic profiles.</p>
+    </div>
+    <div class="panel zone">
+      <h3 style="margin-top:0">The key economics question</h3>
+      <p>Coordination does <strong>not</strong> create value automatically. If households already optimize against the same prices with nothing linking them, S4 gives exactly the same answer as S3. Value only appears through something that couples households: a charge on the group's peak, a shared feeder limit, a minimum market size, or diversity in when households peak. <strong>Choosing which ones are realistic is your call.</strong></p>
+    </div>
+  </div>
+  <h3>Taleb-style stress test (Jhon)</h3>
+  <p>Three strategies (expected cost, extra reserve, downside-aware) are planned on forecasts and then hit with price spikes, correlated demand, low solar and forecast errors. We test the <em>shape</em> of the payoff (fragile, robust or convex) instead of assuming it.</p>
+  <p class="note">Wholesale prices are not household bills, so we never present modeled savings as bill savings. No confidential employer or customer data is used anywhere.</p>
+</div></section>
+
+<section class="band" id="verify"><div class="wrap">
+  <h2>How we check it</h2>
+  <ol>
+    <li>One shared math spec (<a href="https://github.com/flushRoyale/compsci-refusal-study/blob/main/vpp/SPEC.md">vpp/SPEC.md</a>), frozen after your review.</li>
+    <li>Two independent AI-assisted implementations: <span class="reg">R (Jhon)</span> and <span class="reg">Python (you)</span>. Neither agent sees the other's code until the comparison.</li>
+    <li>Compare the numbers; every discrepancy gets explained.</li>
+    <li>External checks: a hand-solved two-period example, the zero-storage case, and the "no coordination gain when nothing links households" case.</li>
+    <li>An adversarial review by a different AI, then our own economic judgment.</li>
+  </ol>
+  <p>Two AI implementations that agree are evidence, not proof: both can share a mistake. That's why the hand-solved benchmarks matter.</p>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <h2>Plan and roles</h2>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Day</th><th>Focus</th><th>Target</th></tr></thead>
+    <tbody>
+      <tr><td>Fri 11</td><td>Spec draft, Claude Code brief, this assignment</td><td>Agreed roles</td></tr>
+      <tr><td>Sat 12</td><td>Your spec review → freeze; Python (you) and R (Jhon) engines; data pipeline</td><td>Both pass the basic tests, incl. the two-period benchmark</td></tr>
+      <tr><td>Sun 13</td><td>Real prices, R vs Python comparison, stress tests</td><td>Validated flagship; method frozen</td></tr>
+      <tr><td>Mon 14</td><td>Charts, website, process analysis, slides</td><td>Scope freeze, rehearsal</td></tr>
+      <tr><td>Tue 15</td><td>Clean rerun from raw data, Q&amp;A prep</td><td>Present 7–9 PM</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="panel"><h3 style="margin-top:0">Jhon: research lead</h3><ul><li>Direction and integration</li><li>R implementation</li><li>Risk layer and stress tests</li><li>AI agent orchestration</li><li>Website, process evidence, slides</li></ul></div>
+    <div class="panel"><h3 style="margin-top:0">Ian: technical and validation lead</h3><ul><li>Energy assumptions and spec review</li><li>Python implementation</li><li>Data validation</li><li>Validation report</li><li>Results charts</li></ul></div>
+  </div>
+  <p class="small" style="margin-top:10px">Each of us reviews the other's work. This split is a proposal; change it if it doesn't fit. Fallbacks: a single battery if the full VPP model fails by Sat night; labelled synthetic prices if data blocks; drop all extras if the flagship isn't validated by Mon.</p>
+  <h3>Draft 8-minute talk</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>Time</th><th>Content</th><th>Who</th></tr></thead>
+    <tbody>
+      <tr><td>0:00–2:00</td><td>Question, Beyond Refusal, the pivot</td><td>Jhon</td></tr>
+      <tr><td>2:00–3:20</td><td>VPP economics and the optimization model</td><td>Ian</td></tr>
+      <tr><td>3:20–4:30</td><td>Financial fragility and stress testing</td><td>Jhon</td></tr>
+      <tr><td>4:30–5:40</td><td>Independent validation and results</td><td>Ian</td></tr>
+      <tr><td>5:40–8:00</td><td>Website demo, measured productivity, implications and limits</td><td>Both</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="ian"><div class="wrap">
+  <h2>Your assignment</h2>
+  <p>You're the <strong>technical and validation lead</strong>: the energy assumptions, the Python model, and checking that the results are right. Read <a href="https://github.com/flushRoyale/compsci-refusal-study/blob/main/vpp/SPEC.md">vpp/SPEC.md</a> (the shared math, about 2 pages) and sections 4 and 8 of <a href="https://github.com/flushRoyale/compsci-refusal-study/blob/main/vpp/BRIEF.md">vpp/BRIEF.md</a> (independence rule and logging). Full text of this assignment: <a href="https://github.com/flushRoyale/compsci-refusal-study/blob/main/vpp/IAN_ASSIGNMENT.md">vpp/IAN_ASSIGNMENT.md</a>.</p>
+
+  <div class="task">
+    <h3>Task 1 · Review the spec <span class="tag">Fri → Sat morning</span></h3>
+    <p>The <code>[decide]</code> items in the spec need your energy-economics judgment. For each, write your choice and a one-line reason in the spec's change log:</p>
+    <ol>
+      <li><strong>Export price:</strong> sell exported energy at the wholesale price, or only a fraction of it?</li>
+      <li><strong>Why aggregation creates value:</strong> pick 1–2 mechanisms (group peak charge, feeder limit, minimum market size, diversity of peaks), suggest values or a range, and note where real VPPs differ from our model.</li>
+      <li><strong>NYISO zone and months:</strong> one zone, one spiky month and one calm month.</li>
+      <li><strong>Battery defaults:</strong> 10 kWh, 5 kW, 95% / 95% efficiency, 20% reserve. Keep or change them.</li>
+      <li><strong>Cross-language tolerance</strong> for comparing the Python and R results.</li>
+    </ol>
+    <p>Use only public information and your general knowledge. <strong>No confidential documents or data from any employer or its customers.</strong></p>
+    <div class="done"><strong>Done when:</strong> every <code>[decide]</code> item is answered and the spec is frozen as v1.0.</div>
+  </div>
+
+  <div class="task">
+    <h3>Task 2 · Python engine <span class="tag">Sat Dec 12</span></h3>
+    <ul>
+      <li>Scenarios S1–S4 as linear programs in <code>vpp/python/</code>, built from the spec only. Suggested: <code>cvxpy</code> or <code>scipy.optimize.linprog</code> (HiGHS), <code>pandas</code>, <code>pytest</code>.</li>
+      <li>Tests first, with the expected values worked out by hand: tests T1–T6 in the spec. T4 is the two-period benchmark; do it on paper first.</li>
+      <li>Small synthetic data first, then cleaned NYISO prices once they're in <code>vpp/data/clean/</code>.</li>
+      <li>Outputs in the spec's format under <code>vpp/results/python/&lt;run_id&gt;/</code>.</li>
+      <li><strong>Independence:</strong> don't open <code>vpp/R/</code>, and tell your agent not to either. If the spec is unclear, ask Jhon and record the answer in the change log.</li>
+    </ul>
+    <div class="done"><strong>Done when:</strong> T1–T6 pass, and S1–S4 run on synthetic data and on one month of real prices.</div>
+  </div>
+
+  <div class="task">
+    <h3>Task 3 · Validation <span class="tag">Sun Dec 13</span></h3>
+    <ul>
+      <li>Compare with the R results (T7). Investigate every discrepancy: which side is wrong, or was the spec ambiguous?</li>
+      <li>Check that Jhon's risk strategies never use future information (T8).</li>
+      <li>Write <code>vpp/VALIDATION.md</code>: each test, pass or fail, every discrepancy and its fix, and any AI mistake your tests caught.</li>
+    </ul>
+    <div class="done"><strong>Done when:</strong> T1–T9 pass on both sides, or every failure is explained.</div>
+  </div>
+
+  <div class="task">
+    <h3>Task 4 · Results and talk <span class="tag">Mon–Tue</span></h3>
+    <ul>
+      <li>Charts for S1–S4: total cost, the group's peak, and the value of coordination (S4 vs S3).</li>
+      <li>Your two talk blocks (about 1 min 20 s each): the VPP model, and validation and results.</li>
+      <li>A short note on where our model differs from real commercial VPPs. Your energy knowledge here is one of the strongest parts of our defense.</li>
+    </ul>
+  </div>
+
+  <h3>Working with AI agents</h3>
+  <p>Let the agent write the code. Your job is to specify, test and understand it. Starting prompt for Claude Code or Codex, run inside <code>vpp/python/</code>:</p>
+  <div class="prompt">Read ../BRIEF.md (sections 4, 7, 8) and ../SPEC.md. Do not open or search ../R/. Implement scenarios S1–S4 from SPEC §2–§5 as linear programs in Python. Write the pytest tests for T1–T6 from SPEC §8 first, with expected values derived from the spec, and show me the hand derivation for T4 before coding. Then implement until the tests pass. Write outputs in the SPEC §9 format. If anything in the spec is ambiguous, stop and ask me instead of guessing. Never invent data.</div>
+
+  <h3>Logging (5 seconds per task)</h3>
+  <p>After each task, add a row to <code>report/process_log.csv</code>:</p>
+  <ul>
+    <li>start time</li>
+    <li>what you did</li>
+    <li>which tool you used</li>
+    <li>number of tries</li>
+    <li>what you fixed by hand</li>
+    <li>whether an AI mistake was caught</li>
+  </ul>
+  <p>Leave a time blank if you didn't note it; never guess it later. Active minutes (time you actually spent working, not time the agent ran) are a bonus.</p>
+
+  <h3>Hand-offs with Jhon</h3>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>When</th><th>You give</th><th>You get</th></tr></thead>
+    <tbody>
+      <tr><td>Sat morning</td><td>answers to the <code>[decide]</code> items</td><td>frozen spec v1.0</td></tr>
+      <tr><td>Sat evening</td><td>Python passes T1–T6</td><td>cleaned NYISO prices</td></tr>
+      <tr><td>Sun</td><td>Python results for S1–S4</td><td>R results for the comparison</td></tr>
+      <tr><td>Mon</td><td>charts + <code>VALIDATION.md</code></td><td>draft slides to review</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="panel zone" style="margin-top:18px">
+    <h3 style="margin-top:0">Three quick questions for you</h3>
+    <ol>
+      <li>Roughly how many hours can you put in each day until Tue?</li>
+      <li>Fork or collaborator access to the repo: which is easier for you?</li>
+      <li>Which AI tools will you use: Claude Code, Codex, or both?</li>
+    </ol>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Project home: <a href="../">Start here</a> · Part 1 paper and slides: <a href="../paper/">paper/</a> · Process report: <a href="../report/">report/</a> · Local-model guide: <a href="../share/ollama-guide.html">ollama-guide</a></p>
+  <p>Nothing on this page is a result yet: no data has been downloaded and no model has been run. Plans, roles and scores are proposals.</p>
+</div></footer>
+
+</body>
+</html>
