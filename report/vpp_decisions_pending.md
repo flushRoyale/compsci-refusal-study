@@ -1,5 +1,7 @@
 # VPP decisions for Jhon and Ian
 
+**Resolved on December 12, 2026:** Jhon and Ian settled these choices, and `vpp/SPEC.md` is frozen as v1.0 (see its change log). Kept: all five months with the highlights below, a check at λ = 0, and q = p for the VPP. Changed after Ian's input: market access through the minimum bid is the main coupling mechanism (the peak charge is secondary, with λ = 0 in headline runs); exports stop when they are not paid (economic curtailment); and households' pay is a separate rule. The table below is Codex's original recommendation, kept for the record.
+
 December 11, 2026. San Francisco is the primary study area and NYC is the comparison, as directed by Jhon. The modeling choices below are recommendations for Jhon and Ian to approve before the specification is frozen.
 
 | Decision | Recommendation | What Jhon and Ian need to settle |

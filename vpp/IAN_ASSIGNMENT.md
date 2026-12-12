@@ -1,4 +1,4 @@
-# Ian's technical assignment: VPP model in Python (v0 DRAFT, Dec 11, 2026)
+# Ian's technical assignment: VPP model in Python (updated Dec 12, 2026: spec v1.0 frozen)
 
 Hi Ian. This is your part of Part 2, written so you can start without reading the whole chat history. It is a proposal: change anything that doesn't fit, and tell Jhon.
 
@@ -15,7 +15,9 @@ Read next: `vpp/SPEC.md` (the shared math, about 2 pages) and `vpp/BRIEF.md` §4
 
 ## Your tasks
 
-### Task 1: review the spec (Fri Dec 11 → Sat morning)
+### Task 1: review the spec (Fri Dec 11 → Sat morning) ✅ done Dec 12
+
+**Done.** Your answers of Dec 12 are in the spec's change log (v1.0 entry): value created vs value shared with households, economic curtailment at negative prices, market access through the minimum bid as the main reason to group houses (new diagnostic scenario S4n), battery defaults kept as the conservative low end, all five months. Two numbers still need a public source before they go on a slide: B_min = 100 kW (CAISO) and the $500 sign-up payment. The original questions are kept below for the record.
 
 The [decide] items in `vpp/SPEC.md` need your energy-economics judgment. For each one, write your choice and a one-line reason in the spec's change log:
 
@@ -39,13 +41,13 @@ Use only public information and your general knowledge. **Do not use confidentia
 
 Build the model in `vpp/python/` from `SPEC.md` only.
 
-- Scenarios S1–S4 as linear programs. Suggested tools: `cvxpy` or `scipy.optimize.linprog` (HiGHS), plus `pandas` and `pytest`.
-- Write the tests first, with the expected values worked out by hand from the spec: T1–T6 in SPEC §8. T4 is the two-period benchmark; do it on paper first.
+- Scenarios S1–S4 and S4n as linear programs (SPEC v1.0 §2). Suggested tools: `cvxpy` or `scipy.optimize.linprog` (HiGHS), plus `pandas` and `pytest`.
+- Write the tests first, with the expected values worked out by hand from the spec: T1–T6, T11 and T12 in SPEC §8. T4 is the two-period benchmark and T11 has a negative-price example; do them on paper first.
 - Inputs: small synthetic data first, then the cleaned San Francisco prices (and NYC for comparison) from `vpp/data/clean/`.
 - Outputs in the format of SPEC §9, under `vpp/results/python/<run_id>/`.
 - **Independence:** do not open `vpp/R/`, and tell your AI agent not to either. If the spec is unclear, ask Jhon and record the answer in the spec's change log.
 
-**Done when:** T1–T6 pass, and S1–S4 run on synthetic data and on one month of real prices.
+**Done when:** T1–T6, T11 and T12 pass, and S1–S4 and S4n run on synthetic data and on one month of real prices.
 
 ### Task 3: validation (Sun Dec 13)
 
@@ -57,7 +59,7 @@ Build the model in `vpp/python/` from `SPEC.md` only.
 
 ### Task 4: results and talk (Mon Dec 14 – Tue Dec 15)
 
-- Charts for S1–S4: total cost, the group's peak, and the value of coordination (S4 vs S3).
+- Charts for S1–S4 and S4n: total cost, the group's peak, and the value of the VPP split into coordination (S3 vs S4n) and market access (S4n vs S4), next to what households are actually paid (SPEC §5.4).
 - Your two presentation blocks, about 1 min 20 s each: "VPP economics and the optimization model" and "Independent validation and results".
 - A short note on where our model differs from real commercial VPPs. This is your energy expertise; it is one of the strongest parts of the defense.
 
@@ -67,7 +69,7 @@ Let the agent write the code. Your job is to specify, test and understand it.
 
 Here is a starting prompt you can paste into Claude Code or Codex, run inside `vpp/python/`:
 
-> Read `../BRIEF.md` (sections 4, 7, 8) and `../SPEC.md`. Do not open or search `../R/`. Implement scenarios S1–S4 from SPEC §2–§5 as linear programs in Python. Write the pytest tests for T1–T6 from SPEC §8 first, with expected values derived from the spec, and show me the hand derivation for T4 before coding. Then implement until the tests pass. Write outputs in the SPEC §9 format. If anything in the spec is ambiguous, stop and ask me instead of guessing. Never invent data.
+> Read `../BRIEF.md` (sections 4, 7, 8) and `../SPEC.md`. Do not open or search `../R/`. Implement scenarios S1–S4 and S4n from SPEC §2–§5 as linear programs in Python. Write the pytest tests for T1–T6, T11 and T12 from SPEC §8 first, with expected values derived from the spec, and show me the hand derivation for T4 before coding. Then implement until the tests pass. Write outputs in the SPEC §9 format. If anything in the spec is ambiguous, stop and ask me instead of guessing. Never invent data.
 
 ## Logging (5 seconds per task)
 
@@ -86,9 +88,9 @@ Leave a time blank if you didn't note it; don't guess it later. If you can, note
 
 | When | You give | You get |
 |---|---|---|
-| Sat morning | answers to the [decide] items | frozen `SPEC.md` v1.0 |
-| Sat evening | Python passes T1–T6 | nothing: San Francisco and NYC prices are already in `data/clean/` |
-| Sun | Python results for S1–S4 | R results for the comparison |
+| Sat morning ✅ | answers to the [decide] items | frozen `SPEC.md` v1.0 (done Dec 12) |
+| Sat evening | Python passes T1–T6, T11, T12 | nothing: San Francisco and NYC prices are already in `data/clean/` |
+| Sun | Python results for S1–S4 and S4n | R results for the comparison |
 | Mon | charts + `VALIDATION.md` | draft slides to review |
 
 ## Open questions for you

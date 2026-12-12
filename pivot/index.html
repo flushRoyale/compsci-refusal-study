@@ -207,7 +207,8 @@ footer{font-size:14px;color:var(--soft)}
   <p>You're the <strong>technical and validation lead</strong>: the energy assumptions, the Python model, and checking that the results are right. Read <a href="https://github.com/flushRoyale/compsci-refusal-study/blob/main/vpp/SPEC.md">vpp/SPEC.md</a> (the shared math, about 2 pages) and sections 4 and 8 of <a href="https://github.com/flushRoyale/compsci-refusal-study/blob/main/vpp/BRIEF.md">vpp/BRIEF.md</a> (independence rule and logging). Full text of this assignment: <a href="https://github.com/flushRoyale/compsci-refusal-study/blob/main/vpp/IAN_ASSIGNMENT.md">vpp/IAN_ASSIGNMENT.md</a>.</p>
 
   <div class="task">
-    <h3>Task 1 · Review the spec <span class="tag">Fri → Sat morning</span></h3>
+    <h3>Task 1 · Review the spec <span class="tag">Done Dec 12 ✓</span></h3>
+    <p><strong>Done, thank you.</strong> Your answers are in the spec as v1.0 (frozen Dec 12): value created vs value shared with households, economic curtailment at negative prices, market access through the minimum bid as the main reason to group houses (new diagnostic scenario S4n), batteries kept as the conservative low end, all five months. Still to source before slides: the 100 kW minimum bid (CAISO) and the $500 sign-up payment. The original questions, for the record:</p>
     <p>The <code>[decide]</code> items in the spec need your energy-economics judgment. For each, write your choice and a one-line reason in the spec's change log:</p>
     <ol>
       <li><strong>Export price:</strong> sell exported energy at the wholesale price, or only a fraction of it?</li>
@@ -223,13 +224,13 @@ footer{font-size:14px;color:var(--soft)}
   <div class="task">
     <h3>Task 2 · Python engine <span class="tag">Sat Dec 12</span></h3>
     <ul>
-      <li>Scenarios S1–S4 as linear programs in <code>vpp/python/</code>, built from the spec only. Suggested: <code>cvxpy</code> or <code>scipy.optimize.linprog</code> (HiGHS), <code>pandas</code>, <code>pytest</code>.</li>
-      <li>Tests first, with the expected values worked out by hand: tests T1–T6 in the spec. T4 is the two-period benchmark; do it on paper first.</li>
+      <li>Scenarios S1–S4 and S4n as linear programs in <code>vpp/python/</code>, built from the spec only. Suggested: <code>cvxpy</code> or <code>scipy.optimize.linprog</code> (HiGHS), <code>pandas</code>, <code>pytest</code>.</li>
+      <li>Tests first, with the expected values worked out by hand: tests T1–T6, T11 and T12 in the spec. T4 (two-period benchmark) and T11 (negative-price example) on paper first.</li>
       <li>Small synthetic data first, then the cleaned San Francisco prices (NYC for comparison) in <code>vpp/data/clean/</code>.</li>
       <li>Outputs in the spec's format under <code>vpp/results/python/&lt;run_id&gt;/</code>.</li>
       <li><strong>Independence:</strong> don't open <code>vpp/R/</code>, and tell your agent not to either. If the spec is unclear, ask Jhon and record the answer in the change log.</li>
     </ul>
-    <div class="done"><strong>Done when:</strong> T1–T6 pass, and S1–S4 run on synthetic data and on one month of real prices.</div>
+    <div class="done"><strong>Done when:</strong> T1–T6, T11 and T12 pass, and S1–S4 and S4n run on synthetic data and on one month of real prices.</div>
   </div>
 
   <div class="task">
@@ -245,7 +246,7 @@ footer{font-size:14px;color:var(--soft)}
   <div class="task">
     <h3>Task 4 · Results and talk <span class="tag">Mon–Tue</span></h3>
     <ul>
-      <li>Charts for S1–S4: total cost, the group's peak, and the value of coordination (S4 vs S3).</li>
+      <li>Charts for S1–S4 and S4n: total cost, the group's peak, and the VPP's value split into coordination (S3 vs S4n) and market access (S4n vs S4), next to what households are actually paid.</li>
       <li>Your two talk blocks (about 1 min 20 s each): the VPP model, and validation and results.</li>
       <li>A short note on where our model differs from real commercial VPPs. Your energy knowledge here is one of the strongest parts of our defense.</li>
     </ul>
@@ -253,7 +254,7 @@ footer{font-size:14px;color:var(--soft)}
 
   <h3>Working with AI agents</h3>
   <p>Let the agent write the code. Your job is to specify, test and understand it. Starting prompt for Claude Code or Codex, run inside <code>vpp/python/</code>:</p>
-  <div class="prompt">Read ../BRIEF.md (sections 4, 7, 8) and ../SPEC.md. Do not open or search ../R/. Implement scenarios S1–S4 from SPEC §2–§5 as linear programs in Python. Write the pytest tests for T1–T6 from SPEC §8 first, with expected values derived from the spec, and show me the hand derivation for T4 before coding. Then implement until the tests pass. Write outputs in the SPEC §9 format. If anything in the spec is ambiguous, stop and ask me instead of guessing. Never invent data.</div>
+  <div class="prompt">Read ../BRIEF.md (sections 4, 7, 8) and ../SPEC.md. Do not open or search ../R/. Implement scenarios S1–S4 and S4n from SPEC §2–§5 as linear programs in Python. Write the pytest tests for T1–T6, T11 and T12 from SPEC §8 first, with expected values derived from the spec, and show me the hand derivation for T4 before coding. Then implement until the tests pass. Write outputs in the SPEC §9 format. If anything in the spec is ambiguous, stop and ask me instead of guessing. Never invent data.</div>
 
   <h3>Logging (5 seconds per task)</h3>
   <p>After each task, add a row to <code>report/process_log.csv</code>:</p>
@@ -271,9 +272,9 @@ footer{font-size:14px;color:var(--soft)}
   <div class="scroll"><table class="tbl">
     <thead><tr><th>When</th><th>You give</th><th>You get</th></tr></thead>
     <tbody>
-      <tr><td>Sat morning</td><td>answers to the <code>[decide]</code> items</td><td>frozen spec v1.0</td></tr>
-      <tr><td>Sat evening</td><td>Python passes T1–T6</td><td>nothing: prices are already in <code>data/clean/</code></td></tr>
-      <tr><td>Sun</td><td>Python results for S1–S4</td><td>R results for the comparison</td></tr>
+      <tr><td>Sat morning ✓</td><td>answers to the <code>[decide]</code> items</td><td>frozen spec v1.0 (done Dec 12)</td></tr>
+      <tr><td>Sat evening</td><td>Python passes T1–T6, T11, T12</td><td>nothing: prices are already in <code>data/clean/</code></td></tr>
+      <tr><td>Sun</td><td>Python results for S1–S4 and S4n</td><td>R results for the comparison</td></tr>
       <tr><td>Mon</td><td>charts + <code>VALIDATION.md</code></td><td>draft slides to review</td></tr>
     </tbody>
   </table></div>

@@ -1,4 +1,4 @@
-# Feasibility tests T1–T3 (vpp/SPEC.md §8) on every scenario, plus input checks.
+# Feasibility tests T1–T3 and T11 (vpp/SPEC.md v1.0 §8) on every scenario, plus input checks.
 
 scenario_solutions <- function() {
   syn <- synthetic_inputs(n = 5, hours = 72, seed = 3)
@@ -6,11 +6,14 @@ scenario_solutions <- function() {
                       reserve = 0.2, e0 = 5, n = 5)
   zero <- battery_params(E = 0, P = 0, eta_c = 0.95, eta_d = 0.95,
                          reserve = 0, e0 = 0, n = 5)
+  # alpha = 0 (default: no market access alone); b_min = 0 because this small
+  # test group (5 x 5 kW) cannot reach a real minimum bid.
   list(
-    S1 = run_scenario("S1", syn$demand, syn$solar, syn$price, syn$price, zero, lambda = 0),
-    S2 = run_scenario("S2", syn$demand, syn$solar, syn$price, syn$price, zero, lambda = 0),
-    S3 = run_scenario("S3", syn$demand, syn$solar, syn$price, syn$price, b, lambda = 0.5),
-    S4 = run_scenario("S4", syn$demand, syn$solar, syn$price, syn$price, b, lambda = 0.5)
+    S1  = run_scenario("S1",  syn$demand, syn$solar, syn$price, zero, lambda = 0),
+    S2  = run_scenario("S2",  syn$demand, syn$solar, syn$price, zero, lambda = 0),
+    S3  = run_scenario("S3",  syn$demand, syn$solar, syn$price, b, lambda = 0.5),
+    S4  = run_scenario("S4",  syn$demand, syn$solar, syn$price, b, lambda = 0.5, b_min = 0),
+    S4n = run_scenario("S4n", syn$demand, syn$solar, syn$price, b, lambda = 0.5)
   )
 }
 
@@ -27,6 +30,9 @@ for (nm in names(sols)) {
     })
     test_that(paste0("T3 end-of-horizon charge holds in ", nm), {
       expect_lte(check_terminal(s), 1e-6)
+    })
+    test_that(paste0("T11 no export in unpaid hours in ", nm), {
+      expect_lte(check_unpaid_export(s), 1e-9)
     })
   })
 }
@@ -63,5 +69,8 @@ test_that("Bad scalar inputs are rejected early", {
   expect_error(solve_group(syn$demand, syn$solar, syn$price, syn$price, b, lambda = NA), "lambda")
   expect_error(solve_group(syn$demand, syn$solar, syn$price, syn$price, b, feeder_limit = NA), "feeder")
   b2 <- battery_params(E = 1, P = 1, eta_c = 0.95, eta_d = 0.95, reserve = 0, e0 = 0, n = 2)
-  expect_error(run_scenario("S3", syn$demand, syn$solar, syn$price, syn$price, b2), "households")
+  expect_error(run_scenario("S3", syn$demand, syn$solar, syn$price, b2), "households")
+  expect_error(run_scenario("S2", syn$demand, syn$solar, syn$price, b, alpha = 1.5), "alpha")
+  expect_error(run_scenario("S3", syn$demand, syn$solar, syn$price, b, feeder_limit = 10), "feeder")
+  expect_error(vpp_value(1, 1, 1, 1, 1, beta = 2), "beta")
 })

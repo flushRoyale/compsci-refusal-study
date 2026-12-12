@@ -1,6 +1,6 @@
 # Synthetic inputs for tests and dry runs. EVERYTHING HERE IS SYNTHETIC and must
 # be labelled as such wherever it is shown (SPEC §7). Real prices come from the
-# NYISO pipeline, never from this file.
+# CAISO/NYISO data in vpp/data/, never from this file.
 
 #' Household demand (kWh per hour): a base load, a morning bump and an evening
 #' peak, scaled per household, with noise. Fixed seed for reproducibility.
@@ -27,7 +27,7 @@ synthetic_solar <- function(n, hours, seed, kw = 5) {
 }
 
 #' Synthetic hourly price ($/kWh) with a daily cycle, an evening peak and a few
-#' random spikes. FOR TESTS ONLY: real runs use NYISO day-ahead prices.
+#' random spikes. FOR TESTS ONLY: real runs use CAISO/NYISO day-ahead prices.
 synthetic_price <- function(hours, seed) {
   set.seed(seed + 2000)
   h <- (seq_len(hours) - 1) %% 24
@@ -40,5 +40,5 @@ synthetic_inputs <- function(n, hours, seed) {
   list(demand = synthetic_demand(n, hours, seed),
        solar  = synthetic_solar(n, hours, seed),
        price  = synthetic_price(hours, seed),
-       label  = "SYNTHETIC (not NYISO data)")
+       label  = "SYNTHETIC (not market data)")
 }

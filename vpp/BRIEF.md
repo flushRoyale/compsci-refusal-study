@@ -1,4 +1,4 @@
-# Master project brief for Claude Code (v0 DRAFT, Dec 11, 2026)
+# Master project brief for Claude Code (Dec 11, 2026; updated Dec 12 for SPEC v1.0)
 
 Read this file first in every Claude Code (or Codex) session that works on Part 2. Then read `vpp/SPEC.md`. If anything here conflicts with `SPEC.md`, the spec wins for the math and this brief wins for process.
 
@@ -69,7 +69,7 @@ An adversarial review step goes on top: a different model (e.g. Codex or ChatGPT
 
 ## 6. Work order and checkpoints
 
-1. **Fri Dec 11:** spec v0 → Ian reviews the [decide] items → freeze `SPEC.md` v1.0. This brief and Ian's assignment are agreed.
+1. **Fri Dec 11 – Sat Dec 12:** spec v0 → Ian reviews the [decide] items → `SPEC.md` v1.0 frozen Dec 12 ✓. This brief and Ian's assignment are agreed.
 2. **Sat Dec 12:** data pipeline (agent 2). The R and Python models pass T1–T6 on small synthetic inputs (agents 3, 5, 6). *Checkpoint:* both pass T4 (two-period benchmark) before any real data is used.
 3. **Sun Dec 13:** run S1–S4 on real prices. Comparison script, T7. Risk layer R1–R3 and stress tests (agent 3). *Checkpoint:* T1–T9 pass, then the method is frozen.
 4. **Mon Dec 14:** charts, `app/`, website, paper sections, process analysis. Optional extras only if the checkpoint passed.
@@ -121,15 +121,6 @@ Screenshots of decisions and agent runs go to the owner's local `chatgpt/process
 
 ## 10. Open items to settle before coding
 
-The [decide] items in `SPEC.md`:
+All settled on Dec 12 (SPEC v1.0 change log): export price q (VPP at wholesale, households at min(α·p, p), no export when unpaid), coupling mechanism (market access through the minimum bid; λ secondary), study months, cross-language tolerance, r_high = 0.40. Ian is a collaborator on this repo and uses Claude Code.
 
-- export price q
-- the coupling mechanism(s) that give the VPP value, and λ or F
-- study months (San Francisco primary, NYC comparison; five matched months are downloaded)
-- the cross-language tolerance
-- r_high
-
-Also open:
-
-- whether Ian works in a fork or as a collaborator on this repo
-- what each researcher's subscription and usage limits allow
+Still to source before slides: B_min = 100 kW (CAISO) and the $500 sign-up payment.

@@ -1,4 +1,4 @@
-# VPP linear program, built from vpp/SPEC.md (v0) only.
+# VPP linear program, built from vpp/SPEC.md (v1.0) only.
 # Units: energy in kWh, power in kW, prices in $/kWh, one-hour steps (so kWh per
 # step equals average kW).
 
@@ -55,6 +55,16 @@ check_scalars <- function(lambda, feeder_limit) {
   invisible(TRUE)
 }
 
+
+#' Export prices (SPEC §3): the VPP sells at the wholesale price; a household on
+#' its own gets q_ind = min(alpha * p, p). alpha = 0 means no market access. The
+#' min() keeps q <= p in negative-price hours (SPEC §4.8).
+export_prices <- function(price, alpha = 0) {
+  if (length(alpha) != 1 || !is.finite(alpha) || alpha < 0 || alpha > 1)
+    stop("alpha must be one number in [0, 1]")
+  list(vpp = price, ind = pmin(alpha * price, price))
+}
+
 solve_group <- function(demand, solar, price, export_price, batt,
                         lambda = 0, feeder_limit = Inf) {
   check_inputs(demand, solar, price, export_price)
@@ -62,10 +72,11 @@ solve_group <- function(demand, solar, price, export_price, batt,
   H <- nrow(demand); Tn <- ncol(demand)
   if (batt$n != H) stop("battery parameters must match the number of households")
 
-  # Variable layout: for each household a block of 5*T variables
-  #   c (charge), x (discharge), e (state of charge), gp (import), gm (export)
+  # Variable layout: for each household a block of 6*T variables
+  #   c (charge), x (discharge), e (state of charge), gp (import), gm (export),
+  #   u (curtailed solar)
   # then, if needed, one peak variable K at the end.
-  nb <- 5 * Tn
+  nb <- 6 * Tn
   idx <- function(h, block, t) (h - 1) * nb + (block - 1) * Tn + t
   use_K <- lambda > 0
   nvar <- H * nb + as.integer(use_K)
@@ -81,6 +92,7 @@ solve_group <- function(demand, solar, price, export_price, batt,
 
   # Bounds
   lower <- numeric(nvar); upper <- rep(Inf, nvar)
+  unpaid <- export_price <= 0      # SPEC §4.7: no export when it is not paid
   for (h in seq_len(H)) {
     # Δt = 1 h. A battery with no capacity gets no charge or discharge at all:
     # otherwise the LP could loop energy through it within one hour (Codex review).
@@ -91,6 +103,10 @@ solve_group <- function(demand, solar, price, export_price, batt,
     upper[idx(h, 3, 1:Tn)] <- batt$E[h]
     # End of horizon: e_T >= e_0
     lower[idx(h, 3, Tn)] <- max(batt$reserve[h] * batt$E[h], batt$e0[h])
+    # Economic curtailment (SPEC §4.7): export fixed at 0 when q_t <= 0
+    upper[idx(h, 5, which(unpaid))] <- 0
+    # Curtailed solar (SPEC §4.6): 0 <= u <= s
+    upper[idx(h, 6, 1:Tn)] <- solar[h, ]
   }
   if (use_K) { lower[K_idx] <- 0; upper[K_idx] <- Inf }
 
@@ -100,11 +116,12 @@ solve_group <- function(demand, solar, price, export_price, batt,
   HT <- H * Tn
   pair <- seq_len(HT)
 
-  # 1. Energy balance rows 1..HT:  c - x - gp + gm = s - d
+  # 1. Energy balance rows 1..HT:  c - x - gp + gm + u = s - d
+  #    (from d + c - x - (s - u) = gp - gm, SPEC §4.1)
   r_bal <- pair
-  bal_i <- rep(r_bal, 4)
-  bal_j <- c(idx(hh, 1, tt), idx(hh, 2, tt), idx(hh, 4, tt), idx(hh, 5, tt))
-  bal_v <- rep(c(1, -1, -1, 1), each = HT)
+  bal_i <- rep(r_bal, 5)
+  bal_j <- c(idx(hh, 1, tt), idx(hh, 2, tt), idx(hh, 4, tt), idx(hh, 5, tt), idx(hh, 6, tt))
+  bal_v <- rep(c(1, -1, -1, 1, 1), each = HT)
   bal_b <- as.vector(t(solar - demand))   # ordered household by household, hour by hour
 
   # 2. Battery dynamics rows HT+1..2HT:  e_t - e_{t-1} - eta_c c_t + x_t / eta_d = 0
@@ -155,12 +172,14 @@ solve_group <- function(demand, solar, price, export_price, batt,
     for (h in seq_len(H)) m[h, ] <- z[idx(h, block, 1:Tn)]
     m
   }
-  out <- list(c = grab(1), x = grab(2), e = grab(3), gp = grab(4), gm = grab(5),
-              K = if (use_K) z[K_idx] else NA_real_,
+  out <- list(c = grab(1), x = grab(2), e = grab(3), gp = grab(4), gm = grab(5), u = grab(6),
+              K = if (use_K) z[K_idx] else 0,
               demand = demand, solar = solar, price = price, export_price = export_price,
               batt = batt, lambda = lambda, feeder_limit = feeder_limit)
   out$energy_cost_by_household <- as.vector(out$gp %*% price - out$gm %*% export_price)
-  out$total_cost <- sum(out$energy_cost_by_household)
+  out$energy_cost <- sum(out$energy_cost_by_household)
+  out$peak_cost <- if (use_K) lambda * out$K else 0
+  out$total_cost <- out$energy_cost + out$peak_cost
   out$objective <- res$objective_value
   out$net_import <- colSums(out$gp - out$gm)   # group net import per hour (kW)
   out
@@ -168,54 +187,95 @@ solve_group <- function(demand, solar, price, export_price, batt,
 
 # ---- scenarios ---------------------------------------------------------------
 
+#' Each household solves its own LP (S1, S2, S3: no coordination). Peak charges
+#' are billed per household on its own peak (SPEC §5).
+solve_independent <- function(demand, solar, price, export_price, batt, lambda) {
+  H <- nrow(demand)
+  parts <- lapply(seq_len(H), function(h) {
+    bh <- battery_params(batt$E[h], batt$P[h], batt$eta_c[h], batt$eta_d[h],
+                         batt$reserve[h], batt$e0[h], n = 1)
+    solve_group(demand[h, , drop = FALSE], solar[h, , drop = FALSE], price,
+                export_price, bh, lambda, Inf)
+  })
+  stack <- function(f) do.call(rbind, lapply(parts, `[[`, f))
+  sumf <- function(f) sum(vapply(parts, `[[`, numeric(1), f))
+  out <- list(c = stack("c"), x = stack("x"), e = stack("e"), gp = stack("gp"),
+              gm = stack("gm"), u = stack("u"),
+              K = vapply(parts, `[[`, numeric(1), "K"),
+              demand = demand, solar = solar, price = price, export_price = export_price,
+              batt = batt, lambda = lambda, feeder_limit = Inf)
+  out$energy_cost_by_household <- vapply(parts, `[[`, numeric(1), "energy_cost")
+  out$energy_cost <- sumf("energy_cost")
+  out$peak_cost <- sumf("peak_cost")
+  out$total_cost <- out$energy_cost + out$peak_cost
+  out$objective <- sumf("objective")
+  out$net_import <- colSums(out$gp - out$gm)
+  out
+}
+
 #' Run one scenario from SPEC §2. Returns totals plus per-household detail.
-#'  S1: no solar, no battery     S2: solar, no battery
-#'  S3: solar + battery, each household optimizes alone (own peak charge)
-#'  S4: solar + battery, one VPP optimizes the group (group peak charge)
-run_scenario <- function(id, demand, solar, price, export_price, batt,
-                         lambda = 0, feeder_limit = Inf) {
+#'  S1: no solar, no battery            S2: solar, no battery
+#'  S3: solar + battery, each household alone, exports at q_ind
+#'  S4: solar + battery, VPP, exports at the wholesale price (market access)
+#'  S4n: solar + battery, VPP, exports at q_ind (diagnostic, no market access)
+#' alpha: household share of the wholesale export price (SPEC §3).
+#' b_min: minimum bid size (kW); S4 requires total battery power >= b_min.
+run_scenario <- function(id, demand, solar, price, batt, lambda = 0,
+                         feeder_limit = Inf, alpha = 0, b_min = 100) {
   H <- nrow(demand)
   if (batt$n != H) stop("battery parameters must match the number of households")
   check_scalars(lambda, feeder_limit)
+  if (length(b_min) != 1 || !is.finite(b_min) || b_min < 0) stop("b_min must be one number >= 0")
+  q <- export_prices(price, alpha)
   zero_batt <- battery_params(E = 0, P = 0, eta_c = batt$eta_c, eta_d = batt$eta_d,
                               reserve = 0, e0 = 0, n = H)
-  if (id == "S1") {
-    return(finish(solve_group(demand, solar * 0, price, export_price, zero_batt,
-                              lambda, feeder_limit), id))
-  }
-  if (id == "S2") {
-    return(finish(solve_group(demand, solar, price, export_price, zero_batt,
-                              lambda, feeder_limit), id))
-  }
-  if (id == "S4") {
-    return(finish(solve_group(demand, solar, price, export_price, batt,
-                              lambda, feeder_limit), id))
-  }
-  if (id == "S3") {
-    if (is.finite(feeder_limit))
-      stop("a shared feeder limit couples households, so it is not defined for independent operation (S3)")
-    parts <- lapply(seq_len(H), function(h) {
-      bh <- battery_params(batt$E[h], batt$P[h], batt$eta_c[h], batt$eta_d[h],
-                           batt$reserve[h], batt$e0[h], n = 1)
-      solve_group(demand[h, , drop = FALSE], solar[h, , drop = FALSE], price,
-                  export_price, bh, lambda, Inf)
-    })
-    stack <- function(f) do.call(rbind, lapply(parts, `[[`, f))
-    out <- list(c = stack("c"), x = stack("x"), e = stack("e"), gp = stack("gp"), gm = stack("gm"),
-                K = vapply(parts, `[[`, numeric(1), "K"),
-                demand = demand, solar = solar, price = price, export_price = export_price,
-                batt = batt, lambda = lambda, feeder_limit = Inf)
-    out$energy_cost_by_household <- vapply(parts, `[[`, numeric(1), "total_cost")
-    out$total_cost <- sum(out$energy_cost_by_household)
-    out$objective <- sum(vapply(parts, `[[`, numeric(1), "objective"))
-    out$net_import <- colSums(out$gp - out$gm)
-    return(finish(out, id))
-  }
-  stop("unknown scenario: ", id)
+  independent <- id %in% c("S1", "S2", "S3")
+  if (independent && is.finite(feeder_limit))
+    stop("a shared feeder limit couples households, so it is not defined for independent operation (S1-S3)")
+  out <- switch(id,
+    S1 = solve_independent(demand, solar * 0, price, q$ind, zero_batt, lambda),
+    S2 = solve_independent(demand, solar, price, q$ind, zero_batt, lambda),
+    S3 = solve_independent(demand, solar, price, q$ind, batt, lambda),
+    S4 = {
+      group_power <- sum(batt$P[batt$E > 0])
+      if (group_power < b_min)
+        stop(sprintf("S4 needs total battery power >= the minimum bid (%.1f kW < %.1f kW, SPEC §4.9)",
+                     group_power, b_min))
+      solve_group(demand, solar, price, q$vpp, batt, lambda, feeder_limit)
+    },
+    S4n = solve_group(demand, solar, price, q$ind, batt, lambda, feeder_limit),
+    stop("unknown scenario: ", id))
+  out$alpha <- alpha
+  out$b_min <- b_min
+  finish(out, id)
 }
 
 finish <- function(out, id) {
   out$scenario <- id
-  out$peak_kW <- max(out$net_import)        # group peak net import over the horizon
+  out$peak_kW <- max(out$net_import)        # raw signed group peak (SPEC §5.1)
+  out$export_kWh <- sum(out$gm)
+  out$curtailed_kWh <- sum(out$u)
   out
+}
+
+# ---- value shared with households (SPEC §5.4) -------------------------------
+
+#' Value accounting after the optimization. Costs are total costs of S3, S4n
+#' and S4 for the whole group over `hours` hours.
+vpp_value <- function(cost_s3, cost_s4n, cost_s4, n, hours, beta = 0, signup = 500) {
+  if (length(beta) != 1 || !is.finite(beta) || beta < 0 || beta > 1)
+    stop("beta must be one number in [0, 1]")
+  total <- cost_s3 - cost_s4
+  v <- total / n * 8760 / hours
+  margin <- (1 - beta) * v
+  data.frame(
+    N = n, hours = hours, beta = beta, signup = signup,
+    coordination_value = cost_s3 - cost_s4n,
+    market_access_value = cost_s4n - cost_s4,
+    total_value = total,
+    value_per_household_year = v,
+    household_payment_year = beta * v,
+    aggregator_margin_year = margin,
+    signup_payback_years = if (margin > 0) signup / margin else Inf
+  )
 }
