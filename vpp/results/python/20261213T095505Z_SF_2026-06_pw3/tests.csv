@@ -1,0 +1,63 @@
+test_id,scenario,passed,detail
+T1,S1,True,max |energy balance residual| = 0.000e+00 kWh
+T2,S1,True,max bound violation = 0.000e+00; max dynamics residual = 0.000e+00
+T3,S1,True,max (e_0 - e_T) = 0.000e+00 kWh
+T11,S1,True,max export in 720 hours with q <= 0: 0.000e+00 kWh
+T1,S4,True,max |energy balance residual| = 3.553e-15 kWh
+T2,S4,True,max bound violation = 0.000e+00; max dynamics residual = 3.553e-15
+T3,S4,True,max (e_0 - e_T) = 0.000e+00 kWh
+T11,S4,True,max export in 38 hours with q <= 0: 0.000e+00 kWh
+T1,S2@alpha=0,True,max |energy balance residual| = 4.441e-16 kWh
+T2,S2@alpha=0,True,max bound violation = 0.000e+00; max dynamics residual = 0.000e+00
+T3,S2@alpha=0,True,max (e_0 - e_T) = 0.000e+00 kWh
+T11,S2@alpha=0,True,max export in 720 hours with q <= 0: 0.000e+00 kWh
+T1,S3@alpha=0,True,max |energy balance residual| = 3.553e-15 kWh
+T2,S3@alpha=0,True,max bound violation = 0.000e+00; max dynamics residual = 3.553e-15
+T3,S3@alpha=0,True,max (e_0 - e_T) = 0.000e+00 kWh
+T11,S3@alpha=0,True,max export in 720 hours with q <= 0: 0.000e+00 kWh
+T1,S4n@alpha=0,True,max |energy balance residual| = 3.553e-15 kWh
+T2,S4n@alpha=0,True,max bound violation = 0.000e+00; max dynamics residual = 3.553e-15
+T3,S4n@alpha=0,True,max (e_0 - e_T) = 0.000e+00 kWh
+T11,S4n@alpha=0,True,max export in 720 hours with q <= 0: 0.000e+00 kWh
+T5,S2@alpha=0,True,LP 815.597847 vs closed form 815.597847
+T5,S3(E=0)@alpha=0,True,S3(E=0) 815.597847 vs S2 815.597847
+T6,S4n@alpha=0,True,S4n -29.295591 vs sum of S3 -29.295591
+T1,S2@alpha=0.5,True,max |energy balance residual| = 4.441e-16 kWh
+T2,S2@alpha=0.5,True,max bound violation = 0.000e+00; max dynamics residual = 0.000e+00
+T3,S2@alpha=0.5,True,max (e_0 - e_T) = 0.000e+00 kWh
+T11,S2@alpha=0.5,True,max export in 38 hours with q <= 0: 0.000e+00 kWh
+T1,S3@alpha=0.5,True,max |energy balance residual| = 3.553e-15 kWh
+T2,S3@alpha=0.5,True,max bound violation = 0.000e+00; max dynamics residual = 3.553e-15
+T3,S3@alpha=0.5,True,max (e_0 - e_T) = 0.000e+00 kWh
+T11,S3@alpha=0.5,True,max export in 38 hours with q <= 0: 0.000e+00 kWh
+T1,S4n@alpha=0.5,True,max |energy balance residual| = 3.553e-15 kWh
+T2,S4n@alpha=0.5,True,max bound violation = 0.000e+00; max dynamics residual = 3.553e-15
+T3,S4n@alpha=0.5,True,max (e_0 - e_T) = 0.000e+00 kWh
+T11,S4n@alpha=0.5,True,max export in 38 hours with q <= 0: 0.000e+00 kWh
+T5,S2@alpha=0.5,True,LP 370.881327 vs closed form 370.881327
+T5,S3(E=0)@alpha=0.5,True,S3(E=0) 370.881327 vs S2 370.881327
+T6,S4n@alpha=0.5,True,S4n -380.518421 vs sum of S3 -380.518421
+T1,S2@alpha=1,True,max |energy balance residual| = 4.441e-16 kWh
+T2,S2@alpha=1,True,max bound violation = 0.000e+00; max dynamics residual = 0.000e+00
+T3,S2@alpha=1,True,max (e_0 - e_T) = 0.000e+00 kWh
+T11,S2@alpha=1,True,max export in 38 hours with q <= 0: 0.000e+00 kWh
+T1,S3@alpha=1,True,max |energy balance residual| = 3.553e-15 kWh
+T2,S3@alpha=1,True,max bound violation = 0.000e+00; max dynamics residual = 3.553e-15
+T3,S3@alpha=1,True,max (e_0 - e_T) = 0.000e+00 kWh
+T11,S3@alpha=1,True,max export in 38 hours with q <= 0: 0.000e+00 kWh
+T1,S4n@alpha=1,True,max |energy balance residual| = 3.553e-15 kWh
+T2,S4n@alpha=1,True,max bound violation = 0.000e+00; max dynamics residual = 3.553e-15
+T3,S4n@alpha=1,True,max (e_0 - e_T) = 0.000e+00 kWh
+T11,S4n@alpha=1,True,max export in 38 hours with q <= 0: 0.000e+00 kWh
+T5,S2@alpha=1,True,LP -73.835194 vs closed form -73.835194
+T5,S3(E=0)@alpha=1,True,S3(E=0) -73.835194 vs S2 -73.835194
+T6,S4n@alpha=1,True,S4n -984.423052 vs sum of S3 -984.423052
+T12,"alpha=0,beta=0",True,coordination + market access = total; payment + margin = v
+T12,"alpha=0,beta=0.25",True,coordination + market access = total; payment + margin = v
+T12,"alpha=0,beta=0.5",True,coordination + market access = total; payment + margin = v
+T12,"alpha=0.5,beta=0",True,coordination + market access = total; payment + margin = v
+T12,"alpha=0.5,beta=0.25",True,coordination + market access = total; payment + margin = v
+T12,"alpha=0.5,beta=0.5",True,coordination + market access = total; payment + margin = v
+T12,"alpha=1,beta=0",True,coordination + market access = total; payment + margin = v
+T12,"alpha=1,beta=0.25",True,coordination + market access = total; payment + margin = v
+T12,"alpha=1,beta=0.5",True,coordination + market access = total; payment + margin = v

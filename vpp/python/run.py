@@ -148,10 +148,14 @@ def main():
     ap.add_argument("--lam", type=float, default=0.0)
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
     ap.add_argument("--synthetic", action="store_true")
+    ap.add_argument("--E", type=float, default=10.0, help="battery kWh (SPEC default 10)")
+    ap.add_argument("--P", type=float, default=5.0, help="battery kW (SPEC default 5)")
+    ap.add_argument("--tag", default="", help="suffix for the run folder, e.g. pw3")
     ap.add_argument("--stamp", default=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
     args = ap.parse_args()
     base = ROOT / "results" / "python"
-    battery = Battery()
+    battery = Battery(E=args.E, P=args.P)
+    suffix = f"_{args.tag}" if args.tag else ""
 
     if args.synthetic:
         T = 72
@@ -169,8 +173,8 @@ def main():
         pr = load_prices(args.market, month)
         d, s, meta = make_profiles(args.market, pr["timestamp"], N=args.N, seed=args.seed)
         meta["prices"] = f"vpp/data/clean/{month}_* ({args.market})"
-        out = base / f"{args.stamp}_{args.market}_{month}"
-        run = run_one(f"{args.market} {month}", args.market, pr["p"].to_numpy(), pr["timestamp"], d, s, battery,
+        out = base / f"{args.stamp}_{args.market}_{month}{suffix}"
+        run = run_one(f"{args.market} {month}{suffix}", args.market, pr["p"].to_numpy(), pr["timestamp"], d, s, battery,
                       args.lam, out, meta)
         print(json.dumps({k: run[k] for k in ("run_id", "tests_passed", "tests_total", "wall_time_s")}))
 
