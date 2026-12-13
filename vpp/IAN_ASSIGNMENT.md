@@ -1,4 +1,4 @@
-# Ian's technical assignment: VPP model in Python (updated Dec 12, 2026: spec v1.0 frozen)
+# Ian's technical assignment: VPP model in Python (updated Dec 12, 2026: handoff, you lead from here)
 
 Hi Ian. This is your part of Part 2, written so you can start without reading the whole chat history. It is a proposal: change anything that doesn't fit, and tell Jhon.
 
@@ -12,6 +12,29 @@ Hi Ian. This is your part of Part 2, written so you can start without reading th
 - **The process is evidence too.** We log time, tries, AI mistakes and fixes.
 
 Read next: `vpp/SPEC.md` (the shared math, about 2 pages) and `vpp/BRIEF.md` §4 (independence rule) and §8 (logging).
+
+## Dec 12 handoff: you lead from here
+
+From Sat evening Jhon steps back to rehearse his part of the talk. **The remaining project work is yours**, including two decisions we were going to make together. Everything Jhon's side built is pushed and checked: the frozen spec (v1.0.1), the R model on the real SF and NYC prices (built twice by two AI agents with identical results, then rerun exactly), the export-credit and reserve runs, the deck structure (`report/deck_structure.html`) and the draft deck (`deck/index.html`).
+
+**Your list, in this order**
+
+| # | What | Where | Notes |
+|---|---|---|---|
+| 1 | Python model from the spec, with your own tests (T1–T6, T11, T12) | `vpp/python/` | **Do not open the R results until yours exist** (list under Task 2 below). |
+| 2 | R vs Python comparison (T7) and the validation write-up | `vpp/VALIDATION.md` | Only now open `vpp/results/R/` and `REAL_PRICES_REPORT.md`. |
+| 3 | **Decide Q8, negative prices.** At negative prices the R model buys far more than the houses need and burns it in battery losses (charging and discharging in the same hour). | write the decision in the `vpp/SPEC.md` change log | Jhon's suggestion: keep the model and state it as a limitation (no time to test a one-mode battery). Your call. |
+| 4 | **Decide Q10, α for the headline**: what a household earns for exports on its own. | same | Jhon's suggestion: show the range α = 0 / 0.5 / 1 rather than one number. Your call. |
+| 5 | Your slides in the deck: 4 and 5 (the model and the energy assumptions) and 10 (validation, limits, where real VPPs differ) | `deck/index.html` | Each slide's notes (press P) give its message, time and evidence. |
+| 6 | Fill result slides 8 and 9 **after T7**, from the CSV files they name, and check every number against its file | `deck/index.html` | Jhon rehearses these slides from `report/real_prices_validation/jhon_speaker_notes.md`, so keep his wording in sync. |
+| 7 | Sources: read the CAISO and NYISO rules cited in `vpp/ASSUMPTIONS_REVIEW.md`; find a source for the $500 sign-up payment or drop the number | slides 5, B2, B3 | |
+| 8 | Before Tue 7 PM: clean rerun from raw data (T10) and a final number check | | |
+
+**Dropped** (no time): the productivity chart (slide 11 shows the six caught mistakes only), the one-mode battery sensitivity, CVaR, and the demand and solar shocks.
+
+**Still needed from you:** your schedule until Tuesday, so that you and Jhon can fit in one joint rehearsal.
+
+**Git:** you commit and push your own work. Your AI agent follows `AGENTS.md`: git is read-only for it unless you say yes (`project/PARALLEL_BUILDS.md` §1).
 
 ## Your tasks
 

@@ -86,23 +86,23 @@ p.lead{max-width:75ch}
 <h2>Backup slides (Q&amp;A only, not timed)</h2>
 <div id="backup"></div>
 
-<h2>From structure to final deck: what has to happen</h2>
+<h2>From structure to final deck: what has to happen (handoff, Dec 12)</h2>
+<p class="lead">From Sat evening Jhon only rehearses; the remaining work is Ian's (<a href="../vpp/IAN_ASSIGNMENT.md">handoff in Ian's assignment</a>).</p>
 <table class="tbl">
 <thead><tr><th>#</th><th>Step</th><th>Owner</th><th>Unblocks</th><th>By</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>Send Ian the message: independence rule, negative prices (Q8), export share α (Q10), his schedule</td><td>Jhon</td><td>3, 4, 9</td><td>Sat</td></tr>
-<tr><td>2</td><td>Build the slide page <code>deck/index.html</code> from this structure (ready slides filled, the rest as marked placeholders)</td><td>Claude Code</td><td>everything visual</td><td>Sat</td></tr>
-<tr><td>3</td><td>Settle Q8 and Q10; if Q8 = "one mode per hour", run that sensitivity on SF April and June</td><td>Jhon + Ian; run by Claude Code</td><td>slides 8, 9, B1</td><td>Sun</td></tr>
-<tr><td>4</td><td>Python model passes its own tests; R vs Python comparison (T7)</td><td>Ian (+ agent)</td><td>slides 8, 9, 10</td><td>Sun–Mon</td></tr>
-<tr><td>5</td><td>Read the 100 kW and NYISO sources ourselves; find a source for the $500 sign-up or drop the number</td><td>Jhon (+ Claude Code)</td><td>slides 5, B2, B3</td><td>Sun</td></tr>
-<tr><td>6</td><td>Productivity chart from <code>report/process_log.csv</code> (outputs over time; tests and reruns; mistakes caught)</td><td>Claude Code</td><td>slide 11</td><td>Sun</td></tr>
-<tr><td>7</td><td>Ian's two blocks and his note on how real VPPs differ from the model</td><td>Ian</td><td>slides 4, 5, 10</td><td>Mon</td></tr>
-<tr><td>8</td><td>Fill result slides only from logged runs; check every number against its CSV</td><td>Jhon + Claude Code</td><td>slides 8, 9, 10</td><td>Mon night</td></tr>
-<tr><td>9</td><td>Full rehearsal together, timed; cut to 5 min if needed</td><td>Jhon + Ian</td><td>the talk</td><td>Mon night</td></tr>
-<tr><td>10</td><td>Clean rerun from raw data (T10); final check of links and numbers</td><td>Claude Code, Jhon approves</td><td>the talk</td><td>Tue before 7 PM</td></tr>
+<tr><td>1</td><td>Send Ian the handoff message (decisions, independence, schedule)</td><td>Jhon</td><td>everything below</td><td>Sat</td></tr>
+<tr><td>2</td><td>Build the slide page from this structure</td><td>Claude Code (done: <code>deck/index.html</code>)</td><td>—</td><td>done Sat</td></tr>
+<tr><td>3</td><td>Python model with its own tests; R vs Python comparison (T7); <code>vpp/VALIDATION.md</code></td><td>Ian</td><td>slides 8, 9, 10</td><td>Sun–Mon</td></tr>
+<tr><td>4</td><td>Decide Q8 (negative prices) and Q10 (α for the headline); write them in the spec change log</td><td>Ian</td><td>slides 8, 9, B1</td><td>Sun</td></tr>
+<tr><td>5</td><td>Slides 4, 5 and 10, with the note on how real VPPs differ</td><td>Ian</td><td>the talk</td><td>Mon</td></tr>
+<tr><td>6</td><td>Fill slides 8 and 9 from the files they name, after T7; check every number</td><td>Ian</td><td>the talk</td><td>Mon night</td></tr>
+<tr><td>7</td><td>Read the CAISO and NYISO sources; source the $500 or drop it</td><td>Ian</td><td>slides 5, B2, B3</td><td>Mon</td></tr>
+<tr><td>8</td><td>Rehearse: Jhon alone with his speaker notes; one joint run, timed</td><td>Jhon (+ Ian)</td><td>the talk</td><td>Mon night</td></tr>
+<tr><td>9</td><td>Clean rerun from raw data (T10); final number check</td><td>Ian</td><td>the talk</td><td>Tue before 7 PM</td></tr>
 </tbody>
 </table>
-<p class="note">Fallback from the project brief: if T7 is not done by Monday, present the R results as "single-language, verified by two independent agent builds and exact reruns" and show T7 as the open step. Drop CVaR, the demand and solar shocks and the fragility curve (the reserve test is linear by design).</p>
+<p class="note">Dropped in the handoff: the productivity chart, the one-mode battery test, CVaR, the demand and solar shocks and the fragility curve. Fallback from the project brief: if T7 is not done by Monday, present the R results as "single-language, verified by two independent agent builds and exact reruns" and show T7 as the open step.</p>
 
 <h2>Decisions and assumptions</h2>
 <div class="cards">
@@ -167,10 +167,10 @@ const SL=[
   m:"Two models built separately from one spec agree (or here is exactly where and why they differ), and here is where the model differs from real VPPs.",
   on:"R vs Python table (T7) for every scenario; what Ian's tests caught; limits: synthetic demand and solar, wholesale ≠ household bills, cycling at negative prices, real-VPP differences.",
   ev:"<code>vpp/VALIDATION.md</code> (to be written); <code>vpp/results/python/</code> (to be produced); <code>report/index.html</code> (Limitations)"},
- {n:11,t:"Where human judgment mattered",who:"J",s:45,c:25,st:"miss",stl:"mistakes ready; chart empty",
+ {n:11,t:"Where human judgment mattered",who:"J",s:45,c:25,st:"ready",stl:"ready (chart dropped)",
   m:"AI did most of the mechanical work; people caught the errors that would have changed the answer.",
-  on:"Six AI mistakes caught (wrong deadline, wrong test formula, repeated run IDs …) and the productivity chart: outputs vs verified outputs over time.",
-  ev:"<code>report/index.html</code> (Mistakes caught); <code>report/process_log.csv</code> (rows marked as an AI mistake caught); chart to be built"},
+  on:"Six AI mistakes caught (wrong deadline, wrong test formula, repeated run IDs …). The productivity chart was dropped in the Dec 12 handoff.",
+  ev:"<code>report/index.html</code> (Mistakes caught); <code>report/process_log.csv</code> (rows marked as an AI mistake caught)"},
  {n:12,t:"The answer (Jhon closes)",who:"J",s:40,c:25,st:"draft2",stl:"draft",
   m:"AI lowered the cost of producing and checking the work; deciding what the model means stayed human.",
   on:"The answer in two sentences; the website shown fast (address on screen, no live demo); thank you.",
