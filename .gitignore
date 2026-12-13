@@ -7,3 +7,7 @@ vpp/results/*/*_synthetic/
 
 # Agent scratch work (project/PARALLEL_BUILDS.md)
 .agent-scratch/
+
+# Python caches
+__pycache__/
+.pytest_cache/
