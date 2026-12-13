@@ -228,7 +228,7 @@ footer{font-size:14px;color:var(--soft)}
       <li>Tests first, with the expected values worked out by hand: tests T1–T6, T11 and T12 in the spec. T4 (two-period benchmark) and T11 (negative-price example) on paper first.</li>
       <li>Small synthetic data first, then the cleaned San Francisco prices (NYC for comparison) in <code>vpp/data/clean/</code>.</li>
       <li>Outputs in the spec's format under <code>vpp/results/python/&lt;run_id&gt;/</code>.</li>
-      <li><strong>Independence:</strong> don't open <code>vpp/R/</code>, and tell your agent not to either. If the spec is unclear, ask Jhon and record the answer in the change log.</li>
+      <li><strong>Independence:</strong> until your Python results exist, don't open <code>vpp/R/</code>, <code>vpp/results/R/</code>, <code>REAL_PRICES_REPORT.md</code>, <code>report/real_prices_validation/</code> or <code>report/decisions/</code>, and tell your agent the same. The R model already has results on real prices (Dec 12); seeing them first would make our cross-check (T7) worthless. Everything you need is in the spec (v1.0.1) and <code>vpp/data/clean/</code>. If the spec is unclear, ask Jhon and record the answer in the change log.</li>
     </ul>
     <div class="done"><strong>Done when:</strong> T1–T6, T11 and T12 pass, and S1–S4 and S4n run on synthetic data and on one month of real prices.</div>
   </div>
@@ -254,7 +254,7 @@ footer{font-size:14px;color:var(--soft)}
 
   <h3>Working with AI agents</h3>
   <p>Let the agent write the code. Your job is to specify, test and understand it. Starting prompt for Claude Code or Codex, run inside <code>vpp/python/</code>:</p>
-  <div class="prompt">Read ../BRIEF.md (sections 4, 7, 8) and ../SPEC.md. Do not open or search ../R/. Implement scenarios S1–S4 and S4n from SPEC §2–§5 as linear programs in Python. Write the pytest tests for T1–T6, T11 and T12 from SPEC §8 first, with expected values derived from the spec, and show me the hand derivation for T4 before coding. Then implement until the tests pass. Write outputs in the SPEC §9 format. If anything in the spec is ambiguous, stop and ask me instead of guessing. Never invent data.</div>
+  <div class="prompt">Read ../BRIEF.md (sections 4, 7, 8) and ../SPEC.md. Do not open or search ../R/, ../results/R/, ../../REAL_PRICES_REPORT.md, ../../report/real_prices_validation/ or ../../report/decisions/. Implement scenarios S1–S4 and S4n from SPEC §2–§5 as linear programs in Python. Write the pytest tests for T1–T6, T11 and T12 from SPEC §8 first, with expected values derived from the spec, and show me the hand derivation for T4 before coding. Then implement until the tests pass. Write outputs in the SPEC §9 format. If anything in the spec is ambiguous, stop and ask me instead of guessing. Never invent data.</div>
 
   <h3>Logging (5 seconds per task)</h3>
   <p>After each task, add a row to <code>report/process_log.csv</code>:</p>

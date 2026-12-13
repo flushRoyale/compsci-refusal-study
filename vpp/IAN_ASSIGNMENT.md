@@ -45,7 +45,7 @@ Build the model in `vpp/python/` from `SPEC.md` only.
 - Write the tests first, with the expected values worked out by hand from the spec: T1–T6, T11 and T12 in SPEC §8. T4 is the two-period benchmark and T11 has a negative-price example; do them on paper first.
 - Inputs: small synthetic data first, then the cleaned San Francisco prices (and NYC for comparison) from `vpp/data/clean/`.
 - Outputs in the format of SPEC §9, under `vpp/results/python/<run_id>/`.
-- **Independence:** do not open `vpp/R/`, and tell your AI agent not to either. If the spec is unclear, ask Jhon and record the answer in the spec's change log.
+- **Independence:** do not open `vpp/R/`, `vpp/results/R/`, `REAL_PRICES_REPORT.md`, `report/real_prices_validation/` and `report/decisions/` until your Python results exist, and tell your AI agent the same. The R model already has results on real prices (since Dec 12); if you see them before your own, our cross-check (T7) loses its value. Everything you need is in `vpp/SPEC.md` (now v1.0.1) and `vpp/data/clean/`. If the spec is unclear, ask Jhon and record the answer in the spec's change log.
 
 **Done when:** T1–T6, T11 and T12 pass, and S1–S4 and S4n run on synthetic data and on one month of real prices.
 
@@ -69,7 +69,7 @@ Let the agent write the code. Your job is to specify, test and understand it.
 
 Here is a starting prompt you can paste into Claude Code or Codex, run inside `vpp/python/`:
 
-> Read `../BRIEF.md` (sections 4, 7, 8) and `../SPEC.md`. Do not open or search `../R/`. Implement scenarios S1–S4 and S4n from SPEC §2–§5 as linear programs in Python. Write the pytest tests for T1–T6, T11 and T12 from SPEC §8 first, with expected values derived from the spec, and show me the hand derivation for T4 before coding. Then implement until the tests pass. Write outputs in the SPEC §9 format. If anything in the spec is ambiguous, stop and ask me instead of guessing. Never invent data.
+> Read `../BRIEF.md` (sections 4, 7, 8) and `../SPEC.md`. Do not open or search `../R/`, `../results/R/`, `../../REAL_PRICES_REPORT.md`, `../../report/real_prices_validation/` or `../../report/decisions/`. Implement scenarios S1–S4 and S4n from SPEC §2–§5 as linear programs in Python. Write the pytest tests for T1–T6, T11 and T12 from SPEC §8 first, with expected values derived from the spec, and show me the hand derivation for T4 before coding. Then implement until the tests pass. Write outputs in the SPEC §9 format. If anything in the spec is ambiguous, stop and ask me instead of guessing. Never invent data.
 
 ## Logging (5 seconds per task)
 

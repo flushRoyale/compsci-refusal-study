@@ -4,3 +4,6 @@ chatgpt/
 
 # Synthetic dry-run outputs (kept locally; real runs are committed)
 vpp/results/*/*_synthetic/
+
+# Agent scratch work (project/PARALLEL_BUILDS.md)
+.agent-scratch/

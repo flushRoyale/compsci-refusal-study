@@ -16,6 +16,16 @@ This is the December 11 Codex session checkpoint for the ECON 630-02 final proje
 3. Have the spec owner record agreed decisions and freeze the spec when ready. Keep the R and Python implementations independent. The brief requires each to pass its synthetic tests, including the hand-checked T4 benchmark, before using real prices. Then compare S3 and S4 under a common realized group objective, starting with λ = 0, before adding forecast-risk experiments.
 4. For Codex data-only follow-up, continue using the separate process log. Coordinate ownership before editing shared files, keep raw archives unchanged, and follow the repo's explicit approval rule for commits and pushes.
 
+## Dec 12 update: Claude Code and Codex price-loader comparison
+
+The shared spec is frozen at v1.0. Jhon is comparing how Claude Code and Codex implement the same R real-price input task. The two worktrees started from commit `abc7e62`.
+
+1. Keep `prices-claude` and `prices-codex` in separate worktrees through scoring. Give both agents the same task brief, spec, and data. Each agent works from its own worktree and must avoid opening or comparing the other implementation.
+2. Record each model and tool setup, the first available attempt, test failures and retries, and any human help or corrections. Mark details as missing if they were never captured.
+3. Score both versions with the same acceptance checks derived from the frozen spec. Preserve each agent's own tests and retain both evaluated versions so the process evidence can be traced back to the code.
+4. After scoring, integrate through one `vpp/r-real-prices` PR and record the source of any changes carried over from either version. Review what will enter the public repo and get Jhon's explicit approval before committing or pushing.
+5. Report this as a paired case study of two coding agents on one task. Keep Ian's independent Python implementation under the existing R/Python independence rules.
+
 ## Paste into a new session
 
-> Resume the ECON 630 Part 2 VPP project from report/SESSION_HANDOFF.md in this repo. Read the project instructions and the pending decision note first. San Francisco is primary and NYC is the comparison. Check the current spec and ownership, then help Jhon and Ian resolve the open modeling decisions before running the models on real prices.
+> Resume the ECON 630 Part 2 VPP project from report/SESSION_HANDOFF.md in this repo. Read the project instructions and the pending decision note first. San Francisco is primary and NYC is the comparison. Check the current spec, ownership, and latest status. For the R real-price task, follow the Claude Code and Codex comparison protocol above.

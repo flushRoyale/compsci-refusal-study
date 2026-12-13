@@ -167,7 +167,7 @@ run_one <- function(market = NULL, month = NULL) {
     battery = battery, solver = "HiGHS via R package highs",
     solver_version = if (synthetic) as.character(packageVersion("highs")) else highs_version,
     r_version = R.version.string, wall_time_s = wall, git_commit = git_head,
-    spec = "vpp/SPEC.md v1.0 (frozen 2026-12-12)"
+    spec = "vpp/SPEC.md v1.0.1 (frozen 2026-12-12)"
   ), price_info), file.path(out_dir, "run.json"), auto_unbox = TRUE, pretty = TRUE,
   digits = if (synthetic) 4 else I(17))
 

@@ -1,6 +1,6 @@
-# VPP shared specification (v1.0, frozen Dec 12, 2026)
+# VPP shared specification (v1.0.1, frozen Dec 12, 2026)
 
-**Status: v1.0, frozen on Dec 12, 2026 after Ian's review of the energy assumptions (see the change log).** Both implementations (R and Python) are built from this file and nothing else. Any change after the freeze gets a dated entry in the change log at the bottom, and both implementations are rerun. Two parameter values are still marked [verify]: they must be checked against a public source before any slide uses them, but they do not change the math.
+**Status: v1.0.1, frozen on Dec 12, 2026 after Ian's review of the energy assumptions (see the change log; v1.0.1 corrects the T5 formula only).** Both implementations (R and Python) are built from this file and nothing else. Any change after the freeze gets a dated entry in the change log at the bottom, and both implementations are rerun. Two parameter values are still marked [verify]: they must be checked against a public source before any slide uses them, but they do not change the math.
 
 ## 1. Question
 
@@ -146,7 +146,7 @@ Tolerance rule wherever two numbers are compared: |a − b| ≤ max(abs_tol, rel
 | T2 | Battery and curtailment limits | reserve, capacity, power and 0 ≤ u ≤ s never violated (tolerance 1e-6) |
 | T3 | End of horizon | e_T ≥ e_0 for every battery |
 | T4 | Two-period benchmark | one battery, no solar or demand, e_0 = r = 0, E = 1, P ≥ max(E/η_c, η_d·E) (power does not bind), prices 0 ≤ p₁ < p₂, q = p, λ = 0: profit = max(0, η_d · p₂ · E − p₁ · E / η_c) |
-| T5 | Zero storage | S3 with E = 0 equals S2 exactly (total cost; same α, same λ); S2 at λ = 0 equals its closed form Σ_t p_t · max(d − s, 0) − max(q_t, 0) · max(s − d, 0) |
+| T5 | Zero storage | S3 with E = 0 equals S2 exactly (total cost; same α, same λ); S2 at λ = 0 equals its closed form Σ_t c_t, where c_t = p_t · max(d − s, 0) − max(q_t, 0) · max(s − d, 0) if p_t ≥ 0, and c_t = p_t · d_t if p_t < 0 (all solar curtailed, all demand imported, nothing exported) |
 | T6 | Separable case | λ = 0, no feeder limit: S4n total cost = sum of S3 costs (rel_tol 1e-6, abs_tol 1e-9) |
 | T7 | Cross-language | R and Python `total_cost` agree for every scenario (rel_tol 1e-6, abs_tol 1e-4 $). Hourly dispatch may differ (an LP can have several optimal plans), so only costs are compared |
 | T8 | No look-ahead | R1–R3 plans use only information available at planning time |
@@ -194,3 +194,4 @@ Tolerance rule wherever two numbers are compared: |a − b| ≤ max(abs_tol, rel
   - **Risk.** R1 forecast = same hour one week earlier, first 7 days of each month left out; R2 reserve 0.40; R3 (CVaR) is stretch, specified in v1.1 only if time allows.
   - **New tests** T11 (economic curtailment) and T12 (value accounting). New outputs: `value.csv` and extra `summary.csv` columns.
   - **[verify] before slides:** B_min = 100 kW (CAISO rule) and S_signup = $500 (Ian's utility, public source); Powerwall 3 capacity 13.5 kWh.
+- 2026-12-12: **v1.0.1** (Jhon). T5's closed form for S2 was wrong in negative-price hours: there the LP curtails all solar and imports all demand, because it is paid to import (cost p_t · d_t), while the old formula assumed the household uses its own solar first. Found by Codex in the parallel real-price build and confirmed with the T11 hand example (LP −0.10 $, old formula −0.08 $). The model is unchanged; only the test formula changes. The synthetic test prices are never negative, which is why the R tests passed. R test added for the negative-price case.

@@ -75,6 +75,32 @@ test_that("T5: S3 with zero storage equals S2, and S2 equals its closed form", {
   }
 })
 
+test_that("T5 (v1.0.1): S2 closed form holds in negative-price hours", {
+  # SPEC v1.0.1: c_t = p_t * d_t when p_t < 0 (curtail all solar, import all
+  # demand). Hand check on the T11 example A: d = (1, 1), s = (3, 3),
+  # p = (-0.02, 0.04), alpha = 1: hour 1 = -0.02 * 1 = -0.02; hour 2 =
+  # -0.04 * 2 (export the 2 kWh surplus) = -0.08; total -0.10. The v1.0
+  # formula gave 0 for hour 1, so -0.08 in total.
+  s2 <- run_scenario("S2", matrix(c(1, 1), 1), matrix(c(3, 3), 1), c(-0.02, 0.04),
+                     battery_params(E = 0, P = 0, eta_c = 0.95, eta_d = 0.95,
+                                    reserve = 0, e0 = 0, n = 1), alpha = 1)
+  expect_equal(s2$total_cost, -0.10, tolerance = 1e-12)
+  # Synthetic profiles with every third price made negative, for alpha 0 and 1
+  syn <- synthetic_inputs(n = 3, hours = 48, seed = 11)
+  p <- syn$price; p[seq(1, 48, by = 3)] <- -p[seq(1, 48, by = 3)]
+  zero <- battery_params(E = 0, P = 0, eta_c = 0.95, eta_d = 0.95,
+                         reserve = 0, e0 = 0, n = 3)
+  for (a in c(0, 1)) {
+    q <- pmin(a * p, p)
+    net <- syn$demand - syn$solar
+    pos <- sweep(pmax(net, 0), 2, p, `*`) - sweep(pmax(-net, 0), 2, pmax(q, 0), `*`)
+    neg <- sweep(syn$demand, 2, p, `*`)
+    closed <- sum(ifelse(matrix(p < 0, 3, 48, byrow = TRUE), neg, pos))
+    s2 <- run_scenario("S2", syn$demand, syn$solar, p, zero, alpha = a)
+    expect_equal(s2$total_cost, closed, tolerance = 1e-9)
+  }
+})
+
 # ---------------------------------------------------------------------------
 # T6: separable case. With lambda = 0, no feeder limit and the same export
 # price for everyone, nothing couples the households, so the VPP without

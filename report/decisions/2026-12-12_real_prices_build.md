@@ -44,7 +44,7 @@ Codex's build, because its verification is stronger (red → green test trail, r
 
 - `prices-codex`: commit 1 is the build **exactly as Codex delivered it** (the code hashes in every `run.json` match it); commit 2 holds the additions. Merged into `main`.
 - `prices-claude`: the losing build, **committed as delivered and never merged**, kept as evidence. Its report is `REAL_PRICES_REPORT.md` on that branch.
-- Process log: L58 (Codex build), L59 (Claude build), L60 (this decision), L61 (additions), L62 (agent rules and protocol updated).
+- Process log: L58 (Codex build), L59 (Claude build), L60 (this decision), L61 (additions), L62 (a separate Codex session's note on the comparison, written into `main` during the build), L63 (agent rules and protocol: `project/PARALLEL_BUILDS.md`).
 
 ## Open after this decision
 

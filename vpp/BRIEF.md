@@ -46,8 +46,9 @@ report/               process report + process_log.csv (update after every task)
 The R and Python versions must be built independently, so that agreement means something:
 
 - An agent working in `vpp/python/` must not open, read or search `vpp/R/`, and the reverse. Both work only from `SPEC.md`.
+- **R results are off-limits too (added Dec 12).** Since Dec 12 the R model's real-price results are in the repo. Until the Python model passes its own tests and has produced its own results, the Python side must not open `vpp/R/`, `vpp/results/R/`, `REAL_PRICES_REPORT.md`, `report/real_prices_validation/` and `report/decisions/`. Seeing the R numbers first would let the Python model be tuned to match them, and then T7 proves nothing. The comparison (T7) is the first time the two sets of numbers meet.
 - Do not copy test values from one implementation into the other. The expected values in tests come from the spec, hand calculations or analytical results.
-- The comparison (`vpp/compare/`) is written only after both implementations pass their own tests T1–T6.
+- The comparison (`vpp/compare/`) is written only after both implementations pass their own tests (T1–T6, T11, T12) and have written their own results.
 - If the spec is ambiguous, stop and ask the owner. Do not guess, and do not look at the other implementation to see what it did. Record the question and the answer in the SPEC change log.
 
 ## 5. Agent roles
@@ -96,7 +97,7 @@ Stopping rules (SPEC §8): fall back to a single battery if S4 fails by Sat nigh
 
 ## 8. Logging protocol (the process evidence)
 
-After every task, append one row to `report/process_log.csv`. Use the same columns, with IDs continuing from the last row:
+After every task, append one row to `report/process_log.csv`. Use the same columns, with IDs continuing from the last row. **Exception: Codex logs to `report/process_log_codex.csv` (C-ids), and agents in a parallel build log to the file their brief names; the coordinating session merges those rows** (`project/PARALLEL_BUILDS.md`). Git is read-only for agents (same file, §1).
 
 ```
 id,date,time,time_source,actor,tool,step,output,ai_mistake_caught,notes

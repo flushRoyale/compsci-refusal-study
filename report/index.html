@@ -101,37 +101,36 @@ body.paper .todo{min-height:160px;font-size:20px}
     <p class="sub">AI, human capital, and the economics of research production. Part 2: virtual power plants and financial fragility. <span class="note-s">(proposed title)</span></p>
     <p class="who">Jhon Castro &amp; Ian · ECON 630-02, LLM Foundations and Economic Applications · Tue Dec 15, 2026 <span class="draft">LIVING DRAFT</span></p>
     <div class="po">
-      <p><strong>What this page is.</strong> A process report that is also the paper draft. It records how the project is being made, as it happens: decisions, timestamps, the AI tools used, the mistakes caught, and the artifacts produced. The process itself is part of the evidence. <span class="r">Part 2 is chosen (Dec 11) but not built yet: no data has been downloaded and no model has been run. Every placeholder is empty on purpose, and no number on this page is invented.</span></p>
-      <p class="note-s">Last updated: Fri Dec 11, 2026, 20:36. Press <kbd>P</kbd> or use the buttons to switch between paper and slides.</p>
+      <p><strong>What this page is.</strong> A process report that is also the paper draft. It records how the project is being made, as it happens: decisions, timestamps, the AI tools used, the mistakes caught, and the artifacts produced. The process itself is part of the evidence. <span class="r">Part 2 is in progress (Dec 12): the spec is frozen (v1.0.1), real prices are downloaded and the R model has run on them, but the headline results wait for two modeling choices and the Python cross-check. Every placeholder is empty on purpose, and no number on this page is invented.</span></p>
+      <p class="note-s">Last updated: Sat Dec 12, 2026, 16:00. Press <kbd>P</kbd> or use the buttons to switch between paper and slides.</p>
     </div>
   </div>
 </section>
 
 <!-- 2 Status -->
 <section class="slide" data-t="Status">
-  <div class="head"><h2>Where we are (Fri Dec 11, 19:52)</h2><span class="n"></span></div>
+  <div class="head"><h2>Where we are (Sat Dec 12, 16:00)</h2><span class="n"></span></div>
   <div class="body">
     <div class="cols">
       <div class="card">
         <h3>Decided</h3>
         <ul>
-          <li>Rescope the project. The earlier work stays as <em class="t">Part 1</em>.</li>
-          <li>How fast the pivot was is <em class="t">part of the story</em>.</li>
-          <li>Part 2: use AI to its full potential on a real economics deliverable.</li>
-          <li>The execution process is documented as <em class="t">evidence</em>.</li>
-          <li>In class: show as many real artifacts and decision screenshots as possible.</li>
-          <li>Deadline: presentation <strong>Tue Dec 15, 7–9 PM</strong>, 5–10 min slot. No separate paper deadline.</li>
-          <li><em class="t">Part 2 flagship: virtual power plants + financial fragility</em> (option A of 4).</li>
-          <li>Jhon leads; R (Jhon) and Python (Ian) built independently and compared.</li>
+          <li>Rescoped Dec 11: earlier work = <em class="t">Part 1</em>; the fast pivot and the whole process are <em class="t">evidence</em>.</li>
+          <li>Presentation <strong>Tue Dec 15, 7–9 PM</strong>, 5–10 min; no paper deadline.</li>
+          <li><em class="t">Part 2: virtual power plants + financial fragility</em>; R (Jhon) and Python (Ian) built independently and compared.</li>
+          <li><em class="t">Spec v1.0.1 frozen</em> (Dec 12) with Ian's energy input.</li>
+          <li><em class="t">R model runs on real prices</em> (10 market-months); built twice in parallel, results identical; Codex's build chosen.</li>
+          <li>Agent rules: git is read-only for agents; parallel-build protocol (<a href="../project/PARALLEL_BUILDS.md">PARALLEL_BUILDS.md</a>).</li>
         </ul>
       </div>
       <div class="card risk">
         <h3>Open</h3>
         <ul>
-          <li>Ian's review of the energy assumptions.</li>
-          <li>Hours available per day, for each of us.</li>
-          <li>Final role split (proposal ready; to settle with Ian one-on-one).</li>
-          <li>Drafts ready for review: <a href="../vpp/SPEC.md">spec v0</a>, <a href="../vpp/BRIEF.md">Claude Code brief</a>, <a href="../vpp/IAN_ASSIGNMENT.md">Ian's assignment</a>.</li>
+          <li>Negative prices: the model buys far more than demand and burns it in battery losses (Q8). Decide with Ian.</li>
+          <li>Which export share α for the headline number (Q10). Decide with Ian.</li>
+          <li>Ian's Python model; then the R vs Python comparison (T7).</li>
+          <li>Sources for the 100 kW minimum bid and the $500 sign-up payment.</li>
+          <li>Hours available per day, for each of us (Ian's schedule).</li>
         </ul>
       </div>
     </div>
@@ -253,7 +252,7 @@ body.paper .todo{min-height:160px;font-size:20px}
 
 <!-- 7 Process log -->
 <section class="slide" data-t="Process log">
-  <div class="head"><h2>Process log: the pivot, step by step</h2><span class="n"></span></div>
+  <div class="head"><h2>Process log: Dec 11–12, step by step</h2><span class="n"></span></div>
   <div class="body scroll">
     <table class="tbl" id="logTbl">
       <thead><tr><th>ID</th><th>Time</th><th>Who / tool</th><th>Step</th><th>Output</th></tr></thead>
@@ -283,6 +282,11 @@ body.paper .todo{min-height:160px;font-size:20px}
         <tr><td>D11</td><td>Free vs premium AI comparison only if time permits</td><td>Jhon</td><td>Interesting, but secondary to the flagship</td></tr>
         <tr><td>D12</td><td>Flagship: option A, virtual power plants + Taleb-style risk</td><td>Jhon</td><td>Highest score; uses both partners' fields</td></tr>
         <tr><td>D13</td><td>San Francisco is the primary market; NYC is the comparison</td><td>Jhon</td><td>Local market; SF has negative-price hours, NYC has the July spikes</td></tr>
+        <tr><td>D14</td><td>Freeze the spec as v1.0 with Ian's three changes</td><td>Jhon (Ian's input)</td><td>Real programs pay households little; VPPs stop at negative prices; grouping matters because of the minimum bid</td></tr>
+        <tr><td>D15</td><td>Real-price input: Codex's build chosen over Claude Code's, plus three additions</td><td>Jhon</td><td>Stronger verification and a real spec error found; identical numbers either way (<a href="decisions/2026-12-12_real_prices_build.md">record</a>)</td></tr>
+        <tr><td>D16</td><td>Git is read-only for agents; parallel builds follow a written protocol; losing builds are kept</td><td>Jhon</td><td>Evidence may be needed later; the first parallel build showed the gaps</td></tr>
+        <tr><td>D17</td><td>Spec v1.0.1: correct the T5 formula for negative-price hours</td><td>Jhon</td><td>Found by Codex, confirmed by a hand example</td></tr>
+        <tr><td>D18</td><td>R results are off-limits to the Python side until T7</td><td>Jhon</td><td>Otherwise the cross-check could be tuned to agree</td></tr>
       </tbody>
     </table>
   </div>
@@ -296,6 +300,11 @@ body.paper .todo{min-height:160px;font-size:20px}
       <div class="card risk"><h3>Wrong deadline</h3><p style="margin:0">Our AI-written project notes said the paper was due Dec 10. Canvas and the syllabus have no paper deadline; Dec 10 was only our own target.</p><p class="note-s">Caught by checking the source.</p></div>
       <div class="card risk"><h3>Wrong weekday</h3><p style="margin:0">The brief written with Claude Code called Dec 11 a Thursday. It is a Friday.</p><p class="note-s">Caught by ChatGPT.</p></div>
       <div class="card risk"><h3>An unsupported fact</h3><p style="margin:0">A draft of the brief named a degree program that the user never stated.</p><p class="note-s">Removed before sending.</p></div>
+    </div>
+    <div class="cols3" style="margin-top:20px">
+      <div class="card risk"><h3>A wrong test formula (Dec 12)</h3><p style="margin:0">The spec's closed-form check for S2 (test T5), written with Claude Code, is wrong when prices are negative. The synthetic test prices were never negative, so the tests passed.</p><p class="note-s">Caught by Codex on real prices; fixed in spec v1.0.1.</p></div>
+      <div class="card risk"><h3>"Random" run IDs that repeat (Dec 12)</h3><p style="margin:0">Both agents' run folders reused the same "random" suffix, because the data generator resets the random seed.</p><p class="note-s">Caught by Claude Code in its own output; Codex missed it.</p></div>
+      <div class="card risk"><h3>Guessed times in the log (Dec 12)</h3><p style="margin:0">Claude Code wrote estimated clock times into three process-log rows; the rule is real times only.</p><p class="note-s">Caught by Claude Code on rereading; corrected to recorded times or blank.</p></div>
     </div>
     <p class="po">These are small, but they are the mechanism behind Part 1's main point: output is cheap, and verification is where human judgment still matters. Each mistake is logged with how it was caught.</p>
   </div>
@@ -391,6 +400,26 @@ body.paper .todo{min-height:160px;font-size:20px}
 </section>
 
 <!-- 13 Plan -->
+<section class="slide" data-t="Parallel build">
+  <div class="head"><h2>Two agents, one task: the parallel build (Dec 12)</h2><span class="n"></span></div>
+  <div class="body scroll">
+    <p style="margin-top:0">Same brief, same starting commit, separate git worktrees. Neither agent saw the other's code. Task: connect the R model to real San Francisco and NYC prices, with tests. <a href="decisions/2026-12-12_real_prices_build.md">Decision record</a> · <a href="../project/PARALLEL_BUILDS.md">protocol</a></p>
+    <table class="tbl">
+      <thead><tr><th></th><th>Codex (GPT-6.2-Astra, ultra)</th><th>Claude Code (Opus 5.5)</th></tr></thead>
+      <tbody>
+        <tr><td>Clock time</td><td>13.6 min</td><td>about 8 min</td></tr>
+        <tr><td>Results</td><td colspan="2">identical: 490 summary numbers and every hourly value agree within 1.1e-16</td></tr>
+        <tr><td>Proof the tests work</td><td>kept the failing-then-passing test logs</td><td>broke the code 7 ways on purpose; all caught</td></tr>
+        <tr><td>Reproducibility</td><td>rebuilt all prices from raw downloads; reran all 10 months</td><td>reran one month</td></tr>
+        <tr><td>Found</td><td>a wrong test formula in our spec</td><td>an unrealistic negative-price behaviour; the headline depends on α</td></tr>
+        <tr><td>Missed</td><td>repeated run IDs</td><td>the spec error</td></tr>
+        <tr><td>Chosen</td><td><em class="t">yes</em>, plus three additions from the other build</td><td>kept unmerged as evidence</td></tr>
+      </tbody>
+    </table>
+    <p class="po">Two strong agents found different problems. Running both cost minutes of clock time, and agreement between them is evidence in itself; the judgment of which build to keep, and why, stayed with Jhon.</p>
+  </div>
+</section>
+
 <section class="slide" data-t="Plan">
   <div class="head"><h2>Plan to Tue Dec 15 and proposed roles</h2><span class="n"></span></div>
   <div class="body scroll">
@@ -412,7 +441,7 @@ body.paper .todo{min-height:160px;font-size:20px}
 <section class="slide" data-t="Results">
   <div class="head"><h2>Results</h2><span class="n"></span></div>
   <div class="body">
-    <div class="todo">Placeholder: no model has been run yet.<br>S1–S4 costs, peak reduction, stress-test payoffs, R vs Python agreement, and the measured productivity curves go here, from real runs only.</div>
+    <div class="todo">Not filled yet, on purpose. Since Dec 12 the R model has run on real prices for 10 market-months (real CAISO / NYISO day-ahead prices, synthetic demand and solar), with every check passing, and two independent builds agree to 1e-16 (<a href="../REAL_PRICES_REPORT.md">report</a>). The headline numbers stay off this slide until two modeling choices are settled with Ian (negative-price behaviour, Q8; the household export share α, Q10) and the Python model has its own results (T7). Stress-test payoffs and the productivity curves come after that, from real runs only.</div>
   </div>
 </section>
 
@@ -570,22 +599,33 @@ const LOG=[
  ["L49","2026-12-11","20:33","Jhon","Decision D13: San Francisco primary, NYC comparison","spec, design, Ian's page"],
  ["L50","2026-12-11","20:33","Codex","Save session checkpoint and restart instructions","report/SESSION_HANDOFF.md"],
  ["L51","2026-12-11","20:36","Claude Code","End-of-day save and restart guide","report/"],
- ["L52","2026-12-11","20:39","Jhon + Claude Code","Follow-up questions for Ian drafted","message (private)"]
+ ["L52","2026-12-11","20:39","Jhon + Claude Code","Follow-up questions for Ian drafted","message (private)"],
+ ["L53","2026-12-12","","Codex","Resume Part 2; verify spec and file ownership","no changes"],
+ ["L54","2026-12-12","15:12","Ian + Jhon + Claude Code","Ian's answers received and matched to the open spec items","message (private)"],
+ ["L55","2026-12-12","","Codex","Check remaining Part 2 tasks on the saved synthetic run","tests.csv"],
+ ["L56","2026-12-12","15:20","Jhon + Claude Code","SPEC frozen as v1.0 with Ian's three changes; R model updated","vpp/SPEC.md, vpp/R/"],
+ ["L57","2026-12-12","","Codex","Independent rerun of the R test suite: all pass","vpp/R/tests/"],
+ ["L58","2026-12-12","15:26","Codex gpt-6.2-astra (ultra)","Parallel build: real SF/NYC prices in the R model (chosen)","vpp/R/, vpp/results/R/"],
+ ["L59","2026-12-12","15:26","Claude Code (Opus 5.5)","Parallel build of the same task (kept as evidence)","branch prices-claude"],
+ ["L60","2026-12-12","","Jhon","Decision: Codex build chosen, plus three additions","report/decisions/"],
+ ["L61","2026-12-12","15:48","Claude Code","Additions: run-id fix, mutation check, findings","REAL_PRICES_REPORT.md"],
+ ["L62","2026-12-12","15:37","Jhon + Codex","Note on the paired build (written into main during the build)","report/SESSION_HANDOFF.md"],
+ ["L63","2026-12-12","15:55","Jhon + Claude Code","Agent rules: git read-only, own logs, parallel-build protocol","project/PARALLEL_BUILDS.md"]
 ];
-// Process-log table: Dec 11 rows only (the pivot)
+// Process-log table: Dec 11–12 rows (the pivot and Part 2)
 (()=>{const tb=document.querySelector('#logTbl tbody');
- LOG.filter(r=>r[1]==="2026-12-11").forEach(r=>{const tr=document.createElement('tr');
+ LOG.filter(r=>r[1]>="2026-12-11").forEach(r=>{const tr=document.createElement('tr');
   tr.innerHTML=`<td class="m">${r[0]}</td><td class="m">${r[2]||'<span class="note-s">not recorded</span>'}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td>`;tb.appendChild(tr)})})();
 // Timeline: x = day (Dec 1–12), y = clock time (12:00–24:00)
 (()=>{const svg=document.getElementById('tl'),NS='http://www.w3.org/2000/svg',tip=document.getElementById('tip');
- const L=66,R=975,T=20,B=300,x=d=>L+(d-1)/(11)*(R-L),y=h=>B-(h-12)/12*(B-T);
+ const L=66,R=975,T=20,B=300,x=d=>L+(d-1)/(12)*(R-L),y=h=>B-(h-12)/12*(B-T);
  const el=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
  // no-activity band
  el('rect',{x:x(6)-6,y:T,width:x(10.6)-x(6)+12,height:B-T,fill:'#e2d6cc',opacity:.35,rx:6});
  const t=el('text',{x:(x(6)+x(10.6))/2,y:T+26,'text-anchor':'middle',fill:'#5d6468','font-size':21});t.textContent='no recorded project activity';
  [12,15,18,21,24].forEach(h=>{el('line',{x1:L,x2:R,y1:y(h),y2:y(h),stroke:'#e2d6cc','stroke-width':1});
   const l=el('text',{x:L-8,y:y(h)+5,'text-anchor':'end',fill:'#5d6468','font-size':18,'font-family':'Fira Sans'});l.textContent=(h===24?'24':h)+':00'});
- for(let d=1;d<=11;d++){const l=el('text',{x:x(d),y:B+24,'text-anchor':'middle',fill:'#5d6468','font-size':17,'font-family':'Fira Sans'});l.textContent='Dec '+d}
+ for(let d=1;d<=12;d++){const l=el('text',{x:x(d),y:B+24,'text-anchor':'middle',fill:'#5d6468','font-size':17,'font-family':'Fira Sans'});l.textContent='Dec '+d}
  el('line',{x1:L,x2:R,y1:B,y2:B,stroke:'#5d6468','stroke-width':1});
  // jitter dots that share a day so close times don't overlap
  const pts=LOG.filter(r=>r[2]).map(r=>{const d=+r[1].slice(8),[hh,mm]=r[2].split(':').map(Number);return{r,d,h:hh+mm/60}});
@@ -597,7 +637,7 @@ const LOG=[
    const bx=e.clientX??g.getBoundingClientRect().right, by=e.clientY??g.getBoundingClientRect().top;tip.style.left=Math.min(bx+12,innerWidth-290)+'px';tip.style.top=(by+12)+'px'};
   g.addEventListener('mousemove',show);g.addEventListener('focus',e=>show({}));g.addEventListener('mouseleave',()=>tip.style.display='none');g.addEventListener('blur',()=>tip.style.display='none')});
  // selective direct labels
- [[2,17.6,'setup + first design'],[3,12.6,'Test 1 pilot'],[4,19.2,'pages + paper draft'],[5,15.3,'protocol draft'],[11,20.3,'the pivot']].forEach(([d,h,s])=>{
+ [[2,17.6,'setup + first design'],[3,12.6,'Test 1 pilot'],[4,19.2,'pages + paper draft'],[5,15.3,'protocol draft'],[11,20.3,'the pivot'],[12,17.6,'parallel build']].forEach(([d,h,s])=>{
   const l=el('text',{x:x(d),y:y(h),'text-anchor':d===11?'end':'middle',fill:d===11?'#a5213a':'#0b5e66','font-size':22});l.textContent=s});
 })();
 // slides / paper toggle (same behaviour as paper/index.html)
