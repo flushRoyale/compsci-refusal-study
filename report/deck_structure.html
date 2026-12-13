@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck structure (draft, Claude Code)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf4ef;--paper:#fffaf6;--ink:#1f2326;--soft:#5d6468;--teal:#0b5e66;--teal2:#e3efef;--red:#a5213a;--red2:#f6e4e6;--line:#e2d6cc;--amber:#8a5a00;--amber2:#f7ecd6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.5 "Fira Sans",system-ui,sans-serif}
+a{color:var(--teal)}
+code{font-family:"Fira Mono",ui-monospace,monospace;font-size:.86em;overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 60px}
+.head{background:var(--teal);color:#fff;border-radius:0 0 10px 10px;padding:14px 26px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.head h1{margin:0;font-size:28px;font-weight:600;line-height:1.2}
+.head span{opacity:.85;font-size:15px}
+h2{color:var(--teal);font-size:23px;margin:34px 0 10px}
+p.lead{max-width:75ch}
+.draft{background:var(--red);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:3px;vertical-align:middle}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.kpi b{display:block;font-size:30px;color:var(--teal);line-height:1.1}
+.kpi.risk b{color:var(--red)}
+.kpi span{color:var(--soft);font-size:14px}
+.tl{display:flex;height:46px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:6px 0 4px}
+.tl div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;border-right:2px solid var(--cream);overflow:hidden;white-space:nowrap}
+.tl .J{background:var(--teal)} .tl .I{background:#4a7f86} .tl .B{background:#6d6f73} .tl .buf{background:var(--line);color:var(--soft)}
+.tl.cut div.out{opacity:.18}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.slide{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:12px 0;display:grid;grid-template-columns:62px 1fr;overflow:hidden}
+.slide .num{background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:22px}
+.slide .num small{font-size:12px;font-weight:500;opacity:.85}
+.slide.backup .num{background:#6d6f73}
+.slide .main{padding:12px 18px}
+.top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.top h3{margin:0;font-size:20px}
+.chip{font-size:13px;font-weight:600;padding:1px 8px;border-radius:20px;border:1px solid currentColor;white-space:nowrap}
+.who-J{color:var(--teal)} .who-I{color:#356a71} .who-B{color:#55585c}
+.st{font-size:13px;font-weight:600;padding:2px 9px;border-radius:4px;white-space:nowrap}
+.st.ready{background:var(--teal2);color:var(--teal)}
+.st.draft2{background:var(--amber2);color:var(--amber)}
+.st.miss{background:var(--red2);color:var(--red)}
+.cutmark{font-size:13px;color:var(--red);font-weight:600}
+.msg{font-size:18px;font-weight:500;margin:6px 0 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;font-size:15px}
+.grid div b{color:var(--soft);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.03em;display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--teal);font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 18px}
+.card.risk{border-color:var(--red);background:var(--red2)}
+.card h3{margin:0 0 6px;font-size:19px;color:var(--teal)}
+.card.risk h3{color:var(--red)}
+.card ol,.card ul{margin:0;padding-left:1.2em}
+.note{color:var(--soft);font-size:14px}
+@media(max-width:760px){
+ .kpis{grid-template-columns:1fr 1fr}.grid,.cards{grid-template-columns:1fr}
+ .slide{grid-template-columns:44px 1fr}.slide .num{font-size:18px}
+ .tl div{font-size:0}.head h1{font-size:22px}
+ .tbl{font-size:14px}.tbl th:nth-child(4),.tbl td:nth-child(4){display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head"><h1>Final presentation: deck structure <span class="draft">DRAFT · Claude Code</span></h1><span>ECON 630 · Tue Dec 15, 7–9 PM · 5–10 min slot · Jhon &amp; Ian · drafted Sat Dec 12</span></header>
+
+<p class="lead">One question carries the talk: <strong>how does AI change the cost of producing reliable economic research, and what human capital remains necessary?</strong> Part 2 (virtual power plants) is the main case; Part 1 and the pivot are short. Every slide below names its evidence file. <strong>No R result values, and no statement of what the R results show, appear on this page on purpose</strong>: Ian is building the Python model independently, and results are referred to only by file until the R vs Python comparison (T7).</p>
+
+<div class="kpis" id="kpis"></div>
+
+<h2>Running order and time</h2>
+<div class="legend"><span><i style="background:var(--teal)"></i>Jhon</span><span><i style="background:#4a7f86"></i>Ian</span><span><i style="background:#6d6f73"></i>Both</span><span><i style="background:var(--line)"></i>buffer</span></div>
+<p class="note" style="margin:8px 0 0">8-minute plan</p>
+<div class="tl" id="tl8"></div>
+<p class="note" style="margin:10px 0 0">5-minute cut (slides 3 and 8 dropped; the others shortened, see each slide)</p>
+<div class="tl cut" id="tl5"></div>
+
+<h2>Main slides</h2>
+<div id="main"></div>
+
+<h2>Backup slides (Q&amp;A only, not timed)</h2>
+<div id="backup"></div>
+
+<h2>From structure to final deck: what has to happen</h2>
+<table class="tbl">
+<thead><tr><th>#</th><th>Step</th><th>Owner</th><th>Unblocks</th><th>By</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Send Ian the message: independence rule, negative prices (Q8), export share α (Q10), his schedule</td><td>Jhon</td><td>3, 4, 9</td><td>Sat</td></tr>
+<tr><td>2</td><td>Pick the deck's home (see question 1) and build the empty slides from this structure</td><td>Claude Code</td><td>everything visual</td><td>Sat</td></tr>
+<tr><td>3</td><td>Settle Q8 and Q10; if Q8 = "one mode per hour", run that sensitivity on SF April and June</td><td>Jhon + Ian; run by Claude Code</td><td>slides 7, 8, B1</td><td>Sun</td></tr>
+<tr><td>4</td><td>Python model passes its own tests; R vs Python comparison (T7)</td><td>Ian (+ agent)</td><td>slides 7, 8, 9</td><td>Sun–Mon</td></tr>
+<tr><td>5</td><td>Read the 100 kW and NYISO sources ourselves; find a source for the $500 sign-up or drop the number</td><td>Jhon (+ Claude Code)</td><td>slides 5, B2, B3</td><td>Sun</td></tr>
+<tr><td>6</td><td>Productivity chart from <code>report/process_log.csv</code> (outputs over time; tests and reruns; mistakes caught)</td><td>Claude Code</td><td>slide 10</td><td>Sun</td></tr>
+<tr><td>7</td><td>Ian's two blocks and his note on how real VPPs differ from the model</td><td>Ian</td><td>slides 4, 5, 9</td><td>Mon</td></tr>
+<tr><td>8</td><td>Fill result slides only from logged runs; check every number against its CSV</td><td>Jhon + Claude Code</td><td>slides 7, 8, 9</td><td>Mon night</td></tr>
+<tr><td>9</td><td>Full rehearsal together, timed; cut to 5 min if needed</td><td>Jhon + Ian</td><td>the talk</td><td>Mon night</td></tr>
+<tr><td>10</td><td>Clean rerun from raw data (T10); final check of links and numbers</td><td>Claude Code, Jhon approves</td><td>the talk</td><td>Tue before 7 PM</td></tr>
+</tbody>
+</table>
+<p class="note">Fallback from the project brief: if T7 is not done by Monday, present the R results as "single-language, verified by two independent agent builds and exact reruns" and show T7 as the open step. Drop CVaR, the demand and solar shocks and the fragility curve (the reserve test is linear by design).</p>
+
+<h2>Questions for Jhon</h2>
+<div class="cards">
+<div class="card"><h3>Decide</h3><ol>
+<li><strong>Where does the deck live?</strong> Reuse <code>paper/index.html</code> (its slides are still Part 1 only, with empty result slots) or start a new slide page and keep the paper separate. Recommended: a new slide page, because the paper's structure is the old Part 1 study.</li>
+<li><strong>8 minutes or shorter?</strong> The slot is 5–10 min; this plan targets 8:00 with a tested 5:00 cut.</li>
+<li><strong>Website demo:</strong> the Dec 11 design had a 90-second live website demo. This plan replaces it with the mistakes-and-productivity slide plus one link on the last slide, because a live demo is the riskiest 90 seconds. Keep it out?</li>
+<li><strong>The parallel build (Codex vs Claude Code)</strong> is shown inside slide 6 and as backup B4. Should it get its own main slide instead?</li>
+<li><strong>Who closes?</strong> The plan splits the last slide: Jhon on the answer to the question, Ian on limitations.</li>
+</ol></div>
+<div class="card risk"><h3>Assumptions made on this page</h3><ul>
+<li>Order follows the Dec 11 8-minute plan in <code>project/PART2_DESIGN.md</code>, with the website demo replaced (question 3).</li>
+<li>Ian's blocks keep the 1:20 each from <code>vpp/IAN_ASSIGNMENT.md</code>; block 1 is split over slides 4–5.</li>
+<li>Jhon's results segment is taken from <code>report/real_prices_validation/jhon_speaker_notes.md</code> (75–90 s), split over slides 7, 8 and the close.</li>
+<li>Part 1 gets one slide: the pilot was n = 1 and the 24-run study was never run, so it is presented as the starting point, not as results.</li>
+<li>Process numbers on this page come from <code>report/process_log.csv</code> (74 rows, Dec 1–12) and the decision records.</li>
+</ul></div>
+</div>
+</div>
+
+<script>
+// s: seconds in the 8-min plan; c: seconds in the 5-min cut (0 = dropped)
+// who: J = Jhon, I = Ian, B = both; st: ready | draft2 | miss
+const SL=[
+ {n:1,t:"The question",who:"J",s:30,c:25,st:"ready",stl:"wording ready",
+  m:"AI makes research output cheap; is reliable research cheaper too, and what is still human work?",
+  on:"Title, the overarching question, the two presenters. One line on Part 1 → Part 2.",
+  ev:"<code>CLAUDE.md</code> (overarching question); <code>report/index.html</code> title slide"},
+ {n:2,t:"Where we started: Beyond Refusal",who:"J",s:35,c:15,st:"draft2",stl:"draft exists",
+  m:"We first studied whether model restrictions change what AI can build; the pilot taught us that verification, not generation, is the bottleneck.",
+  on:"The 2×2 (willingness vs capability), the four models, one honest line: pilot n = 1, the 24-run study was not run.",
+  ev:"<code>paper/index.html</code> slides 2–5; <code>project/DESIGN.md</code>; <code>experiment/test1_methodology.md</code>"},
+ {n:3,t:"The pivot as evidence",who:"J",s:35,c:0,st:"ready",stl:"ready",
+  m:"Changing direction took hours, not weeks; that speed is itself a finding about the cost of research.",
+  on:"The \"when the work happened\" timeline (Dec 1–12) and the decision log D1–D13 in one view.",
+  ev:"<code>report/index.html</code> (Timeline, Pivot, Decisions); <code>report/process_log.csv</code>"},
+ {n:4,t:"Virtual power plants: the economic question",who:"I",s:40,c:30,st:"miss",stl:"needs Ian",
+  m:"When does pooling household solar and batteries create value, and who gets it?",
+  on:"Scenarios S1–S4 and S4n as a simple picture; value created vs value shared with households.",
+  ev:"<code>vpp/SPEC.md</code> §1–§2, §5.4; Ian's answers in the SPEC v1.0 change log"},
+ {n:5,t:"The model and its energy assumptions",who:"I",s:40,c:30,st:"miss",stl:"needs Ian + sources",
+  m:"A linear program, with assumptions that come from how real programs and markets work.",
+  on:"Objective in words; no export when unpaid (curtailment); the 100 kW minimum bid; 10 kWh / 5 kW batteries as the low end.",
+  ev:"<code>vpp/SPEC.md</code> §3–§5; <code>vpp/ASSUMPTIONS_REVIEW.md</code> (CAISO, NYISO, CPUC sources)"},
+ {n:6,t:"How we made it reliable",who:"J",s:40,c:25,st:"ready",stl:"ready",
+  m:"Reliability came from structure: a frozen spec, two languages, two AI agents, tests written first and exact reruns.",
+  on:"Verification diagram. Process facts: the parallel build (Codex 13.6 min vs Claude Code ~8 min, outputs agree within 1.1e-16); an independent rerun of 30 runs with 600/600 checks and identical files.",
+  ev:"<code>report/index.html</code> (Verification, Parallel build); <code>report/decisions/2026-12-12_real_prices_build.md</code>; <code>report/real_prices_validation/claude_rerun_2026-12-12/</code>"},
+ {n:7,t:"Result 1: what creates the value?",who:"J",s:35,c:35,st:"draft2",stl:"draft; needs Q10 + T7",
+  m:"How much of the VPP's value depends on what households can earn for exports on their own? (The one-sentence answer is written after T7.)",
+  on:"Monthly fleet value by α (0, 0.5, 1) for the highlighted market-months; labelled modeled wholesale value, synthetic demand and solar.",
+  ev:"<code>report/real_prices_validation/export_credit_sensitivity.csv</code>; Jhon's draft slide 1 in <code>results_slides_draft.html</code>"},
+ {n:8,t:"Result 2: does holding more reserve help?",who:"J",s:30,c:0,st:"draft2",stl:"draft; needs Q8 note",
+  m:"Does keeping a larger battery reserve buy protection on bad days, and at what average cost? (Answer written after T7.)",
+  on:"Mean and worst-day cost for the 20% and 40% reserve, SF April and NYC July; one line that the test is linear in the spike size.",
+  ev:"<code>vpp/results/R/risk_sf_2026-04/</code>, <code>risk_nyc_2026-07/</code>, <code>risk_reserve_comparison.png</code>; <code>vpp/RISK_RUN_PLAN.md</code>"},
+ {n:9,t:"Independent validation",who:"I",s:80,c:60,st:"miss",stl:"needs T7 + Ian",
+  m:"Two models built separately from one spec agree (or here is exactly where and why they differ).",
+  on:"R vs Python table (T7) for every scenario; what Ian's tests caught; where real VPPs differ from the model.",
+  ev:"<code>vpp/VALIDATION.md</code> (to be written); <code>vpp/results/python/</code> (to be produced)"},
+ {n:10,t:"Where human judgment mattered",who:"J",s:50,c:30,st:"miss",stl:"mistakes ready; chart empty",
+  m:"AI did most of the mechanical work; people caught the errors that would have changed the answer.",
+  on:"Six AI mistakes caught (wrong deadline, wrong test formula, repeated run IDs …) and the productivity chart: outputs vs verified outputs over time.",
+  ev:"<code>report/index.html</code> (Mistakes caught); <code>report/process_log.csv</code> (7 rows marked as an AI mistake caught); chart to be built"},
+ {n:11,t:"Answer, limits and what's next",who:"B",s:40,c:25,st:"draft2",stl:"draft",
+  m:"AI lowered the cost of producing and checking the work; deciding what the model means stayed human.",
+  on:"Jhon: the answer to the question. Ian: limits (synthetic demand and solar, wholesale ≠ household bills, simultaneous cycling at negative prices). Link to the website.",
+  ev:"<code>report/index.html</code> (Limitations); <code>vpp/SPEC.md</code> change log; <code>jhon_speaker_notes.md</code> (close)"}
+];
+const BK=[
+ {n:"B1",t:"Negative prices: buying power to burn it",who:"B",st:"miss",stl:"needs Q8 decision",m:"At negative prices the baseline LP charges and discharges in the same hour; here is what changes if it cannot.",on:"Counts of affected hours (SF April, June); result of the one-mode sensitivity if run.",ev:"<code>report/real_prices_validation/negative_price_check.log</code>; <code>vpp/ASSUMPTIONS_REVIEW.md</code> decision 1"},
+ {n:"B2",t:"Market rules behind the minimum bid",who:"I",st:"miss",stl:"needs our own reading",m:"Why 100 kW, and what it does and does not prove for CAISO and NYISO.",on:"CAISO tariff §4.17.5.1, NYISO Manual 38 §2.2.2, NYISO DER fact sheet.",ev:"<code>vpp/ASSUMPTIONS_REVIEW.md</code> decision 2"},
+ {n:"B3",t:"Value created vs value shared",who:"I",st:"miss",stl:"needs $500 source",m:"What a household is paid is a separate rule from the value the VPP creates.",on:"Sign-up payment and β; sign-up payback years.",ev:"<code>vpp/SPEC.md</code> §5.4; source still missing"},
+ {n:"B4",t:"Two agents, one task",who:"J",st:"ready",stl:"ready",m:"The parallel build: same brief, separate worktrees, identical numbers, different problems found.",on:"The comparison table and the decision.",ev:"<code>report/decisions/2026-12-12_real_prices_build.md</code>; <code>project/PARALLEL_BUILDS.md</code>"},
+ {n:"B5",t:"The spec's own error",who:"J",st:"ready",stl:"ready",m:"Our test formula was wrong at negative prices; the synthetic test prices hid it.",on:"T5 before and after; how it was found.",ev:"<code>vpp/SPEC.md</code> change log (v1.0.1)"},
+ {n:"B6",t:"Why equal export prices leave no room for coordination (theory)",who:"I",st:"ready",stl:"ready",m:"With no shared constraint and equal export prices, the VPP problem splits into the households' own problems (from the spec, not from a run).",on:"T6 (separability) in one line; S4n.",ev:"<code>vpp/SPEC.md</code> §5.2, T6"},
+ {n:"B7",t:"The process log",who:"J",st:"ready",stl:"ready",m:"Every step, tool, time and AI mistake is logged; failures are kept.",on:"The log table, rows per day and per actor.",ev:"<code>report/process_log.csv</code>; <code>report/process_log_codex.csv</code>"}
+];
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const T8=SL.reduce((a,x)=>a+x.s,0), T5=SL.reduce((a,x)=>a+x.c,0), TGT8=480, TGT5=300;
+const who={J:"Jhon",I:"Ian",B:"Both"};
+const byWho=k=>SL.filter(x=>x.who===k).reduce((a,x)=>a+x.s,0);
+const nMiss=SL.filter(x=>x.st==="miss").length, nReady=SL.filter(x=>x.st==="ready").length;
+document.getElementById('kpis').innerHTML=
+ `<div class="kpi"><b>${fmt(T8)}</b><span>planned talk + ${fmt(TGT8-T8)} buffer = 8:00</span></div>`+
+ `<div class="kpi"><b>${fmt(T5)}</b><span>5-minute cut (${fmt(TGT5-T5)} buffer)</span></div>`+
+ `<div class="kpi"><b>${fmt(byWho('J'))} · ${fmt(byWho('I'))}</b><span>Jhon · Ian (plus ${fmt(byWho('B'))} together)</span></div>`+
+ `<div class="kpi risk"><b>${nMiss} of ${SL.length}</b><span>main slides still missing something big · ${nReady} ready</span></div>`;
+const tl=(id,key,tot)=>{const el=document.getElementById(id);let h='';
+ SL.filter(x=>key==='s'||x.c>0).forEach(x=>{const v=key==='c'?x.c:x.s;h+=`<div class="${x.who}" style="flex:${v}" title="${x.n}. ${x.t}: ${fmt(v)}">${x.n}</div>`});
+ const buf=(key==='c'?TGT5:TGT8)-tot; if(buf>0)h+=`<div class="buf" style="flex:${buf}">+${fmt(buf)}</div>`; el.innerHTML=h};
+tl('tl8','s',T8); tl('tl5','c',T5);
+const card=(x,bk)=>`<div class="slide${bk?' backup':''}"><div class="num">${x.n}${bk?'':`<small>${fmt(x.s)}</small>`}</div><div class="main">
+ <div class="top"><h3>${x.t}</h3><span class="chip who-${x.who}">${who[x.who]}</span><span class="st ${x.st}">${x.stl}</span>${bk?'':(x.c===0?'<span class="cutmark">dropped in the 5-min cut</span>':x.c<x.s?`<span class="cutmark">5-min cut: ${fmt(x.c)}</span>`:'')}</div>
+ <p class="msg">${x.m}</p>
+ <div class="grid"><div><b>On the slide</b>${x.on}</div><div><b>Evidence</b>${x.ev}</div></div></div></div>`;
+document.getElementById('main').innerHTML=SL.map(x=>card(x,false)).join('');
+document.getElementById('backup').innerHTML=BK.map(x=>card(x,true)).join('');
+</script>
+</body>
+</html>
