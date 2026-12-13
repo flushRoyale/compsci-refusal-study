@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final presentation (draft deck)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Mono&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* Same look as paper/index.html: cream page, dark-teal title bar with number, red = risk, teal = good */
+:root{--cream:#fbf4ef;--paper:#fffaf6;--ink:#1f2326;--soft:#5d6468;--teal:#0b5e66;--teal2:#e3efef;--red:#a5213a;--red2:#f6e4e6;--line:#e2d6cc;--hand:"Patrick Hand","Comic Sans MS",cursive}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.5 "Fira Sans",system-ui,sans-serif}
+em.r,.r{color:var(--red);font-style:normal;font-weight:600}
+em.t,.t{color:var(--teal);font-style:normal;font-weight:600}
+code,.mono{font-family:"Fira Mono",ui-monospace,monospace;font-size:.92em}
+a{color:var(--teal)}
+.draft{background:var(--red);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:3px;vertical-align:middle}
+.bar{position:fixed;inset:auto 12px 12px auto;z-index:20;display:flex;gap:6px;align-items:center;font-size:14px}
+.bar button{font:500 14px "Fira Sans",sans-serif;min-height:36px;padding:6px 12px;border:1px solid var(--teal);background:var(--paper);color:var(--teal);border-radius:6px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--teal);color:#fff}
+.bar button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.prog{position:fixed;top:0;left:0;height:4px;background:var(--teal);z-index:21;transition:width .25s}
+.slide{position:relative}
+.head{background:var(--teal);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 28px}
+.head h2{margin:0;font-weight:600;font-size:30px;line-height:1.15}
+.head .n{font-size:15px;opacity:.85}
+.body{padding:24px 48px}
+.body ul{margin:0;padding-left:1.1em}
+.body li{margin:.3em 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.card h3{margin:0 0 6px;font-size:21px;color:var(--teal)}
+.card.risk{border-color:var(--red);background:var(--red2)}
+.card.risk h3{color:var(--red)}
+.big{font-size:30px;line-height:1.25;font-weight:500;max-width:34ch}
+.hero{font:600 64px/1 "Fira Sans",sans-serif;color:var(--teal)}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--teal)}
+.tbl td.m{white-space:nowrap;font-family:"Fira Mono",monospace;font-size:14px}
+.todo{border:3px dashed var(--red);border-radius:12px;background:repeating-linear-gradient(135deg,var(--red2) 0 14px,transparent 14px 28px);color:var(--red);font:24px/1.3 var(--hand);display:grid;place-items:center;text-align:center;padding:24px;min-height:260px}
+.note-s{font-size:15px;color:var(--soft)}
+.cite{font-size:14px;color:var(--soft)}
+.po{display:none}
+svg text{font-family:var(--hand)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.figs img{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+.figs figcaption{font-size:14px;color:var(--soft)}
+.figs figure{margin:0}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font:14px/1.35 "Fira Sans",sans-serif;padding:6px 9px;border-radius:6px;max-width:280px;z-index:30;display:none}
+.dot{cursor:pointer}
+.dot:focus{outline:none}
+.dot:focus circle.v,.dot:hover circle.v{stroke:var(--ink);stroke-width:2}
+.title .body{display:grid;align-content:center;min-height:100%;padding:56px 72px}
+.title h1{font-weight:600;font-size:50px;line-height:1.1;margin:0 0 14px;color:var(--teal)}
+.title .sub{font-size:24px;margin:0 0 26px}
+.title .who{font-size:19px;color:var(--soft)}
+.title .rule{height:6px;width:180px;background:var(--red);margin:0 0 24px}
+body.slides{overflow:hidden;height:100vh}
+body.slides .stage{position:fixed;inset:0;display:grid;place-items:center}
+body.slides .slide{position:absolute;width:1280px;height:720px;background:var(--cream);box-shadow:0 2px 24px rgba(0,0,0,.08);display:none;flex-direction:column;transform-origin:center;left:50%;top:50%}
+body.slides .slide.on{display:flex}
+body.slides .slide .body{flex:1;overflow:hidden}
+body.paper .stage{max-width:980px;margin:0 auto;padding:28px 16px 90px}
+body.paper .po{display:block}
+body.paper .so{display:none}
+body.paper .slide{margin:0 0 34px}
+body.paper .head{border-radius:8px 8px 0 0}
+body.paper .head h2{font-size:23px}
+body.paper .body{padding:18px 4px 0}
+body.paper .big{font-size:22px}
+body.paper .hero{font-size:48px}
+body.paper .title .body{padding:24px 4px}
+body.paper .title h1{font-size:clamp(30px,5vw,44px)}
+body.paper .title .sub{font-size:20px}
+body.paper .todo{min-height:160px;font-size:20px}
+.po p{max-width:72ch}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.cols,.cols3,.figs{grid-template-columns:1fr}body.paper .tbl{font-size:13px}body.paper .tbl th,body.paper .tbl td{padding:5px 4px}.tbl td.m{white-space:normal}}
+@media print{.bar,.prog{display:none}}
+
+.notes{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:8px;padding:10px 16px;margin:14px 0 0;font-size:15px}
+.notes p{margin:.25em 0}
+.amb{color:#8a5a00;font-weight:600}
+.slide.backup .head{background:#6d6f73}
+code,.todo span,.note-s{overflow-wrap:anywhere}
+body.slides .head .n{font-size:16px}
+</style>
+</head>
+<body class="slides">
+<div class="prog" id="prog"></div>
+<div class="bar" role="toolbar" aria-label="View">
+  <button id="bSlides" aria-pressed="true">Slides</button>
+  <button id="bPaper" aria-pressed="false">Notes</button>
+  <span class="so-nav"><button id="prev" aria-label="Previous slide">←</button> <button id="next" aria-label="Next slide">→</button></span>
+</div>
+<main class="stage" id="stage">
+<!-- Built from report/deck_structure.html (Dec 12). Draft: no R result values until T7. Press P for the notes view. -->
+<section class="slide title" data-t="1">
+  <div class="body">
+    <div class="rule"></div>
+    <h1>Beyond Refusal</h1>
+    <p class="sub">AI, human capital, and the economics of research production</p>
+    <p class="big" style="max-width:40ch">How does AI change the cost of producing <em class="t">reliable</em> economic research, and what human capital remains necessary?</p>
+    <p class="who">Jhon Castro &amp; Ian · ECON 630-02 · Tue Dec 15, 2026 <span class="draft">DRAFT DECK</span></p>
+  </div>
+  <div class="po notes"><p><strong>Jhon · 0:30</strong> · 5-min cut: 0:25 · status: <span class="t">ready</span></p><p><strong>Message:</strong> AI makes research output cheap; is reliable research cheaper too, and what is still human work?</p><p><strong>Evidence:</strong> <code>CLAUDE.md</code> (overarching question); <code>report/index.html</code> title slide</p></div>
+</section>
+<section class="slide" data-t="2">
+  <div class="head"><h2>Where we started: Beyond Refusal</h2><span class="n">Jhon · 0:30</span></div>
+  <div class="body">
+    <div class="cols" style="align-items:center">
+      <div><svg viewBox="0 0 900 520" width="100%" style="max-width:620px;max-height:420px" role="img" aria-label="Two by two: x axis is how willing the model is to answer, y axis is whether its software works. Top right capable and willing, top left capable but careful, bottom left neither, bottom right the trap: willing but not able.">
+      <defs><filter id="sk"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1f2326"/></marker></defs>
+      <g filter="url(#sk)" stroke="#1f2326" stroke-width="3" fill="none">
+        <path d="M120 470 H860" marker-end="url(#ah)"/><path d="M120 470 V30" marker-end="url(#ah)"/>
+        <path d="M490 50 V460" stroke-dasharray="8 8" stroke-width="2"/><path d="M130 255 H850" stroke-dasharray="8 8" stroke-width="2"/>
+        <rect x="505" y="268" width="335" height="180" stroke="#a5213a" stroke-dasharray="14 9" stroke-width="3"/>
+      </g>
+      <text x="300" y="140" text-anchor="middle" font-size="30" fill="#0b5e66">Capable, careful</text>
+      <text x="300" y="175" text-anchor="middle" font-size="21" fill="#5d6468">refuses edge cases, code works</text>
+      <text x="670" y="140" text-anchor="middle" font-size="30" fill="#0b5e66">Capable and willing</text>
+      <text x="670" y="175" text-anchor="middle" font-size="21" fill="#5d6468">answers, code works</text>
+      <text x="300" y="360" text-anchor="middle" font-size="30" fill="#5d6468">Neither</text>
+      <text x="670" y="350" text-anchor="middle" font-size="32" fill="#a5213a">The trap</text>
+      <text x="670" y="385" text-anchor="middle" font-size="21" fill="#a5213a">says yes, code fails</text>
+      <text x="490" y="508" text-anchor="middle" font-size="22" fill="#0b5e66">willingness → (lower refusal rate on safe boundary questions)</text>
+      <text x="62" y="250" text-anchor="middle" font-size="22" fill="#0b5e66" transform="rotate(-90 62 250)">functional success on benign tasks →</text>
+    </svg></div>
+      <div>
+        <div class="card"><h3>Part 1 asked</h3><p style="margin:0">Do model restrictions change what AI can actually build? Four models: ChatGPT, Claude, Qwen3.5-9B and its abliterated version (local).</p></div>
+        <div class="card risk" style="margin-top:14px"><h3>Honest status</h3><p style="margin:0">Pilot with n = 1; the planned 24-run study was never run.</p></div>
+        <p class="big" style="font-size:24px;margin-top:16px">What it taught us: generating is cheap; <em class="t">checking</em> is the bottleneck.</p>
+      </div>
+    </div>
+  </div>
+  <div class="po notes"><p><strong>Jhon · 0:30</strong> · 5-min cut: 0:15 · status: <span class="amb">draft exists</span></p><p><strong>Message:</strong> We first studied whether model restrictions change what AI can build; the pilot taught us that verification, not generation, is the bottleneck.</p><p><strong>Evidence:</strong> <code>paper/index.html</code> slides 2–5; <code>project/DESIGN.md</code>; <code>experiment/test1_methodology.md</code></p></div>
+</section>
+<section class="slide" data-t="3">
+  <div class="head"><h2>The pivot as evidence</h2><span class="n">Jhon · 0:30</span></div>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:1.6fr 1fr;align-items:center">
+      <div><p class="note-s" style="margin:0 0 4px">Logged steps per day (process log, 78 rows as of Dec 12)</p><svg viewBox="0 0 860 340" width="100%" role="img" aria-label="Logged steps per day, Dec 1 to Dec 12: Dec 1 1, Dec 2 6, Dec 3 4, Dec 4 3, Dec 5 1, Dec 6–10 0, Dec 11 37, Dec 12 26"><rect x="40" y="293" width="88" height="7" rx="4" fill="#0b5e66"/><text x="84.0" y="285" text-anchor="middle" font-size="20" fill="#1f2326">1</text><text x="84.0" y="326" text-anchor="middle" font-size="17" fill="#5d6468">Dec 1</text><rect x="142" y="259" width="88" height="41" rx="4" fill="#0b5e66"/><text x="186.0" y="251" text-anchor="middle" font-size="20" fill="#1f2326">6</text><text x="186.0" y="326" text-anchor="middle" font-size="17" fill="#5d6468">Dec 2</text><rect x="244" y="273" width="88" height="27" rx="4" fill="#0b5e66"/><text x="288.0" y="265" text-anchor="middle" font-size="20" fill="#1f2326">4</text><text x="288.0" y="326" text-anchor="middle" font-size="17" fill="#5d6468">Dec 3</text><rect x="346" y="280" width="88" height="20" rx="4" fill="#0b5e66"/><text x="390.0" y="272" text-anchor="middle" font-size="20" fill="#1f2326">3</text><text x="390.0" y="326" text-anchor="middle" font-size="17" fill="#5d6468">Dec 4</text><rect x="448" y="293" width="88" height="7" rx="4" fill="#0b5e66"/><text x="492.0" y="285" text-anchor="middle" font-size="20" fill="#1f2326">1</text><text x="492.0" y="326" text-anchor="middle" font-size="17" fill="#5d6468">Dec 5</text><rect x="550" y="300" width="88" height="0" rx="4" fill="#0b5e66"/><text x="594.0" y="292" text-anchor="middle" font-size="20" fill="#1f2326">0</text><text x="594.0" y="326" text-anchor="middle" font-size="17" fill="#5d6468">Dec 6–10</text><rect x="652" y="50" width="88" height="250" rx="4" fill="#a5213a"/><text x="696.0" y="42" text-anchor="middle" font-size="20" fill="#1f2326">37</text><text x="696.0" y="326" text-anchor="middle" font-size="17" fill="#5d6468">Dec 11</text><rect x="754" y="124" width="88" height="176" rx="4" fill="#a5213a"/><text x="798.0" y="116" text-anchor="middle" font-size="20" fill="#1f2326">26</text><text x="798.0" y="326" text-anchor="middle" font-size="17" fill="#5d6468">Dec 12</text><line x1="30" x2="850" y1="300" y2="300" stroke="#5d6468"/></svg></div>
+      <div class="card"><h3>The pivot, Dec 11</h3><div class="hero">29 min</div><p class="note-s" style="margin:.4em 0 0">From the handoff note (18:43) to the new ChatGPT interview starting (19:12). Measured by file and session times. Active human time was not measured separately.</p></div>
+    </div>
+  </div>
+  <div class="po notes"><p><strong>Jhon · 0:30</strong> · dropped in the 5-min cut · status: <span class="t">ready</span></p><p><strong>Message:</strong> Changing direction took hours, not weeks; that speed is itself a finding about the cost of research.</p><p><strong>Evidence:</strong> <code>report/index.html</code> (Timeline, Pivot); <code>report/process_log.csv</code></p></div>
+</section>
+<section class="slide" data-t="4">
+  <div class="head"><h2>Virtual power plants: the economic question</h2><span class="n">Ian · 0:40</span></div>
+  <div class="body">
+    <div class="cols">
+      <table class="tbl"><thead><tr><th>Scenario</th><th>Households</th><th>Sells exports at</th></tr></thead><tbody>
+        <tr><td>S1</td><td>no solar, no battery</td><td>–</td></tr>
+        <tr><td>S2</td><td>solar only, alone</td><td>household price</td></tr>
+        <tr><td>S3</td><td>solar + battery, alone</td><td>household price</td></tr>
+        <tr><td>S4</td><td>solar + battery, pooled (VPP)</td><td>wholesale price</td></tr>
+        <tr><td>S4n</td><td>pooled, no market access</td><td>household price</td></tr>
+      </tbody></table>
+      <div>
+        <div class="card"><h3>Value created</h3><p style="margin:0">What the pooled batteries earn or save at wholesale prices.</p></div>
+        <div class="card" style="margin-top:14px"><h3>Value shared</h3><p style="margin:0">What households are actually paid: a separate rule, applied after the model.</p></div>
+        <p class="note-s">Ian's block: wording and picture to be finalized by Ian.</p>
+      </div>
+    </div>
+  </div>
+  <div class="po notes"><p><strong>Ian · 0:40</strong> · 5-min cut: 0:30 · status: <span class="r">needs Ian</span></p><p><strong>Message:</strong> When does pooling household solar and batteries create value, and who gets it?</p><p><strong>Evidence:</strong> <code>vpp/SPEC.md</code> §1–§2, §5.4; Ian's answers in the SPEC v1.0 change log</p></div>
+</section>
+<section class="slide" data-t="5">
+  <div class="head"><h2>The model and its energy assumptions</h2><span class="n">Ian · 0:40</span></div>
+  <div class="body">
+    <div class="cols">
+      <div class="card"><h3>The model</h3><ul>
+        <li>A linear program per scenario: minimize the group's electricity cost hour by hour.</li>
+        <li>Real day-ahead prices: San Francisco (CAISO) and New York City (NYISO), five months of 2026.</li>
+        <li>Demand and solar are <strong>synthetic</strong> (labelled everywhere).</li>
+      </ul></div>
+      <div class="card"><h3>Energy assumptions (Ian)</h3><ul>
+        <li>No exports when they are not paid (curtailment at negative prices).</li>
+        <li>Pooling matters through a 100 kW minimum bid that one house cannot reach.</li>
+        <li>10 kWh / 5 kW batteries: the low end of the market, so estimates are conservative.</li>
+      </ul></div>
+    </div>
+    <p class="note-s">Sources to read before the talk: CAISO tariff §4.17.5.1, NYISO Manual 38 §2.2.2, CPUC net billing (vpp/ASSUMPTIONS_REVIEW.md). Ian's block: to be finalized by Ian.</p>
+  </div>
+  <div class="po notes"><p><strong>Ian · 0:40</strong> · 5-min cut: 0:30 · status: <span class="r">needs Ian + sources</span></p><p><strong>Message:</strong> A linear program, with assumptions that come from how real programs and markets work.</p><p><strong>Evidence:</strong> <code>vpp/SPEC.md</code> §3–§5; <code>vpp/ASSUMPTIONS_REVIEW.md</code> (CAISO, NYISO, CPUC sources)</p></div>
+</section>
+<section class="slide" data-t="6">
+  <div class="head"><h2>How we made it reliable</h2><span class="n">Jhon · 0:30</span></div>
+  <div class="body">
+    <svg viewBox="0 0 1000 330" width="100%" role="img" aria-labelledby="vaT vaD">
+      <title id="vaT">Verification architecture</title>
+      <desc id="vaD">One shared specification is implemented twice, in R by Jhon and in Python by Ian, independently. The results are compared, then checked against external benchmarks, then reviewed adversarially by another AI and judged by humans.</desc>
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6468"/></marker></defs>
+      <g font-size="21">
+        <rect x="300" y="8" width="400" height="44" rx="10" fill="#fffaf6" stroke="#0b5e66" stroke-width="2"/>
+        <text x="500" y="37" text-anchor="middle" fill="#1f2326">one shared mathematical specification</text>
+        <rect x="150" y="84" width="300" height="60" rx="10" fill="#e3efef" stroke="#0b5e66" stroke-width="2"/>
+        <text x="300" y="110" text-anchor="middle" fill="#0b5e66" font-size="24">R · Jhon</text>
+        <text x="300" y="134" text-anchor="middle" fill="#1f2326" font-size="18">AI-assisted implementation</text>
+        <rect x="550" y="84" width="300" height="60" rx="10" fill="#e3efef" stroke="#0b5e66" stroke-width="2"/>
+        <text x="700" y="110" text-anchor="middle" fill="#0b5e66" font-size="24">Python · Ian</text>
+        <text x="700" y="134" text-anchor="middle" fill="#1f2326" font-size="18">independent implementation</text>
+        <rect x="250" y="176" width="500" height="40" rx="10" fill="#fffaf6" stroke="#0b5e66" stroke-width="2"/>
+        <text x="500" y="203" text-anchor="middle" fill="#1f2326">compare numbers: discrepancies · accuracy · speed</text>
+        <rect x="220" y="232" width="560" height="40" rx="10" fill="#fffaf6" stroke="#0b5e66" stroke-width="2"/>
+        <text x="500" y="259" text-anchor="middle" fill="#1f2326">external checks: analytical · published · known simulations</text>
+        <rect x="190" y="288" width="620" height="40" rx="10" fill="#0b5e66"/>
+        <text x="500" y="315" text-anchor="middle" fill="#fff">adversarial AI review → human economic judgment</text>
+        <path d="M430 52 L330 82" stroke="#5d6468" stroke-width="2" marker-end="url(#ar2)"/>
+        <path d="M570 52 L670 82" stroke="#5d6468" stroke-width="2" marker-end="url(#ar2)"/>
+        <path d="M300 144 L420 174" stroke="#5d6468" stroke-width="2" marker-end="url(#ar2)"/>
+        <path d="M700 144 L580 174" stroke="#5d6468" stroke-width="2" marker-end="url(#ar2)"/>
+      </g>
+    </svg>
+    <p style="margin:6px 0 0;font-size:20px">Tests written before the code · spec frozen before the runs · an independent rerun reproduced <strong>30 runs, 600/600 checks, byte-identical</strong>.</p>
+  </div>
+  <div class="po notes"><p><strong>Jhon · 0:30</strong> · 5-min cut: 0:20 · status: <span class="t">ready</span></p><p><strong>Message:</strong> Reliability came from structure: a frozen spec, two languages, tests written first and exact reruns.</p><p><strong>Evidence:</strong> <code>report/index.html</code> (Verification); <code>report/real_prices_validation/claude_rerun_2026-12-12/</code></p></div>
+</section>
+<section class="slide" data-t="7">
+  <div class="head"><h2>Two agents, one task: the parallel build</h2><span class="n">Jhon · 0:30</span></div>
+  <div class="body">
+    <table class="tbl">
+      <thead><tr><th></th><th>Codex (GPT-6.2-Astra, ultra)</th><th>Claude Code (Opus 5.5)</th></tr></thead>
+      <tbody>
+        <tr><td>Clock time</td><td>13.6 min</td><td>about 8 min</td></tr>
+        <tr><td>Results</td><td colspan="2">identical: 490 summary numbers and every hourly value agree within 1.1e-16</td></tr>
+        <tr><td>Proof the tests work</td><td>kept the failing-then-passing test logs</td><td>broke the code 7 ways on purpose; all caught</td></tr>
+        <tr><td>Reproducibility</td><td>rebuilt all prices from raw downloads; reran all 10 months</td><td>reran one month</td></tr>
+        <tr><td>Found</td><td>a wrong test formula in our spec</td><td>an unrealistic negative-price behaviour; the headline depends on α</td></tr>
+        <tr><td>Missed</td><td>repeated run IDs</td><td>the spec error</td></tr>
+        <tr><td>Chosen</td><td><em class="t">yes</em>, plus three additions from the other build</td><td>kept unmerged as evidence</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:12px 0 0;font-size:18px">Second parallel build (this deck's structure): Codex stopped twice at its usage limit, so only one build existed. That is a cost too.</p>
+  </div>
+  <div class="po notes"><p><strong>Jhon · 0:30</strong> · 5-min cut: 0:20 · status: <span class="t">ready</span></p><p><strong>Message:</strong> Two AI agents built the same piece independently; they agreed exactly and found different problems, and the choice stayed human.</p><p><strong>Evidence:</strong> <code>report/decisions/2026-12-12_real_prices_build.md</code>; <code>report/decisions/2026-12-12_deck_structure.md</code>; <code>project/PARALLEL_BUILDS.md</code></p></div>
+</section>
+<section class="slide" data-t="8">
+  <div class="head"><h2>Result 1: what creates the value?</h2><span class="n">Jhon · 0:35</span></div>
+  <div class="body">
+<div class="todo">Filled after T7 and the α decision (Q10)<br>Monthly fleet value by α = 0, 0.5, 1<br><span style="font-size:18px">from report/real_prices_validation/export_credit_sensitivity.csv · modeled wholesale value · synthetic demand and solar</span></div>
+  </div>
+  <div class="po notes"><p><strong>Jhon · 0:35</strong> · status: <span class="amb">draft; needs Q10 + T7</span></p><p><strong>Message:</strong> How much of the VPP's value depends on what households can earn for exports on their own? (The one-sentence answer is written after T7.)</p><p><strong>Evidence:</strong> <code>report/real_prices_validation/export_credit_sensitivity.csv</code>; Jhon's draft slide 1 in <code>results_slides_draft.html</code></p></div>
+</section>
+<section class="slide" data-t="9">
+  <div class="head"><h2>Result 2: does holding more reserve help?</h2><span class="n">Jhon · 0:30</span></div>
+  <div class="body">
+<div class="todo">Filled after T7 and the negative-price decision (Q8)<br>20% vs 40% reserve: mean and worst day<br><span style="font-size:18px">from vpp/results/R/risk_sf_2026-04/ and risk_nyc_2026-07/ · fixed-schedule test, linear in the spike size</span></div>
+  </div>
+  <div class="po notes"><p><strong>Jhon · 0:30</strong> · dropped in the 5-min cut · status: <span class="amb">draft; needs Q8 note</span></p><p><strong>Message:</strong> Does keeping a larger battery reserve buy protection on bad days, and at what average cost? (Answer written after T7.)</p><p><strong>Evidence:</strong> <code>vpp/results/R/risk_sf_2026-04/</code>, <code>risk_nyc_2026-07/</code>, <code>risk_reserve_comparison.png</code>; <code>vpp/RISK_RUN_PLAN.md</code></p></div>
+</section>
+<section class="slide" data-t="10">
+  <div class="head"><h2>Independent validation and limits</h2><span class="n">Ian · 1:20</span></div>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:1.4fr 1fr">
+      <div class="todo">R vs Python (T7)<br>every scenario, every market-month<br><span style="font-size:18px">vpp/VALIDATION.md · vpp/results/python/ · Ian</span></div>
+      <div class="card risk"><h3>Limits</h3><ul>
+        <li>Demand and solar are synthetic.</li>
+        <li>Wholesale value ≠ household bills.</li>
+        <li>At negative prices the model can charge and discharge in the same hour.</li>
+        <li>Exports below the 100 kW bid are still credited (counted separately).</li>
+        <li>Where real VPPs differ: Ian.</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="po notes"><p><strong>Ian · 1:20</strong> · 5-min cut: 1:00 · status: <span class="r">needs T7 + Ian</span></p><p><strong>Message:</strong> Two models built separately from one spec agree (or here is exactly where and why they differ), and here is where the model differs from real VPPs.</p><p><strong>Evidence:</strong> <code>vpp/VALIDATION.md</code> (to be written); <code>vpp/results/python/</code> (to be produced); <code>report/index.html</code> (Limitations)</p></div>
+</section>
+<section class="slide" data-t="11">
+  <div class="head"><h2>Where human judgment mattered</h2><span class="n">Jhon · 0:45</span></div>
+  <div class="body">
+    <div class="cols" style="grid-template-columns:1.25fr 1fr">
+      <div class="cols" style="gap:10px"><div class="card risk" style="padding:10px 14px"><h3 style="font-size:18px">Wrong deadline</h3><p class="note-s" style="margin:0">Caught by checking the source.</p></div><div class="card risk" style="padding:10px 14px"><h3 style="font-size:18px">Wrong weekday</h3><p class="note-s" style="margin:0">Caught by ChatGPT.</p></div><div class="card risk" style="padding:10px 14px"><h3 style="font-size:18px">An unsupported fact</h3><p class="note-s" style="margin:0">Removed before sending.</p></div><div class="card risk" style="padding:10px 14px"><h3 style="font-size:18px">A wrong test formula (Dec 12)</h3><p class="note-s" style="margin:0">Caught by Codex on real prices; fixed in spec v1.0.1.</p></div><div class="card risk" style="padding:10px 14px"><h3 style="font-size:18px">"Random" run IDs that repeat (Dec 12)</h3><p class="note-s" style="margin:0">Caught by Claude Code in its own output; Codex missed it.</p></div><div class="card risk" style="padding:10px 14px"><h3 style="font-size:18px">Guessed times in the log (Dec 12)</h3><p class="note-s" style="margin:0">Caught by Claude Code on rereading; corrected to recorded times or blank.</p></div></div>
+      <div class="todo">Productivity chart<br><span style="font-size:18px">outputs vs verified outputs over time, from report/process_log.csv</span></div>
+    </div>
+  </div>
+  <div class="po notes"><p><strong>Jhon · 0:45</strong> · 5-min cut: 0:25 · status: <span class="r">mistakes ready; chart empty</span></p><p><strong>Message:</strong> AI did most of the mechanical work; people caught the errors that would have changed the answer.</p><p><strong>Evidence:</strong> <code>report/index.html</code> (Mistakes caught); <code>report/process_log.csv</code> (rows marked as an AI mistake caught); chart to be built</p></div>
+</section>
+<section class="slide" data-t="12">
+  <div class="head"><h2>The answer (Jhon closes)</h2><span class="n">Jhon · 0:40</span></div>
+  <div class="body">
+    <p class="big" style="max-width:38ch">AI made producing <em class="t">and</em> checking the work cheaper. Deciding what the model means, and which version to trust, stayed human.</p>
+    <p class="note-s">(Draft wording; final sentence after the results.)</p>
+    <div class="card" style="max-width:760px;margin-top:22px"><h3>Everything is public</h3><p style="margin:0;font-size:22px"><strong>flushroyale.github.io/compsci-refusal-study</strong></p><p class="note-s" style="margin:4px 0 0">Code, data, tests, process log, decisions and the AI mistakes we caught. Shown fast, no live demo.</p></div>
+    <p class="hero" style="font-size:44px;margin-top:26px">Thank you</p>
+  </div>
+  <div class="po notes"><p><strong>Jhon · 0:40</strong> · 5-min cut: 0:25 · status: <span class="amb">draft</span></p><p><strong>Message:</strong> AI lowered the cost of producing and checking the work; deciding what the model means stayed human.</p><p><strong>Evidence:</strong> <code>jhon_speaker_notes.md</code> (close); public site address</p></div>
+</section>
+<section class="slide backup" data-t="B1">
+  <div class="head"><h2>B1 · Negative prices: buying power to burn it</h2><span class="n">backup</span></div>
+  <div class="body">
+    <p class="big" style="font-size:26px">At negative prices the baseline LP charges and discharges in the same hour; here is what changes if it cannot.</p>
+    <div class="card" style="margin-top:16px"><h3>On this slide</h3><p style="margin:0">Counts of affected hours (SF April, June); result of the one-mode sensitivity if run.</p></div>
+    <p class="note-s" style="margin-top:12px">Evidence: <code>report/real_prices_validation/negative_price_check.log</code>; <code>vpp/ASSUMPTIONS_REVIEW.md</code> decision 1</p>
+  </div>
+  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: <span class="r">needs Q8 decision</span></p><p><strong>Message:</strong> At negative prices the baseline LP charges and discharges in the same hour; here is what changes if it cannot.</p><p><strong>Evidence:</strong> <code>report/real_prices_validation/negative_price_check.log</code>; <code>vpp/ASSUMPTIONS_REVIEW.md</code> decision 1</p></div>
+</section>
+<section class="slide backup" data-t="B2">
+  <div class="head"><h2>B2 · Market rules behind the minimum bid</h2><span class="n">backup</span></div>
+  <div class="body">
+    <p class="big" style="font-size:26px">Why 100 kW, and what it does and does not prove for CAISO and NYISO.</p>
+    <div class="card" style="margin-top:16px"><h3>On this slide</h3><p style="margin:0">CAISO tariff §4.17.5.1, NYISO Manual 38 §2.2.2, NYISO DER fact sheet.</p></div>
+    <p class="note-s" style="margin-top:12px">Evidence: <code>vpp/ASSUMPTIONS_REVIEW.md</code> decision 2</p>
+  </div>
+  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: <span class="r">needs our own reading</span></p><p><strong>Message:</strong> Why 100 kW, and what it does and does not prove for CAISO and NYISO.</p><p><strong>Evidence:</strong> <code>vpp/ASSUMPTIONS_REVIEW.md</code> decision 2</p></div>
+</section>
+<section class="slide backup" data-t="B3">
+  <div class="head"><h2>B3 · Value created vs value shared</h2><span class="n">backup</span></div>
+  <div class="body">
+    <p class="big" style="font-size:26px">What a household is paid is a separate rule from the value the VPP creates.</p>
+    <div class="card" style="margin-top:16px"><h3>On this slide</h3><p style="margin:0">Sign-up payment and β; sign-up payback years.</p></div>
+    <p class="note-s" style="margin-top:12px">Evidence: <code>vpp/SPEC.md</code> §5.4; source still missing</p>
+  </div>
+  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: <span class="r">needs $500 source</span></p><p><strong>Message:</strong> What a household is paid is a separate rule from the value the VPP creates.</p><p><strong>Evidence:</strong> <code>vpp/SPEC.md</code> §5.4; source still missing</p></div>
+</section>
+<section class="slide backup" data-t="B4">
+  <div class="head"><h2>B4 · The parallel-build protocol</h2><span class="n">backup</span></div>
+  <div class="body">
+    <p class="big" style="font-size:26px">How parallel builds are run and audited: same brief, separate worktrees, read-only git, losing builds kept.</p>
+    <div class="card" style="margin-top:16px"><h3>On this slide</h3><p style="margin:0">The protocol steps and the comparison criteria.</p></div>
+    <p class="note-s" style="margin-top:12px">Evidence: <code>report/decisions/2026-12-12_real_prices_build.md</code>; <code>project/PARALLEL_BUILDS.md</code></p>
+  </div>
+  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: <span class="t">ready</span></p><p><strong>Message:</strong> How parallel builds are run and audited: same brief, separate worktrees, read-only git, losing builds kept.</p><p><strong>Evidence:</strong> <code>report/decisions/2026-12-12_real_prices_build.md</code>; <code>project/PARALLEL_BUILDS.md</code></p></div>
+</section>
+<section class="slide backup" data-t="B5">
+  <div class="head"><h2>B5 · The spec's own error</h2><span class="n">backup</span></div>
+  <div class="body">
+    <p class="big" style="font-size:26px">Our test formula was wrong at negative prices; the synthetic test prices hid it.</p>
+    <div class="card" style="margin-top:16px"><h3>On this slide</h3><p style="margin:0">T5 before and after; how it was found.</p></div>
+    <p class="note-s" style="margin-top:12px">Evidence: <code>vpp/SPEC.md</code> change log (v1.0.1)</p>
+  </div>
+  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: <span class="t">ready</span></p><p><strong>Message:</strong> Our test formula was wrong at negative prices; the synthetic test prices hid it.</p><p><strong>Evidence:</strong> <code>vpp/SPEC.md</code> change log (v1.0.1)</p></div>
+</section>
+<section class="slide backup" data-t="B6">
+  <div class="head"><h2>B6 · Why equal export prices leave no room for coordination (theory)</h2><span class="n">backup</span></div>
+  <div class="body">
+    <p class="big" style="font-size:26px">With no shared constraint and equal export prices, the VPP problem splits into the households' own problems (from the spec, not from a run).</p>
+    <div class="card" style="margin-top:16px"><h3>On this slide</h3><p style="margin:0">T6 (separability) in one line; S4n.</p></div>
+    <p class="note-s" style="margin-top:12px">Evidence: <code>vpp/SPEC.md</code> §5.2, T6</p>
+  </div>
+  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: <span class="t">ready</span></p><p><strong>Message:</strong> With no shared constraint and equal export prices, the VPP problem splits into the households' own problems (from the spec, not from a run).</p><p><strong>Evidence:</strong> <code>vpp/SPEC.md</code> §5.2, T6</p></div>
+</section>
+<section class="slide backup" data-t="B7">
+  <div class="head"><h2>B7 · The process log</h2><span class="n">backup</span></div>
+  <div class="body">
+    <p class="big" style="font-size:26px">Every step, tool, time and AI mistake is logged; failures are kept.</p>
+    <div class="card" style="margin-top:16px"><h3>On this slide</h3><p style="margin:0">The log table, rows per day and per actor.</p></div>
+    <p class="note-s" style="margin-top:12px">Evidence: <code>report/process_log.csv</code>; <code>report/process_log_codex.csv</code></p>
+  </div>
+  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: <span class="t">ready</span></p><p><strong>Message:</strong> Every step, tool, time and AI mistake is logged; failures are kept.</p><p><strong>Evidence:</strong> <code>report/process_log.csv</code>; <code>report/process_log_codex.csv</code></p></div>
+</section>
+</main>
+<script>
+(()=>{
+const S=[...document.querySelectorAll('.slide')],b=document.body,prog=document.getElementById('prog');
+
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(2))||1)-1));
+function fit(){if(!b.classList.contains('slides'))return;const k=Math.min(innerWidth/1280,innerHeight/720)*.98;S.forEach(s=>s.style.transform=`translate(-50%,-50%) scale(${k})`)}
+function show(){S.forEach((s,j)=>s.classList.toggle('on',j===i));prog.style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#s'+(i+1))}
+function mode(m){b.className=m;document.getElementById('bSlides').setAttribute('aria-pressed',m==='slides');document.getElementById('bPaper').setAttribute('aria-pressed',m==='paper');document.querySelector('.so-nav').style.display=m==='slides'?'':'none';
+ if(m==='slides'){fit();show()}else{S.forEach(s=>{s.style.transform='';s.classList.remove('on')});prog.style.width='0'}}
+document.getElementById('bSlides').onclick=()=>mode('slides');
+document.getElementById('bPaper').onclick=()=>mode('paper');
+document.getElementById('prev').onclick=()=>{i=Math.max(0,i-1);show()};
+document.getElementById('next').onclick=()=>{i=Math.min(S.length-1,i+1);show()};
+addEventListener('keydown',e=>{if(e.key==='p'||e.key==='P'){mode(b.classList.contains('slides')?'paper':'slides');return}
+ if(!b.classList.contains('slides'))return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){i=Math.min(S.length-1,i+1);show();e.preventDefault()}
+ if(['ArrowLeft','PageUp'].includes(e.key)){i=Math.max(0,i-1);show();e.preventDefault()}
+ if(e.key==='Home'){i=0;show()}if(e.key==='End'){i=S.length-1;show()}});
+addEventListener('resize',fit);
+mode(new URLSearchParams(location.search).get('view')==='paper'?'paper':'slides');
+
+})();
+</script>
+</body>
+</html>
