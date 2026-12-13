@@ -1,0 +1,6 @@
+"scenario","strategy","stress","total_cost","energy_cost","peak_cost","peak_kW","export_kWh","curtailed_kWh","simultaneous_hours","below_min_bid_hours","cvar95","worst_case","data","simultaneous_clock_hours"
+"S1",NA,NA,2168.99966993828,2168.99966993828,0,136.379892146841,0,0,0,NA,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), synthetic demand and solar",0
+"S2",NA,NA,275.800345346208,275.800345346208,0,136.379892146841,55350.6066892426,0,0,NA,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), synthetic demand and solar",0
+"S3",NA,NA,-515.595658415551,-515.595658415551,0,537.772393936838,37510.3956012799,0,0,NA,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), synthetic demand and solar",0
+"S4",NA,NA,-2047.06313864143,-2047.06313864143,0,543.447856290946,79670.8250038329,0,0,58,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), synthetic demand and solar",0
+"S4n",NA,NA,-515.595658415551,-515.595658415551,0,537.772393936838,37510.3956012799,0,0,161,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), synthetic demand and solar",0

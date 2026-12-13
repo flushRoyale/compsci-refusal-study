@@ -102,14 +102,14 @@ body.paper .todo{min-height:160px;font-size:20px}
     <p class="who">Jhon Castro &amp; Ian · ECON 630-02, LLM Foundations and Economic Applications · Tue Dec 15, 2026 <span class="draft">LIVING DRAFT</span></p>
     <div class="po">
       <p><strong>What this page is.</strong> A process report that is also the paper draft. It records how the project is being made, as it happens: decisions, timestamps, the AI tools used, the mistakes caught, and the artifacts produced. The process itself is part of the evidence. <span class="r">Part 2 is in progress (Dec 12): the spec is frozen (v1.0.1), real prices are downloaded and the R model has run on them, but the headline results wait for two modeling choices and the Python cross-check. Every placeholder is empty on purpose, and no number on this page is invented.</span></p>
-      <p class="note-s">Last updated: Sat Dec 12, 2026, 16:00. Press <kbd>P</kbd> or use the buttons to switch between paper and slides.</p>
+      <p class="note-s">Last updated: Sat Dec 12, 2026, 16:39. Press <kbd>P</kbd> or use the buttons to switch between paper and slides.</p>
     </div>
   </div>
 </section>
 
 <!-- 2 Status -->
 <section class="slide" data-t="Status">
-  <div class="head"><h2>Where we are (Sat Dec 12, 16:00)</h2><span class="n"></span></div>
+  <div class="head"><h2>Where we are (Sat Dec 12, 16:39)</h2><span class="n"></span></div>
   <div class="body">
     <div class="cols">
       <div class="card">
@@ -120,6 +120,7 @@ body.paper .todo{min-height:160px;font-size:20px}
           <li><em class="t">Part 2: virtual power plants + financial fragility</em>; R (Jhon) and Python (Ian) built independently and compared.</li>
           <li><em class="t">Spec v1.0.1 frozen</em> (Dec 12) with Ian's energy input.</li>
           <li><em class="t">R model runs on real prices</em> (10 market-months); built twice in parallel, results identical; Codex's build chosen.</li>
+          <li><em class="t">Export-credit sensitivity and reserve stress test</em> run by Codex and reproduced exactly by Claude Code. Figures stay in the R review area until T7.</li>
           <li>Agent rules: git is read-only for agents; parallel-build protocol (<a href="../project/PARALLEL_BUILDS.md">PARALLEL_BUILDS.md</a>).</li>
         </ul>
       </div>
@@ -129,7 +130,8 @@ body.paper .todo{min-height:160px;font-size:20px}
           <li>Negative prices: the model buys far more than demand and burns it in battery losses (Q8). Decide with Ian.</li>
           <li>Which export share α for the headline number (Q10). Decide with Ian.</li>
           <li>Ian's Python model; then the R vs Python comparison (T7).</li>
-          <li>Sources for the 100 kW minimum bid and the $500 sign-up payment.</li>
+          <li>One-mode battery sensitivity; demand and solar shocks; CVaR.</li>
+          <li>Sources: 100 kW rule cited in <a href="../vpp/ASSUMPTIONS_REVIEW.md">assumptions review</a> (to read ourselves); $500 sign-up still open.</li>
           <li>Hours available per day, for each of us (Ian's schedule).</li>
         </ul>
       </div>
@@ -287,6 +289,7 @@ body.paper .todo{min-height:160px;font-size:20px}
         <tr><td>D16</td><td>Git is read-only for agents; parallel builds follow a written protocol; losing builds are kept</td><td>Jhon</td><td>Evidence may be needed later; the first parallel build showed the gaps</td></tr>
         <tr><td>D17</td><td>Spec v1.0.1: correct the T5 formula for negative-price hours</td><td>Jhon</td><td>Found by Codex, confirmed by a hand example</td></tr>
         <tr><td>D18</td><td>R results are off-limits to the Python side until T7</td><td>Jhon</td><td>Otherwise the cross-check could be tuned to agree</td></tr>
+        <tr><td>D19</td><td>First reserve stress test: plan on last week's prices, settle the fixed plan at real prices</td><td>Jhon</td><td>Measures exposure to forecast errors and spikes; <a href="../vpp/RISK_RUN_PLAN.md">protocol</a></td></tr>
       </tbody>
     </table>
   </div>
@@ -441,7 +444,7 @@ body.paper .todo{min-height:160px;font-size:20px}
 <section class="slide" data-t="Results">
   <div class="head"><h2>Results</h2><span class="n"></span></div>
   <div class="body">
-    <div class="todo">Not filled yet, on purpose. Since Dec 12 the R model has run on real prices for 10 market-months (real CAISO / NYISO day-ahead prices, synthetic demand and solar), with every check passing, and two independent builds agree to 1e-16 (<a href="../REAL_PRICES_REPORT.md">report</a>). The headline numbers stay off this slide until two modeling choices are settled with Ian (negative-price behaviour, Q8; the household export share α, Q10) and the Python model has its own results (T7). Stress-test payoffs and the productivity curves come after that, from real runs only.</div>
+    <div class="todo">Not filled yet, on purpose. Since Dec 12 the R model has run on real prices for 10 market-months (real CAISO / NYISO day-ahead prices, synthetic demand and solar), with every check passing, and two independent builds agree to 1e-16 (<a href="../REAL_PRICES_REPORT.md">report</a>). The export-credit sensitivity (α = 0, 0.5, 1) and a first reserve stress test also exist, and a second agent reproduced every output file exactly. The headline numbers stay off this slide until two modeling choices are settled with Ian (negative-price behaviour, Q8; the household export share α, Q10) and the Python model has its own results (T7). Stress-test payoffs and the productivity curves come after that, from real runs only.</div>
   </div>
 </section>
 
@@ -610,7 +613,18 @@ const LOG=[
  ["L60","2026-12-12","","Jhon","Decision: Codex build chosen, plus three additions","report/decisions/"],
  ["L61","2026-12-12","15:48","Claude Code","Additions: run-id fix, mutation check, findings","REAL_PRICES_REPORT.md"],
  ["L62","2026-12-12","15:37","Jhon + Codex","Note on the paired build (written into main during the build)","report/SESSION_HANDOFF.md"],
- ["L63","2026-12-12","15:55","Jhon + Claude Code","Agent rules: git read-only, own logs, parallel-build protocol","project/PARALLEL_BUILDS.md"]
+ ["L63","2026-12-12","15:55","Jhon + Claude Code","Agent rules: git read-only, own logs, parallel-build protocol","project/PARALLEL_BUILDS.md"],
+ ["L64","2026-12-12","16:02","Jhon + Claude Code","Spec v1.0.1; R results off-limits to Python until T7; report updated","vpp/SPEC.md, report/"],
+ ["L65","2026-12-12","","Codex","Assumptions decision note for Jhon and Ian","vpp/ASSUMPTIONS_REVIEW.md"],
+ ["L66","2026-12-12","","Codex","Assumptions checked against primary sources","vpp/ASSUMPTIONS_REVIEW.md"],
+ ["L67","2026-12-12","","Codex","Export-credit sensitivity (α = 0.5 and 1), ten market-months","R review area"],
+ ["L68","2026-12-12","","Codex","Protocol for the first reserve stress runs","vpp/RISK_RUN_PLAN.md"],
+ ["L69","2026-12-12","","Codex","Fixed-schedule reserve comparison (approved by Jhon), tests first","vpp/R/run-risk.R"],
+ ["L70","2026-12-12","","Codex","Two results slides for rehearsal","R review area"],
+ ["L71","2026-12-12","","Codex","Jhon's speaking notes and Q&A","R review area"],
+ ["L72","2026-12-12","","Codex","Rerun handoff for Claude Code","report/real_prices_validation/"],
+ ["L73","2026-12-12","16:35","Claude Code","Independent rerun of all of the above: every output identical","R review area"],
+ ["L74","2026-12-12","16:39","Claude Code","Codex rows merged; status updated","report/process_log.csv"]
 ];
 // Process-log table: Dec 11–12 rows (the pivot and Part 2)
 (()=>{const tb=document.querySelector('#logTbl tbody');

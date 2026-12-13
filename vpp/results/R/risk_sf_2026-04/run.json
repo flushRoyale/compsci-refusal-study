@@ -1,0 +1,23 @@
+{
+  "market": "sf",
+  "month": "2026-04",
+  "spec": "v1.0.1",
+  "households": 100,
+  "seed": 42,
+  "reserve": {
+    "R1": 0.2,
+    "R2": 0.4
+  },
+  "spike_multipliers": [1, 2, 5, 10],
+  "spike_rows": [490, 561, 201, 226, 491],
+  "price_file": "2026-04_SLAP_PGSF-APND.csv",
+  "price_sha256": "fd3d96e871e1f28605e195120ac8637633ba5f8a578f04c3e5d14e39fd72d084",
+  "code_sha256": {
+    "run-risk.R": "9ccf5d8409924a18e841d552e3238235be643ad7252437e3d5a9e140bf5c5b63",
+    "R/checks.R": "e0aa0f9c1ab371840ca4532fb64cba52d1f2e36c4e6362fc6f831495509e62d3",
+    "R/model.R": "f3d8b39b6bfa2dc1271b1eafde883c15a60df0780fb81cfdec7e6a3b8023932e",
+    "R/prices.R": "de95ec024083dc011b7d5cc2a49aae05b0c0bc2acf3f414dca2ae2206510b958",
+    "R/risk.R": "d00afba80fd515586541220bb7ff8a72b7fe167397ce95f33cd377ed3182fb7c",
+    "R/synth.R": "cea140163e134f4e4c2d94279436bec15cb7084de4f7d3360b588f61b1d3dd00"
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPP results rehearsal</title>
+<style>
+:root { color-scheme: light; --teal: #0b5e66; --cream: #fbf4ef; --ink: #1f2326; --line: #e2d6cc; --red: #a5213a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 18px/1.45 "Fira Sans", system-ui, sans-serif; }
+main { max-width: 1280px; margin: auto; }
+section { min-height: 100svh; border-bottom: 1px solid var(--line); }
+header { background: var(--teal); color: white; padding: 12px 32px; }
+h1, h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; }
+.content { padding: 16px clamp(16px, 4vw, 48px); }
+.exhibit { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 650; margin-bottom: 8px; }
+td, th { text-align: right; border-bottom: 1px solid var(--line); padding: 8px; }
+td:first-child, th:first-child { text-align: left; }
+thead th, a { color: var(--teal); }
+figure, p { margin: 0 0 14px; }
+img { width: 100%; max-width: 720px; display: block; }
+figcaption, .source, .pending { font-size: .85rem; }
+.pending { color: var(--red); margin: 12px 0 4px; }
+@media (max-width: 760px) { .exhibit { grid-template-columns: minmax(0, 1fr); gap: 14px; } table { font-size: .86rem; } td, th { padding: 6px 4px; } }
+</style>
+<main>
+<section aria-labelledby="access">
+<header><h1 id="access">Wholesale export access drives modeled VPP value</h1></header>
+<div class="content">
+<p>Monthly value for 100 simulated households at observed day-ahead prices, with the peak charge set to zero</p>
+<div class="exhibit">
+<table>
+<caption>VPP value by individual export credit</caption>
+<thead><tr><th scope="col">2026 market-month</th><th scope="col">No credit</th><th scope="col">Half wholesale</th><th scope="col">Full wholesale</th></tr></thead>
+<tbody>
+<tr><th scope="row">SF April</th><td>$785</td><td>$542</td><td>$0</td></tr>
+<tr><th scope="row">SF October</th><td>$2,008</td><td>$1,194</td><td>$0</td></tr>
+<tr><th scope="row">NYC July</th><td>$4,562</td><td>$2,814</td><td>$0</td></tr>
+</tbody>
+</table>
+<aside>
+<p>Giving individual households the same export price as the VPP reduces the modeled advantage to zero in all ten market-months.</p>
+<p>The capacity screen credits exports below 100 kW. The battery model permits simultaneous charging and discharging.</p>
+</aside>
+</div>
+<p class="pending">R rehearsal draft. Independent Python comparison and the battery operating-mode sensitivity are pending.</p>
+<p class="source"><a href="export_credit_sensitivity.csv">Run IDs and monthly value</a> · <a href="../../vpp/SPEC.md">Frozen model specification</a></p>
+</div>
+</section>
+<section aria-labelledby="reserve">
+<header><h2 id="reserve">Higher reserve raised mean cost in both months</h2></header>
+<div class="content">
+<p>We planned on prices from one week earlier, held schedules fixed, and settled them at realized prices.</p>
+<div class="exhibit">
+<figure>
+<img src="../../vpp/results/R/risk_reserve_comparison.png" alt="The 40% reserve has higher mean daily costs than the 20% reserve at every spike multiplier in San Francisco April and New York City July.">
+<figcaption>Each multiplier applies to the same five highest positive-price hours in the scored period.</figcaption>
+</figure>
+<aside>
+<p><strong>SF April.</strong> At observed prices, raising reserve from 20% to 40% lowered the worst day's cost from $45.97 to $43.00.</p>
+<p><strong>NYC July.</strong> Worst-day net revenue fell from $14.28 to $9.48 with the higher reserve.</p>
+<p>Negative cost represents net modeled wholesale revenue.</p>
+</aside>
+</div>
+<p class="pending">R rehearsal draft. The price stress keeps dispatch fixed and measures exposure to the selected hours.</p>
+<p class="source"><a href="../../vpp/results/R/risk_sf_2026-04/summary.csv">SF run</a> · <a href="../../vpp/results/R/risk_nyc_2026-07/summary.csv">NYC run</a> · <a href="../../vpp/RISK_RUN_PLAN.md">Settlement method</a></p>
+</div>
+</section>
+</main>
+</html>
