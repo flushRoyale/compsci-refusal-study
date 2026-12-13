@@ -207,3 +207,10 @@ Tolerance rule wherever two numbers are compared: |a − b| ≤ max(abs_tol, rel
   - **Q8 (proposed, Ian to confirm):** keep the LP and state it as a limitation. Cycling at negative prices remains only in wholesale mode, since `nbt` households import at r > 0.
   - **New tests** T5′, T13–T16.
   - **S_signup:** the $500 verified above is one program's figure (Sunrun/Ava). Under v1.1 it becomes a sensitivity, not a default.
+- 2026-12-13: **Decision Q8 (Ian): keep the LP and state same-hour cycling as a limitation, with its size measured (option B).** Same-hour charge and discharge at negative prices stays allowed (§5.3), and the math is unchanged. Measured on the Python runs (`vpp/python/q8_cycling.py`, `vpp/results/python/20261213T090325Z_q8_cycling/`):
+  - Negative prices occur only in SF April (88 h) and June (38 h).
+  - In those hours the cost is identical in S3, S4n and S4, so they add $0 to the VPP value.
+  - Upper bound on the cycling artifact: $14.40 (April) and $8.03 (June) per month for 100 households; at most 3% of the S3 − S4 value at α = 0 or 0.5, and $0 elsewhere.
+  - It does inflate cost **levels**: up to 31% of the S3 cost in SF April at α = 0. SF April and June cost levels are not quoted on their own.
+  - In about 6% of cycling household-hours the bound is approximate (netting is not feasible without changing the battery schedule).
+  - The exact one-mode constraint (option C) is a post-talk extension. Under the proposed v1.1 (`nbt` mode) households import at retail r > 0, so cycling does not arise there. To be confirmed on the R side at T7.

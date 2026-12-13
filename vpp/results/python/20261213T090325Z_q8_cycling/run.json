@@ -1,0 +1,5 @@
+{
+ "source_runs": "20261213T090325Z_<market>_<month>",
+ "script": "vpp/python/q8_cycling.py",
+ "measure": "Q8 option B: how much of each scenario's cost and of the VPP value comes from simultaneous\ncharge/discharge at negative prices? Re-solves the same runs (same model, profiles, seed) to get the\nfull hourly dispatch, checks the totals match the published summary.csv, then reports two measures.\n\n1. neg_hour_share: share of energy cost (in $) that falls in hours with p < 0 (crude upper bound).\n2. cycling_bound: for each household-hour with c > 0 and x > 0, replace (c, x) by the one-way dispatch with\n   the same state-of-charge change. That plan uses L less grid energy:\n       L = x (1/(eta_c eta_d) - 1)  if eta_c c - x/eta_d >= 0,   else   L = c (1 - eta_c eta_d).\n   Its extra cost is -p_t * L (> 0 when p_t < 0). The netted plan is feasible without cycling when the\n   household's net import stays >= L (checked), so LP cost <= one-mode optimum <= LP cost + bound:\n   the bound is an UPPER bound on what an exact one-mode constraint (option C) would add.\n\nUsage (from vpp/python): /opt/anaconda3/bin/python3 q8_cycling.py --stamp 20261213T090325Z\n"
+}
