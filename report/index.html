@@ -290,6 +290,7 @@ body.paper .todo{min-height:160px;font-size:20px}
         <tr><td>D17</td><td>Spec v1.0.1: correct the T5 formula for negative-price hours</td><td>Jhon</td><td>Found by Codex, confirmed by a hand example</td></tr>
         <tr><td>D18</td><td>R results are off-limits to the Python side until T7</td><td>Jhon</td><td>Otherwise the cross-check could be tuned to agree</td></tr>
         <tr><td>D19</td><td>First reserve stress test: plan on last week's prices, settle the fixed plan at real prices</td><td>Jhon</td><td>Measures exposure to forecast errors and spikes; <a href="../vpp/RISK_RUN_PLAN.md">protocol</a></td></tr>
+        <tr><td>D20</td><td>Deck structure: follow the Claude Code build; Codex skipped after two usage-limit stops</td><td>Jhon</td><td>Needed now; a smaller Codex setting would not be a fair comparison (<a href="decisions/2026-12-12_deck_structure.md">record</a>, <a href="deck_structure.html">structure</a>)</td></tr>
       </tbody>
     </table>
   </div>
@@ -624,7 +625,11 @@ const LOG=[
  ["L71","2026-12-12","","Codex","Jhon's speaking notes and Q&A","R review area"],
  ["L72","2026-12-12","","Codex","Rerun handoff for Claude Code","report/real_prices_validation/"],
  ["L73","2026-12-12","16:35","Claude Code","Independent rerun of all of the above: every output identical","R review area"],
- ["L74","2026-12-12","16:39","Claude Code","Codex rows merged; status updated","report/process_log.csv"]
+ ["L74","2026-12-12","16:39","Claude Code","Codex rows merged; status updated","report/process_log.csv"],
+ ["L75","2026-12-12","16:45","Codex","Deck structure, attempt 1: stopped at the usage limit","none"],
+ ["L76","2026-12-12","16:56","Codex","Deck structure, attempt 2: usage limit again","none"],
+ ["L77","2026-12-12","16:46","Claude Code","Deck structure: 8:00 plan, 5:00 cut, backups","report/deck_structure.html"],
+ ["L78","2026-12-12","16:56","Jhon","Decision: follow the Claude build for the deck structure","report/decisions/"]
 ];
 // Process-log table: Dec 11–12 rows (the pivot and Part 2)
 (()=>{const tb=document.querySelector('#logTbl tbody');
