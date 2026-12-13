@@ -11,3 +11,6 @@ vpp/results/*/*_synthetic/
 # Python caches
 __pycache__/
 .pytest_cache/
+
+# Large raw download kept local (52 MB); URL and SHA-256 in vpp/data/raw/SOURCES.md
+vpp/data/raw/pge_nbt_export_rates_PGE-Solar-Billing-Plan-Export-Rates.zip
