@@ -184,9 +184,9 @@ body.slides .head .n{font-size:16px}
         <li>10 kWh / 5 kW batteries: the low end of the market, so estimates are conservative.</li>
       </ul></div>
     </div>
-    <p class="note-s">Sources to read before the talk: CAISO tariff §4.17.5.1, NYISO Manual 38 §2.2.2, CPUC net billing (vpp/ASSUMPTIONS_REVIEW.md). Ian's block: to be finalized by Ian.</p>
+    <p class="note-s">Sources checked Dec 12 (vpp/SOURCES_CHECK.md): CAISO tariff §4.17.5.1 (100 kW), NYISO Manual 38 §2.2.2 (100 kW offer, 10 kW per DER). Wording may change if SPEC v1.1 (vpp/PROPOSAL_v1.1.md) is adopted. Ian's block: to be finalized by Ian.</p>
   </div>
-  <div class="po notes"><p><strong>Ian · 0:40</strong> · 5-min cut: 0:30 · status: <span class="r">needs Ian + sources</span></p><p><strong>Message:</strong> A linear program, with assumptions that come from how real programs and markets work.</p><p><strong>Evidence:</strong> <code>vpp/SPEC.md</code> §3–§5; <code>vpp/ASSUMPTIONS_REVIEW.md</code> (CAISO, NYISO, CPUC sources)</p></div>
+  <div class="po notes"><p><strong>Ian · 0:40</strong> · 5-min cut: 0:30 · status: <span class="r">needs Ian</span> (sources checked Dec 12)</p><p><strong>Message:</strong> A linear program, with assumptions that come from how real programs and markets work.</p><p><strong>Evidence:</strong> <code>vpp/SPEC.md</code> §3–§5; <code>vpp/ASSUMPTIONS_REVIEW.md</code> (CAISO, NYISO, CPUC sources)</p></div>
 </section>
 <section class="slide" data-t="6">
   <div class="head"><h2>How we made it reliable</h2><span class="n">Jhon · 0:30</span></div>
@@ -303,16 +303,16 @@ body.slides .head .n{font-size:16px}
     <div class="card" style="margin-top:16px"><h3>On this slide</h3><p style="margin:0">CAISO tariff §4.17.5.1, NYISO Manual 38 §2.2.2, NYISO DER fact sheet.</p></div>
     <p class="note-s" style="margin-top:12px">Evidence: <code>vpp/ASSUMPTIONS_REVIEW.md</code> decision 2</p>
   </div>
-  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: <span class="r">needs our own reading</span></p><p><strong>Message:</strong> Why 100 kW, and what it does and does not prove for CAISO and NYISO.</p><p><strong>Evidence:</strong> <code>vpp/ASSUMPTIONS_REVIEW.md</code> decision 2</p></div>
+  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: sources read Dec 12 (Ian)</p><p><strong>Message:</strong> Why 100 kW, and what it does and does not prove for CAISO and NYISO.</p><p><strong>Evidence:</strong> <code>vpp/SOURCES_CHECK.md</code> (Dec 12): CAISO §4.17.5.1 "no smaller than 100kW"; CAISO §4.17.3(g) no double pay with retail programs; NYISO M-38 §2.2.2 100 kW per offer and response type, 10 kW per DER</p></div>
 </section>
 <section class="slide backup" data-t="B3">
   <div class="head"><h2>B3 · Value created vs value shared</h2><span class="n">backup</span></div>
   <div class="body">
     <p class="big" style="font-size:26px">What a household is paid is a separate rule from the value the VPP creates.</p>
     <div class="card" style="margin-top:16px"><h3>On this slide</h3><p style="margin:0">Sign-up payment and β; sign-up payback years.</p></div>
-    <p class="note-s" style="margin-top:12px">Evidence: <code>vpp/SPEC.md</code> §5.4; source still missing</p>
+    <p class="note-s" style="margin-top:12px">Evidence: <code>vpp/SPEC.md</code> §5.4; $500 upfront: Sunrun / Ava Resilient Home (sunrun.com/resilient-home)</p>
   </div>
-  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: <span class="r">needs $500 source</span></p><p><strong>Message:</strong> What a household is paid is a separate rule from the value the VPP creates.</p><p><strong>Evidence:</strong> <code>vpp/SPEC.md</code> §5.4; source still missing</p></div>
+  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: $500 sourced Dec 12 as one program's example (Sunrun/Ava); our model program is defined in vpp/PROPOSAL_v1.1.md</p><p><strong>Message:</strong> What a household is paid is a separate rule from the value the VPP creates.</p><p><strong>Evidence:</strong> <code>vpp/SPEC.md</code> §5.4; Sunrun / Ava Resilient Home: "$500 Visa Gift Card upfront", 10-year program, NEM credit kept "in addition to" the reward</p></div>
 </section>
 <section class="slide backup" data-t="B4">
   <div class="head"><h2>B4 · The parallel-build protocol</h2><span class="n">backup</span></div>
