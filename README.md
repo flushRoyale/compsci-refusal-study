@@ -1,6 +1,6 @@
 # Beyond Refusal: AI, human capital, and the economics of research production
 
-ECON 630-02 (LLM Foundations and Economic Applications) final project by Jhon Castro and Ian. **Presentation: Tue Dec 15, 2026, 7–9 PM.**
+ECON 630-02 (LLM Foundations and Economic Applications) final project by Jhon Castro and Ian Dougherty. **Presentation: Tue Dec 15, 2026, 7–9 PM.**
 
 **The project in one page:** [the story](https://flushroyale.github.io/compsci-refusal-study/story/) ([`story/`](story/index.html)) (our talk: open it with `?present`, then ↓ / ↑ move one section at a time) · **Start here:** https://flushroyale.github.io/compsci-refusal-study/ · paper: [`final-paper/`](final-paper/index.html) · process report: [`report/`](report/index.html) · slide deck: [`deck/`](deck/index.html)
 

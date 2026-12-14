@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 d = json.loads((ROOT / "story/data.json").read_text())
-pa = json.loads((ROOT / "vpp/analysis/program_a/program_a_summary.json").read_text())  # Program A (Codex, R side)
+pa = json.loads((ROOT / "vpp/analysis/program_a/program_a_summary.json").read_text())  # Program A, R-side file; the project cites Ian's Python Program A, which matches it 144/144 (vpp/VALIDATION.md), so the shown numbers are the same
 
 main = list(csv.DictReader(open(ROOT / "report/process_log.csv", newline="")))
 codex = list(csv.DictReader(open(ROOT / "report/process_log_codex.csv", newline="")))

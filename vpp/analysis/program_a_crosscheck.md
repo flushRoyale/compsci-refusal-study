@@ -1,5 +1,7 @@
 # Program A cross-check: R side vs Python side (Dec 14, 2026)
 
+**Update (Dec 14, 15:07):** Ian made his own Python Program A report the R side's measures too; on R's definitions it matches **144 of 144 grid rows and 48 of 48 risk values**, including payback at U = 0 (`vpp/VALIDATION.md`, Program A). **The project cites Ian's Python Program A** (`vpp/python/program_a.py`); the R-side analysis is the independent check, and the Codex Python run below was Jhon's own verification. The U = 0 difference below came from my brief's ambiguous definition and is resolved by naming both conventions.
+
 Two separate Codex sessions computed Program A (upfront incentive) from the same written definitions:
 - **R side** (`vpp/analysis/program_a/`, Codex log C18): from `vpp/results/R/*_py-profiles-1_*`.
 - **Python side** (`vpp/analysis/program_a_python/`, Codex log C19): from Ian's `vpp/results/python/20261213T090325Z_*`, with the R results and the R-side analysis off-limits (brief: `report/decisions/2026-12-14_program_a_python_brief.md`).
