@@ -2,7 +2,7 @@
 
 ECON 630-02 (LLM Foundations and Economic Applications) final project by Jhon Castro and Ian. **Presentation: Tue Dec 15, 2026, 7–9 PM.**
 
-**The project in one page:** [the story](https://flushroyale.github.io/compsci-refusal-study/story/) ([`story/`](story/index.html)) · **Start here:** https://flushroyale.github.io/compsci-refusal-study/ · paper: [`final-paper/`](final-paper/index.html) · process report: [`report/`](report/index.html) · slide deck: [`deck/`](deck/index.html)
+**The project in one page:** [the story](https://flushroyale.github.io/compsci-refusal-study/story/) ([`story/`](story/index.html)) (our talk: open it with `?present`, then ↓ / ↑ move one section at a time) · **Start here:** https://flushroyale.github.io/compsci-refusal-study/ · paper: [`final-paper/`](final-paper/index.html) · process report: [`report/`](report/index.html) · slide deck: [`deck/`](deck/index.html)
 
 **Question:** how does AI change the cost of producing reliable economic research, and what human capital is still needed? The documented process (times, tries, AI mistakes caught, decisions) is part of the evidence.
 
@@ -50,7 +50,7 @@ python3 t7_compare.py --py-stamp <stamp> --r-root ../results/R --pair <py> <r>  
 | `vpp/results/R/`, `vpp/results/python/` | run outputs (each folder: summary, value, dispatch, tests, run.json) |
 | `vpp/VALIDATION.md`, `vpp/SOURCES_CHECK.md` | tests and sources |
 | `report/` | living process report, process log, decision records |
-| `deck/` | slide deck (arrow keys; P = notes) |
+| `deck/` | the original slide deck, now the archive and offline backup (decision D29: we present from `story/`) |
 | `story/` | the project as one scroll page (charts read `story/data.js`, built from the results by `story/build_data.py` and `story/make_datajs.py`; `story/check_story.py` checks every number) |
 | `final-paper/` | the written paper (numbers from `final-paper/numbers.py`) |
 | `project/PARALLEL_BUILDS.md` | rules for AI agents and parallel builds |

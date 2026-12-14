@@ -75,6 +75,8 @@ a{color:inherit;text-decoration-color:var(--sun);text-underline-offset:3px}
 .chart svg{display:block;width:100%;overflow:visible}
 .chart text{font:13px Inter,sans-serif;fill:var(--soft)}
 .chart .lbl{font-weight:600;font-size:14px;fill:var(--ink)}
+.hint{position:fixed;right:14px;bottom:14px;z-index:9;background:var(--ink);color:var(--bg);font:500 13px/1.3 Inter,sans-serif;padding:8px 12px;border-radius:6px;display:none}
+.presenting .hint{display:block}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:13px/1.35 Inter,sans-serif;padding:6px 9px;border-radius:4px;white-space:nowrap;opacity:0;transform:translate(-50%,-115%);z-index:2}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--soft);margin-top:12px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
@@ -264,7 +266,16 @@ footer p{max-width:90ch}
   <div>
    <p>Our model gives a home on its own nothing for exports, or a share of the wholesale price. Ian pointed out that California's net billing tariff already pays solar homes for exports, and in 2026 it pays more than the wholesale price, especially in the evening. California's grid operator also bars being paid twice for the same energy. So for a real Californian home, a VPP has to earn on top of net billing, through program payments for helping on stressed grid days.</p>
    <div class="callout"><p style="margin:0">We wrote that version of the model (a "v1.1" with PG&amp;E's tariffs and a program like its emergency load reduction program) but kept it as next work: building and checking it twice would have taken the time we needed to check the main result.</p></div>
-   <p class="src">Source: <a href="../vpp/PROPOSAL_v1.1.md">Ian's proposal</a>; CAISO tariff §4.17.3(g); PG&amp;E net billing export rates, in <a href="../vpp/SOURCES_CHECK.md">source notes</a>. Other limits: simulated demand and solar, five months scaled to a year, New York's 10 kW-per-device rule, and same-hour charging at negative prices (about 3% of the value at most).</p>
+   <h3 style="margin:22px 0 4px;font:600 17px Inter,sans-serif">What else the model leaves out</h3>
+   <ul class="list">
+    <li><b>Simulated homes</b><span>Only the prices are real; demand and solar come from a documented generator.</span></li>
+    <li><b>Five months, scaled to a year</b><span>April, June, July, August and October; no September or winter.</span></li>
+    <li><b>Capacity payments</b><span>Being paid to stand ready at the peak (resource adequacy) is not counted, so value is understated.</span></li>
+    <li><b>Charging at negative prices</b><span>The model can charge and discharge in the same hour; about 3% of the value at most.</span></li>
+    <li><b>Battery rules</b><span>New York wants at least 10 kW per device; our 5 kW batteries would not qualify there alone.</span></li>
+    <li><b>Who pays</b><span>Export credits and program payments come from other customers, so part of a home's gain is a transfer, not new value.</span></li>
+   </ul>
+   <p class="src">Source: <a href="../vpp/PROPOSAL_v1.1.md">Ian's proposal</a>; CAISO tariff §4.17.3(g); PG&amp;E net billing export rates and NYISO rules, in <a href="../vpp/SOURCES_CHECK.md">source notes</a>; the cycling bound in <a href="../vpp/SPEC.md">the spec change log</a>.</p>
   </div>
  </div>
 </section>
@@ -315,6 +326,7 @@ footer p{max-width:90ch}
  </div>
 </section>
 
+<div class="hint" id="hint" role="status">Presenting · ↓ / ↑ next or previous section · P to stop</div>
 <footer class="band alt">
  <div class="wrap">
   <p>Jhon Castro and Ian, ECON 630-02, University of San Francisco, Fall 2026. The R vs Python cross-check (T7) passed on Dec 14. Wholesale values for simulated homes, not household bills. Built with Claude Code and Codex; every number comes from <a href="data.json">a data file</a> generated from the result files.</p>
@@ -502,6 +514,28 @@ if (D) {
  let last = 0; const ro = new ResizeObserver(() => { const w = $('#cRange').clientWidth; if (w !== last) { last = w; draw(); } }); ro.observe(document.body);
 } else {
  document.querySelectorAll('.chart,.bars').forEach(el => el.innerHTML = '<p class="src">Chart data did not load (data.js).</p>');
+}
+
+/* present mode: press P (or open with ?present) and the arrow keys move one section at a time */
+{
+ const stops = () => [...document.querySelectorAll('header.hero, main section, body > section, footer')];
+ let on = new URLSearchParams(location.search).has('present');
+ const set = v => { on = v; document.body.classList.toggle('presenting', on); };
+ set(on);
+ const go = dir => {
+  const list = stops(), y = scrollY + 2;
+  const tops = list.map(el => el.getBoundingClientRect().top + scrollY);
+  let k = dir > 0 ? tops.findIndex(t => t > y + 4) : tops.map((t, i) => [t, i]).filter(([t]) => t < y - 4).pop()?.[1];
+  if (k == null || k < 0) return;
+  scrollTo({top: tops[k], behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+ };
+ addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea,select')) return;
+  if (e.key === 'p' || e.key === 'P') { set(!on); return; }
+  if (!on) return;
+  if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(1); }
+  if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(-1); }
+ });
 }
 }
 </script>
