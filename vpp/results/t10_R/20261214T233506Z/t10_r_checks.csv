@@ -1,0 +1,152 @@
+kind,item,passed,detail
+setup,clone at 8500fdc,True,
+prices,re-clean from raw,True,
+prices,2026-04_N.Y.C..csv,True,byte-identical
+prices,2026-04_SLAP_PGSF-APND.csv,True,byte-identical
+prices,2026-06_N.Y.C..csv,True,byte-identical
+prices,2026-06_SLAP_PGSF-APND.csv,True,byte-identical
+prices,2026-07_N.Y.C..csv,True,byte-identical
+prices,2026-07_SLAP_PGSF-APND.csv,True,byte-identical
+prices,2026-08_N.Y.C..csv,True,byte-identical
+prices,2026-08_SLAP_PGSF-APND.csv,True,byte-identical
+prices,2026-10_N.Y.C..csv,True,byte-identical
+prices,2026-10_SLAP_PGSF-APND.csv,True,byte-identical
+tests,R testthat,True,FAILED 0 SKIPPED 0 OK 134 
+runs,run.R sf alpha 0,True,
+runs,run.R nyc alpha 0,True,
+runs,run.R sf alpha 0.5,True,
+runs,run.R nyc alpha 0.5,True,
+runs,run.R sf alpha 1,True,
+runs,run.R nyc alpha 1,True,
+runs,run-risk.R sf 2026-04,True,
+runs,run-risk.R nyc 2026-07,True,
+runs,same set of run folders,True,"30 committed, 30 rerun"
+result,a0.5_nyc_2026-04/summary.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-04/value.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-04/tests.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-04/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-06/summary.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-06/value.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-06/tests.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-06/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-07/summary.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-07/value.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-07/tests.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-07/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-08/summary.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-08/value.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-08/tests.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-08/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-10/summary.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-10/value.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-10/tests.csv,True,max abs diff 0; cells differing 0
+result,a0.5_nyc_2026-10/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-04/summary.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-04/value.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-04/tests.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-04/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-06/summary.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-06/value.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-06/tests.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-06/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-07/summary.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-07/value.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-07/tests.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-07/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-08/summary.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-08/value.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-08/tests.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-08/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-10/summary.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-10/value.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-10/tests.csv,True,max abs diff 0; cells differing 0
+result,a0.5_sf_2026-10/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-04/summary.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-04/value.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-04/tests.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-04/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-06/summary.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-06/value.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-06/tests.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-06/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-07/summary.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-07/value.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-07/tests.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-07/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-08/summary.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-08/value.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-08/tests.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-08/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-10/summary.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-10/value.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-10/tests.csv,True,max abs diff 0; cells differing 0
+result,a0_nyc_2026-10/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-04/summary.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-04/value.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-04/tests.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-04/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-06/summary.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-06/value.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-06/tests.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-06/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-07/summary.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-07/value.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-07/tests.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-07/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-08/summary.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-08/value.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-08/tests.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-08/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-10/summary.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-10/value.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-10/tests.csv,True,max abs diff 0; cells differing 0
+result,a0_sf_2026-10/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-04/summary.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-04/value.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-04/tests.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-04/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-06/summary.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-06/value.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-06/tests.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-06/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-07/summary.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-07/value.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-07/tests.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-07/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-08/summary.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-08/value.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-08/tests.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-08/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-10/summary.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-10/value.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-10/tests.csv,True,max abs diff 0; cells differing 0
+result,a1_nyc_2026-10/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-04/summary.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-04/value.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-04/tests.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-04/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-06/summary.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-06/value.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-06/tests.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-06/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-07/summary.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-07/value.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-07/tests.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-07/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-08/summary.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-08/value.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-08/tests.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-08/dispatch.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-10/summary.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-10/value.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-10/tests.csv,True,max abs diff 0; cells differing 0
+result,a1_sf_2026-10/dispatch.csv,True,max abs diff 0; cells differing 0
+result,risk_sf_2026-04/summary.csv,True,max abs diff 0; cells differing 0
+result,risk_sf_2026-04/daily.csv,True,max abs diff 0; cells differing 0
+result,risk_sf_2026-04/hourly.csv,True,max abs diff 0; cells differing 0
+result,risk_nyc_2026-07/summary.csv,True,max abs diff 0; cells differing 0
+result,risk_nyc_2026-07/daily.csv,True,max abs diff 0; cells differing 0
+result,risk_nyc_2026-07/hourly.csv,True,max abs diff 0; cells differing 0
+T7,T7 on the rerun,True,"110 rows, 0 failed"
+programA,program_a.py runs,True,
+result,program_a.csv,True,max abs diff 0; cells differing 0

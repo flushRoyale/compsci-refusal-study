@@ -94,7 +94,7 @@ check("tests", "R testthat", r.returncode == 0 and bool(line) and line[-1].split
 
 # 3. rerun shared-profile results
 res = clone / "vpp/results/R"
-for d in list(res.glob("*_py-profiles-1_*")) + list(res.glob("risk_py-profiles-1_*")):
+for d in set(res.glob("*_py-profiles-1_*")) | set(res.glob("risk_py-profiles-1_*")):
     shutil.rmtree(d)
 for a in ["0", "0.5", "1"]:
     for m in ["sf", "nyc"]:

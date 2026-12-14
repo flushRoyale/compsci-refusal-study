@@ -1,0 +1,564 @@
+$ git clone --quiet /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R)
+
+[exit 0]
+$ git -c advice.detachedHead=false checkout --quiet 8500fdc   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+
+[exit 0]
+$ /opt/anaconda3/bin/python3 vpp/data/get_caiso.py clean 2026-04 2026-06 2026-07 2026-08 2026-10   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+/Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/data/clean/2026-04_SLAP_PGSF-APND.csv
+/Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/data/clean/2026-06_SLAP_PGSF-APND.csv
+/Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/data/clean/2026-07_SLAP_PGSF-APND.csv
+/Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/data/clean/2026-08_SLAP_PGSF-APND.csv
+/Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/data/clean/2026-10_SLAP_PGSF-APND.csv
+
+[exit 0]
+$ /opt/anaconda3/bin/python3 vpp/data/get_nyiso.py clean --zone N.Y.C. 2026-04 2026-06 2026-07 2026-08 2026-10   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+/Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/data/clean/2026-04_N.Y.C..csv
+/Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/data/clean/2026-06_N.Y.C..csv
+/Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/data/clean/2026-07_N.Y.C..csv
+/Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/data/clean/2026-08_N.Y.C..csv
+/Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/data/clean/2026-10_N.Y.C..csv
+
+[exit 0]
+$ /opt/anaconda3/envs/vpp-r/bin/Rscript --vanilla -e res <- as.data.frame(testthat::test_dir("tests/testthat", reporter="silent", stop_on_failure=FALSE)); cat("FAILED", sum(res$failed), "SKIPPED", sum(res$skipped), "OK", sum(res$nb) - sum(res$failed), "\n")   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/R)
+.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+FAILED 0 SKIPPED 0 OK 134 
+
+[exit 0]
+$ /opt/anaconda3/envs/vpp-r/bin/Rscript --vanilla vpp/R/run.R --market sf --month all --profiles py-profiles-1 --alpha 0   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+ck is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Wrote ../results/R/20261214-153546538_56609_py-profiles-1_a0_sf_2026-10 
+ scenario total_cost export_kWh curtailed_kWh simultaneous_hours
+       S1 3327.23047        0.0          0.00                  0
+       S2 2368.24499        0.0      28957.93                  0
+       S3  841.52868        0.0       5664.69                  0
+       S4   32.00664    49846.4          0.00                  0
+      S4n  841.52868        0.0       5664.69                  0
+ below_min_bid_hours
+                  NA
+                  NA
+                  NA
+                  85
+                   0
+ coordination_value market_access_value total_value value_per_household_year
+                  0             809.522     809.522                 95.31469
+ signup_payback_years
+             5.245781
+All T1–T3 and T11 pass: TRUE 
+
+[exit 0]
+$ /opt/anaconda3/envs/vpp-r/bin/Rscript --vanilla vpp/R/run.R --market nyc --month all --profiles py-profiles-1 --alpha 0   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+k is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Wrote ../results/R/20261214-153620770_56639_py-profiles-1_a0_nyc_2026-10 
+ scenario total_cost export_kWh curtailed_kWh simultaneous_hours
+       S1  2791.0184       0.00         0.000                  0
+       S2  1977.6350       0.00     26546.974                  0
+       S3   663.4625       0.00      4259.856                  0
+       S4  -292.7049   52022.11         0.000                  0
+      S4n   663.4625       0.00      4259.856                  0
+ below_min_bid_hours
+                  NA
+                  NA
+                  NA
+                  97
+                   0
+ coordination_value market_access_value total_value value_per_household_year
+                  0            956.1674    956.1674                  112.581
+ signup_payback_years
+             4.441247
+All T1–T3 and T11 pass: TRUE 
+
+[exit 0]
+$ /opt/anaconda3/envs/vpp-r/bin/Rscript --vanilla vpp/R/run.R --market sf --month all --profiles py-profiles-1 --alpha 0.5   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+ is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Wrote ../results/R/20261214-153700642_56654_py-profiles-1_a0.5_sf_2026-10 
+ scenario total_cost export_kWh curtailed_kWh simultaneous_hours
+       S1 3327.23047      0.000             0                  0
+       S2 1750.05999  28957.933             0                  0
+       S3  633.76581   7477.173             0                  0
+       S4   32.00664  49846.401             0                  0
+      S4n  633.76581   7477.173             0                  0
+ below_min_bid_hours
+                  NA
+                  NA
+                  NA
+                  85
+                 143
+ coordination_value market_access_value total_value value_per_household_year
+                  0            601.7592    601.7592                 70.85229
+ signup_payback_years
+             7.056935
+All T1–T3 and T11 pass: TRUE 
+
+[exit 0]
+$ /opt/anaconda3/envs/vpp-r/bin/Rscript --vanilla vpp/R/run.R --market nyc --month all --profiles py-profiles-1 --alpha 0.5   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Wrote ../results/R/20261214-153742151_56667_py-profiles-1_a0.5_nyc_2026-10 
+ scenario total_cost export_kWh curtailed_kWh simultaneous_hours
+       S1  2791.0184      0.000             0                  0
+       S2  1462.2730  26546.974             0                  0
+       S3   551.9431   9129.807             0                  0
+       S4  -292.7049  52022.108             0                  0
+      S4n   551.9431   9129.807             0                  0
+ below_min_bid_hours
+                  NA
+                  NA
+                  NA
+                  97
+                 155
+ coordination_value market_access_value total_value value_per_household_year
+                  0             844.648     844.648                 99.45049
+ signup_payback_years
+             5.027627
+All T1–T3 and T11 pass: TRUE 
+
+[exit 0]
+$ /opt/anaconda3/envs/vpp-r/bin/Rscript --vanilla vpp/R/run.R --market sf --month all --profiles py-profiles-1 --alpha 1   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+ck is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Wrote ../results/R/20261214-153808002_56683_py-profiles-1_a1_sf_2026-10 
+ scenario total_cost export_kWh curtailed_kWh simultaneous_hours
+       S1 3327.23047       0.00             0                  0
+       S2 1131.87499   28957.93             0                  0
+       S3   32.00664   49846.40             0                  0
+       S4   32.00664   49846.40             0                  0
+      S4n   32.00664   49846.40             0                  0
+ below_min_bid_hours
+                  NA
+                  NA
+                  NA
+                  85
+                  85
+ coordination_value market_access_value total_value value_per_household_year
+                  0                   0           0                        0
+ signup_payback_years
+                  Inf
+All T1–T3 and T11 pass: TRUE 
+
+[exit 0]
+$ /opt/anaconda3/envs/vpp-r/bin/Rscript --vanilla vpp/R/run.R --market nyc --month all --profiles py-profiles-1 --alpha 1   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+ deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Wrote ../results/R/20261214-153833664_56696_py-profiles-1_a1_nyc_2026-10 
+ scenario total_cost export_kWh curtailed_kWh simultaneous_hours
+       S1  2791.0184       0.00             0                  0
+       S2   946.9110   26546.97             0                  0
+       S3  -292.7049   52008.07             0                  0
+       S4  -292.7049   52022.11             0                  0
+      S4n  -292.7049   52022.11             0                  0
+ below_min_bid_hours
+                  NA
+                  NA
+                  NA
+                  97
+                  97
+ coordination_value market_access_value   total_value value_per_household_year
+      -5.684342e-14                   0 -5.684342e-14            -6.692854e-15
+ signup_payback_years
+                  Inf
+All T1–T3 and T11 pass: TRUE 
+
+[exit 0]
+$ /opt/anaconda3/envs/vpp-r/bin/Rscript --vanilla vpp/R/run-risk.R sf 2026-04 /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/results/R/risk_py-profiles-1_sf_2026-04 py-profiles-1   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+d: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+ strategy multiplier days mean_daily_cost_usd worst_day_cost_usd
+       R1          1   23           9.4886056           47.33368
+       R2          1   23          13.1720555           46.24646
+       R1          2   23           7.3071966           46.87886
+       R2          2   23          10.9906465           41.01757
+       R1          5   23           0.7629696           46.87886
+       R2          5   23           4.4464194           41.01757
+       R1         10   23         -10.1440755           46.87886
+       R2         10   23          -6.4606257           41.01757
+
+[exit 0]
+$ /opt/anaconda3/envs/vpp-r/bin/Rscript --vanilla vpp/R/run-risk.R nyc 2026-07 /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/results/R/risk_py-profiles-1_nyc_2026-07 py-profiles-1   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+d: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+WARNING: Method setLogCallback is deprecated: alternative method is setCallback
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+ strategy multiplier days mean_daily_cost_usd worst_day_cost_usd
+       R1          1   24           -93.86257          -30.87867
+       R2          1   24           -80.88563          -26.79962
+       R1          2   24          -107.25459          -30.87867
+       R2          2   24           -89.44057          -26.79962
+       R1          5   24          -147.43068          -30.87867
+       R2          5   24          -115.10541          -26.79962
+       R1         10   24          -214.39082          -30.87867
+       R2         10   24          -157.88013          -26.79962
+
+[exit 0]
+$ /opt/anaconda3/bin/python3 vpp/analysis/t7_combine_r.py /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/r_combined   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+combined 10 market-months into /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/r_combined
+
+[exit 0]
+$ /opt/anaconda3/bin/python3 t7_compare.py --pair ../results/python/20261213T090325Z_SF_2026-04 /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/r_combined/SF_2026-04 --pair ../results/python/20261213T090325Z_SF_2026-06 /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/r_combined/SF_2026-06 --pair ../results/python/20261213T090325Z_SF_2026-07 /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/r_combined/SF_2026-07 --pair ../results/python/20261213T090325Z_SF_2026-08 /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/r_combined/SF_2026-08 --pair ../results/python/20261213T090325Z_SF_2026-10 /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/r_combined/SF_2026-10 --pair ../results/python/20261213T090325Z_NYC_2026-04 /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/r_combined/NYC_2026-04 --pair ../results/python/20261213T090325Z_NYC_2026-06 /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/r_combined/NYC_2026-06 --pair ../results/python/20261213T090325Z_NYC_2026-07 /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/r_combined/NYC_2026-07 --pair ../results/python/20261213T090325Z_NYC_2026-08 /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/r_combined/NYC_2026-08 --pair ../results/python/20261213T090325Z_NYC_2026-10 /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/r_combined/NYC_2026-10 --out /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/t7   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo/vpp/python)
+{
+  "pairs": 10,
+  "r_alpha_folders_inconsistent": 0,
+  "t7_rows": 110,
+  "t7_failed": 0,
+  "info_rows_differing": 2,
+  "unpaired_python_runs": [],
+  "rel_tol": 1e-06,
+  "abs_tol": 0.0001,
+  "passed": true
+}
+
+[exit 0]
+$ /opt/anaconda3/bin/python3 vpp/analysis/program_a/program_a.py   (in /Users/jhon/Documents/School/Fall 2026/CompSci II - refusal study/.agent-scratch/t10_R/repo)
+
+[exit 0]
