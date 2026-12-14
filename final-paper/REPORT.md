@@ -1,12 +1,12 @@
 # Final paper delivery
 
-- [index.html](index.html) is the self-contained HTML draft for Jhon and Ian. The copy follows the Dec 14 shared-profile runs and the revised speaker notes.
+- [index.html](index.html) is the self-contained final HTML paper for Jhon and Ian. The copy follows the Dec 14 shared-profile runs and the revised speaker notes.
 - [numbers.py](numbers.py) reads the archived results, without invoking either model, and generates [numbers.csv](numbers.csv). Run `/opt/anaconda3/bin/python3 final-paper/numbers.py` from the repository root.
-- The paper keeps the formal T7 total-cost result pending. The comparison in the ledger covers annualized value only. The reserve exercise uses the shared-profile R runs.
+- The paper reports the formal T7 total-cost comparison alongside the annualized-value check. The reserve exercise uses the shared-profile R runs.
 
-## Number audit
+## Original number audit
 
-The HTML check passed for all 21 CSV-backed displays. It verified rounding or the stated bound, inventoried the remaining numeric tokens, checked the local links and checked every ledger source path. The paper has 2,894 visible words by whitespace count, including headings and tables. The abstract has 134 words.
+The morning HTML check passed for all 21 CSV-backed displays. It verified rounding or the stated bound, inventoried the remaining numeric tokens, checked the local links and checked every ledger source path. The paper has 2,894 visible words by whitespace count, including headings and tables. The abstract has 134 words.
 
 | Paper display | Row in numbers.csv |
 | --- | --- |
@@ -35,7 +35,7 @@ The ledger also has each monthly input to the means under `{r,python}_{sf,nyc}_a
 | Shared profile identifier `py-profiles-1` | [Process log](../report/process_log.csv), L95–L96; corresponding result manifests |
 | S1, S2, S3, S4, S4n; α = 0, 0.5 and 1; β = 0; spec v1.0.1 | [SPEC](../vpp/SPEC.md), scenarios, value accounting and change log; archived value files for the run settings |
 | 100 kW modeled threshold, 10 kW NYISO per-device minimum | [SPEC](../vpp/SPEC.md), precondition; [source checks](../vpp/SOURCES_CHECK.md), CAISO and NYISO entries |
-| T1–T12 labels and formal T7 pending; Dec 14 Python rerun | [SPEC](../vpp/SPEC.md), acceptance tests; [validation record](../vpp/VALIDATION.md), test status and T10 |
+| T1–T12 labels and Dec 14 Python rerun | [SPEC](../vpp/SPEC.md), acceptance tests; [validation record](../vpp/VALIDATION.md), test status and T10 |
 | Dec 12 parallel build | [Build decision](../report/decisions/2026-12-12_real_prices_build.md) |
 | R1, R2 and multiplier 1; seven-day forecast stated as a week | [Reserve protocol](../vpp/RISK_RUN_PLAN.md) and [SF](../vpp/results/R/risk_py-profiles-1_sf_2026-04/summary.csv) / [NYC](../vpp/results/R/risk_py-profiles-1_nyc_2026-07/summary.csv) reserve summaries |
 | v1.1, D23, D25 | [Process report](../report/index.html), decision log; [California proposal](../vpp/PROPOSAL_v1.1.md) |
@@ -50,6 +50,13 @@ The ledger also has each monthly input to the means under `{r,python}_{sf,nyc}_a
 
 ## Questions for Jhon
 
-- After Ian runs T7, which comparison artifact should replace the pending marker in the paper?
 - Should a later revision retain the single-number cycling summary or show the market-month bounds and approximate cases in a short appendix?
 - Should the California follow-up quantify the relevant bundled and community-choice tariffs separately before the next public version?
+
+## Dec 14 update
+
+- Added Program A after Results, using Ian’s base-battery Python summary. The paper reports per-home break-even payments at zero discount and at the assumed 3% and 7% rates, the household’s undiscounted share, simple payback and the worst-month decade. It records why the discounted downside at half-wholesale credit fails to cover $500 in San Francisco. Program B remains future work. The Program A cross-check passed all 144 grid rows and 48 risk values.
+- Removed the final paper’s draft status, recorded T7 as passed (110 of 110) with the archived comparison, and linked the story page as the presentation under D29. The Part 1 draft references describe the earlier work.
+- Regenerated the ledger and reran the HTML audit. All 54 CSV-backed displays passed, along with local links and ledger source paths. The paper has 3,146 visible words and a 142-word abstract. A separate check verified the annuity, shares, simple payback, the downside comparisons and the validation counts. The pre-change test failed on the missing Program A ledger entries as expected. Two interim HTML audits used incorrect expected display counts, corrected after recounting the markup.
+- The new table uses the paper’s existing responsive CSS. The browser access host was unavailable, Safari access was denied and headless Chrome exited without rendering, so phone-width rendering remains unverified.
+- No new questions for Jhon before review.

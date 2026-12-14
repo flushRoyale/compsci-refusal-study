@@ -17,7 +17,7 @@
   h2 { margin: 2rem 0 .75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
   h3 { margin: 1.5rem 0 .5rem; }
   p { margin: .6rem 0 1rem; }
-  .draft { background: #f4e2db; border-left: .25rem solid var(--red); color: var(--red); padding: .65rem .8rem; margin-top: 1rem; font-weight: bold; }
+  .status { background: #e4eee8; border-left: .25rem solid var(--teal); color: var(--teal); padding: .65rem .8rem; margin-top: 1rem; font-weight: bold; }
   .note { font-size: .93rem; color: #51473d; }
   a { color: var(--teal); text-underline-offset: .14em; overflow-wrap: anywhere; }
   abbr { text-decoration: none; }
@@ -42,11 +42,11 @@
   <p>AI, human capital, and the economics of research production</p>
   <p>Jhon Castro and Ian Dougherty · ECON 630-02 · December 14, 2026</p>
 </header>
-<p class="draft">Draft, Dec 14. The R vs Python test (T7) passed on Dec 14: 110 of 110 total-cost comparisons agree.</p>
+<p class="status">We present this work from the <a href="../story/">story page</a>.</p>
 
 <section>
 <h2>Abstract</h2>
-<p>We use a study of virtual power plants to examine how AI changes the cost of producing reliable economic research. We built separate R and Python models with real electricity prices and simulated households, and kept a record of the decisions, mistakes and checks along the way. In the wholesale model, pooling batteries creates value by improving access to a selling price that households cannot get individually. Raising battery reserves makes average outcomes worse in the two stress runs and offers little protection on the worst observed day. A tariff check revealed that California households already have a valuable export option, narrowing the scope of our result. AI helped us change direction, build models and repeat checks. The case shows where domain knowledge and verification remained necessary. The formal cross-language test on total cost (T7) passed in all 110 comparisons.</p>
+<p>We use a study of virtual power plants to examine how AI changes the cost of producing reliable economic research. We built separate R and Python models with real electricity prices and simulated households, and kept a record of the decisions, mistakes and checks along the way. In the wholesale model, pooling batteries creates value by improving access to a selling price that households cannot get individually. Raising battery reserves makes average outcomes worse in the two stress runs and offers little protection on the worst observed day. A tariff check revealed that California households already have a valuable export option, narrowing the scope of our result. AI helped us change direction, build models and repeat checks. The case shows where domain knowledge and verification remained necessary. The formal cross-language test on total cost (T7) passed in all <span data-num="t7_total" data-dp="0">110</span> comparisons.</p>
 </section>
 
 <section>
@@ -93,12 +93,12 @@
 <section>
 <h2>How we checked the work</h2>
 <p>Jhon led the research direction, the R implementation with agents and the process evidence. Ian built the Python implementation, checked market sources and reviewed the economics. We froze the math and recorded the correction as spec v1.0.1. The two teams built separately from the specification. The Python side was kept from the R code and results during development. Independence helps expose mistakes that one implementation alone can carry through every scenario. Matching data also matters. Ian found that the spec allowed different synthetic households, so Jhon switched R to the shared profiles before the comparison.</p>
-<p>The acceptance tests cover energy balance, operating limits and ending charge (T1–T3), then a hand-solvable battery trade, the zero-storage case and the separable fleet case (T4–T6). Economic curtailment and value accounting are checked under T11 and T12. The R run record and Python validation draft document feasibility and benchmark checks. The R reserve protocol uses lagged information for the no-look-ahead requirement (T8). The proposed tail-average risk check (T9) was left outside the reported exercise. For reproducibility (T10), Ian's December 14 clean Python rerun rebuilt prices from raw inputs and regenerated the archived numeric results exactly. The formal cross-language comparison tests scenario total cost against tolerances. T7 passed on December 14: all 110 scenario total costs across the ten market-months agree, with the largest difference about $0.00001 (relative 1.6 × 10⁻⁷). <a href="../vpp/VALIDATION.md">Validation record</a> · <a href="../REAL_PRICES_REPORT.md">R price validation</a> · <a href="../vpp/RISK_RUN_PLAN.md">Reserve protocol</a></p>
+<p>The acceptance tests cover energy balance, operating limits and ending charge (T1–T3), then a hand-solvable battery trade, the zero-storage case and the separable fleet case (T4–T6). Economic curtailment and value accounting are checked under T11 and T12. The R run record and Python validation report document feasibility and benchmark checks. The R reserve protocol uses lagged information for the no-look-ahead requirement (T8). The proposed tail-average risk check (T9) was left outside the reported exercise. For reproducibility (T10), Ian's December 14 clean Python rerun rebuilt prices from raw inputs and regenerated the archived numeric results exactly. The formal cross-language comparison tests scenario total cost against tolerances. T7 passed on December 14. Across the ten market-months, <span data-num="t7_passed" data-dp="0">110</span> of <span data-num="t7_total" data-dp="0">110</span> scenario total costs agree within tolerance. The largest absolute gap was about <span data-num="t7_max_abs_gap" data-dp="5">$0.00001</span>, and the largest relative gap was about <span data-num="t7_max_relative_gap" data-dp="8">0.00000016</span>. <a href="../vpp/VALIDATION.md">Validation record</a> · <a href="../REAL_PRICES_REPORT.md">R price validation</a> · <a href="../vpp/RISK_RUN_PLAN.md">Reserve protocol</a></p>
 <p>We also ran a separate experiment in checking the work. On December 12, Codex and Claude Code each connected real prices to the existing R model from the same brief in separate worktrees. Their outputs matched to numerical precision. Each found a problem the other missed. Jhon chose the Codex build for its trace from raw prices through failing and passing tests to reproducible runs, then brought in Claude Code's run identifier fix, deliberate test breakage checks and findings. Claude Code later reproduced the earlier R export-credit and reserve outputs byte for byte. These exercises checked the R workflow and preserved useful failures. T7 addresses the distinct question of whether the separately written R and Python models meet the total-cost comparison criterion. <a href="../report/decisions/2026-12-12_real_prices_build.md">Build decision</a> · <a href="../report/process_log.csv">R rerun record</a></p>
 </section>
 
 <section>
-<h2>Preliminary results</h2>
+<h2>Results</h2>
 <h3>Market access creates the modeled value</h3>
 <table>
 <caption>Annualized wholesale value per household, R</caption>
@@ -112,8 +112,6 @@
 <p class="note">Equal-weight means of five monthly annualized figures. <a href="numbers.csv">Monthly R and Python values and calculation sources</a></p>
 <p>Granting households part of the wholesale export price reduces the gain from joining. Granting them the full price removes it to the precision shown. The coordination term is zero to cents throughout the baseline. This matches the separability built into the benchmark. The larger numbers under New York prices illustrate how the same modeled opportunity changes with a different price series. Real participation depends on each market's rules.</p>
 <p>Python produces the same headline table to the dollar on the shared inputs. The largest absolute difference across matched monthly annualized figures is below <span data-num="max_monthly_gap" data-limit="0.000002">$0.000002</span> per household per year. That check uses a difference between scenario costs. A discrepancy common to both scenarios could cancel in the difference, which is why the formal test uses the total costs themselves.</p>
-<p>An illustrative <span data-num="signup" data-dp="0">$500</span> sign-up payment takes about <span data-num="r_sf_a0_payback" data-dp="1">4.0</span> years to recover in San Francisco and <span data-num="r_nyc_a0_payback" data-dp="1">1.6</span> years in the New York price case, at α = 0 and β = 0. We divide the payment by the unrounded annualized mean. This is a simple recovery period for the aggregator before other expenses or recurring household payments. The Sunrun and Ava program supplies an example of the payment amount. The calculation applies to our modeled dispatch and revenue. <a href="../vpp/SOURCES_CHECK.md">Payment source</a></p>
-
 <h3>Additional reserve costs more on average</h3>
 <p>In the R stress exercise we schedule each day using the price from the same hour a week earlier, carry battery charge between days and settle the fixed schedule against observed prices. The opening week has no within-month forecast and is omitted. We compare the reference reserve (R1) with a higher reserve (R2). This comparison shows outcomes at a price multiplier of 1, meaning the historical prices receive no additional spike. The worst day is the highest cost or lowest revenue observed for each strategy, so those days may differ.</p>
 <table>
@@ -127,6 +125,27 @@
 </tbody>
 </table>
 <p>A higher reserve leaves less stored energy available to sell when it is valuable. In San Francisco, it raises average cost and trims the worst cost slightly. In New York, average revenue and the revenue on the worst day both fall. These outcomes value reserve only through scheduled wholesale energy trades. The setup leaves out outage protection and the option to change dispatch after a shock. For a fixed schedule, the cost response to scaling selected prices is linear, so this exercise cannot identify accelerating losses from that kind of price shock. <a href="../vpp/results/R/risk_py-profiles-1_sf_2026-04/summary.csv">SF reserve run</a> · <a href="../vpp/results/R/risk_py-profiles-1_nyc_2026-07/summary.csv">NYC reserve run</a></p>
+</section>
+
+<section>
+<h2>Who gets the value? Program A</h2>
+<p>The aggregator pays each household once at enrollment and keeps the value earned over <span data-num="program_a_years" data-dp="0">10</span> years. We use <span data-num="program_a_upfront" data-dp="0">$500</span> as the upfront payment, following the Sunrun / Ava Resilient Home example. The household gets a fixed payment and the aggregator bears the price risk. The break-even payment, U*, equals the present value of the modeled annual receipts before other program costs. We use an undiscounted sum as the base case and assume <span data-num="program_a_rate_3" data-dp="0">3%</span> and <span data-num="program_a_rate_7" data-dp="0">7%</span> annual rates for sensitivity. <a href="../vpp/SOURCES_CHECK.md">Payment source</a></p>
+<table>
+<caption>Program A per household with no individual export credit (α = <span data-num="program_a_alpha_0" data-dp="0">0</span>)</caption>
+<thead><tr><th scope="col">Outcome</th><th scope="col">San Francisco</th><th scope="col">New York City</th></tr></thead>
+<tbody>
+<tr><th scope="row">Break-even payment, undiscounted</th><td data-num="program_a_sf_breakeven_0" data-dp="0">$1,254</td><td data-num="program_a_nyc_breakeven_0" data-dp="0">$3,064</td></tr>
+<tr><th scope="row">Break-even payment at <span data-num="program_a_rate_3" data-dp="0">3%</span></th><td data-num="program_a_sf_breakeven_3" data-dp="0">$1,070</td><td data-num="program_a_nyc_breakeven_3" data-dp="0">$2,613</td></tr>
+<tr><th scope="row">Break-even payment at <span data-num="program_a_rate_7" data-dp="0">7%</span></th><td data-num="program_a_sf_breakeven_7" data-dp="0">$881</td><td data-num="program_a_nyc_breakeven_7" data-dp="0">$2,152</td></tr>
+<tr><th scope="row">Household share at <span data-num="program_a_upfront" data-dp="0">$500</span>, undiscounted</th><td data-num="program_a_sf_share" data-dp="0">40%</td><td data-num="program_a_nyc_share" data-dp="0">16%</td></tr>
+<tr><th scope="row">Simple payback for the aggregator</th><td><span data-num="program_a_sf_simple_payback" data-dp="1">4.0</span> years</td><td><span data-num="program_a_nyc_simple_payback" data-dp="1">1.6</span> years</td></tr>
+<tr><th scope="row">Worst-month decade, undiscounted</th><td data-num="program_a_sf_worst_0" data-dp="0">$787</td><td data-num="program_a_nyc_worst_0" data-dp="0">$1,126</td></tr>
+<tr><th scope="row">Worst-month decade at <span data-num="program_a_rate_7" data-dp="0">7%</span></th><td data-num="program_a_sf_worst_7" data-dp="0">$553</td><td data-num="program_a_nyc_worst_7" data-dp="0">$791</td></tr>
+</tbody>
+</table>
+<p>Simple payback divides the upfront payment by mean annualized value. For the downside scenario, each year earns the annualized value of the weakest month in the sample. Both markets still cover the <span data-num="program_a_upfront" data-dp="0">$500</span> payment, including at <span data-num="program_a_rate_7" data-dp="0">7%</span>. If households already earn half the wholesale export price (α = <span data-num="program_a_alpha_0.5" data-dp="1">0.5</span>), San Francisco still covers the payment in the undiscounted downside scenario, but discounting at either rate erases that cushion.</p>
+<p>Ian computed Program A in Python. It matched the independent R-side computation on <span data-num="program_a_grid_passed" data-dp="0">144</span> of <span data-num="program_a_grid_total" data-dp="0">144</span> grid rows and <span data-num="program_a_risk_passed" data-dp="0">48</span> of <span data-num="program_a_risk_total" data-dp="0">48</span> risk values. <a href="../vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv">Ian’s Program A results</a> · <a href="../vpp/analysis/program_a_crosscheck.md">Independent cross-check</a> · <a href="../vpp/VALIDATION.md">Validation report</a></p>
+<p>Program B would pay only during grid emergencies, using PG&amp;E’s Emergency Load Reduction Program rate of <span data-num="program_b_rate" data-dp="0">$2</span> per kWh of incremental load reduction. We plan to build and check that scenario in both models after the talk. <a href="../vpp/PROPOSAL_market_access.md">Program proposal</a> · <a href="../vpp/SOURCES_CHECK.md">PG&amp;E terms</a></p>
 </section>
 
 <section>

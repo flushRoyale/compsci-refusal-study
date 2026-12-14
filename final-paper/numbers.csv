@@ -1,5 +1,38 @@
 name,value,unit,source_files,how_computed
 signup,500.0,USD/household,vpp/results/R/20261214-115130729_50513_py-profiles-1_a0_sf_2026-04/value.csv,signup field
+program_a_upfront,500.0,USD/household,vpp/results/python/20261214T230158Z_program_A/run.json,U paid at enrollment
+program_a_years,10,years,vpp/results/python/20261214T230158Z_program_A/run.json,Program horizon
+program_a_alpha_0,0.0,fraction,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Individual export-credit share in the selected base-battery case
+program_a_alpha_0.5,0.5,fraction,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Individual export-credit share in the selected base-battery case
+program_a_rate_0,0,percent,vpp/results/python/20261214T230158Z_program_A/run.json,Discount rate times 100
+program_a_sf_breakeven_0,1254.205962258319,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,U_star at alpha=0 and discount rate 0.0: present value of mean annual value
+program_a_sf_worst_0,787.3435113319163,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Present value of repeating the weakest annualized month at alpha=0 and rate 0.0
+program_a_sf_share,39.865860556084556,percent,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Undiscounted household_share_at_500 times 100 at alpha=0
+program_a_sf_simple_payback,3.986586055608456,years,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Upfront payment divided by mean annual value at alpha=0
+program_a_nyc_breakeven_0,3063.641602706677,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,U_star at alpha=0 and discount rate 0.0: present value of mean annual value
+program_a_nyc_worst_0,1125.8100242428447,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Present value of repeating the weakest annualized month at alpha=0 and rate 0.0
+program_a_nyc_share,16.320446868140785,percent,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Undiscounted household_share_at_500 times 100 at alpha=0
+program_a_nyc_simple_payback,1.6320446868140785,years,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Upfront payment divided by mean annual value at alpha=0
+program_a_sf_half_worst_0,567.2100564271278,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Present value of repeating the weakest annualized month at alpha=0.5 and rate 0.0
+program_a_rate_3,3,percent,vpp/results/python/20261214T230158Z_program_A/run.json,Discount rate times 100
+program_a_sf_breakeven_3,1069.8631257157078,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,U_star at alpha=0 and discount rate 0.03: present value of mean annual value
+program_a_nyc_breakeven_3,2613.3484290272963,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,U_star at alpha=0 and discount rate 0.03: present value of mean annual value
+program_a_sf_half_worst_3,483.84168323824673,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Present value of repeating the weakest annualized month at alpha=0.5 and rate 0.03
+program_a_rate_7,7,percent,vpp/results/python/20261214T230158Z_program_A/run.json,Discount rate times 100
+program_a_sf_breakeven_7,880.9017845045146,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,U_star at alpha=0 and discount rate 0.07: present value of mean annual value
+program_a_sf_worst_7,552.9971352563908,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Present value of repeating the weakest annualized month at alpha=0 and rate 0.07
+program_a_nyc_breakeven_7,2151.77366088038,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,U_star at alpha=0 and discount rate 0.07: present value of mean annual value
+program_a_nyc_worst_7,790.7218504868933,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Present value of repeating the weakest annualized month at alpha=0 and rate 0.07
+program_a_sf_half_worst_7,398.3846082152917,USD/household,vpp/results/python/20261214T230158Z_program_A/program_a_summary.csv,Present value of repeating the weakest annualized month at alpha=0.5 and rate 0.07
+program_a_grid_total,144,count,vpp/results/t7/20261214_program_A/program_a_crosscheck.json,grid_rows
+program_a_grid_passed,144,count,vpp/results/t7/20261214_program_A/program_a_crosscheck.json,grid_rows minus grid_failed
+program_a_risk_total,48,count,vpp/results/t7/20261214_program_A/program_a_crosscheck.json,risk_values
+program_a_risk_passed,48,count,vpp/results/t7/20261214_program_A/program_a_crosscheck.json,risk_values minus risk_failed
+program_b_rate,2,USD/kWh,vpp/SOURCES_CHECK.md,"PG&E ELRP Group A terms §3.1 as recorded in the source register; proposed, not a run result"
+t7_total,110,count,vpp/results/t7/20261214_py-profiles-1/t7_summary.json,t7_rows
+t7_passed,110,count,vpp/results/t7/20261214_py-profiles-1/t7_summary.json,t7_rows minus t7_failed
+t7_max_abs_gap,1.087561963686312e-05,USD,vpp/results/t7/20261214_py-profiles-1/t7_comparison.csv,Largest abs_diff among T7 total-cost rows
+t7_max_relative_gap,1.5894144392813102e-07,ratio,vpp/results/t7/20261214_py-profiles-1/t7_comparison.csv,Largest abs_diff divided by absolute nonzero R total cost
 r_sf_a0_04,78.7343513535118,USD/household/year,vpp/results/R/20261214-115130729_50513_py-profiles-1_a0_sf_2026-04/value.csv | vpp/results/R/20261214-115130729_50513_py-profiles-1_a0_sf_2026-04/run.json,"value_per_household_year at alpha=0, beta=0"
 r_sf_a0_06,95.304936043893,USD/household/year,vpp/results/R/20261214-115137507_50513_py-profiles-1_a0_sf_2026-06/value.csv | vpp/results/R/20261214-115137507_50513_py-profiles-1_a0_sf_2026-06/run.json,"value_per_household_year at alpha=0, beta=0"
 r_sf_a0_07,155.835169394889,USD/household/year,vpp/results/R/20261214-115144274_50513_py-profiles-1_a0_sf_2026-07/value.csv | vpp/results/R/20261214-115144274_50513_py-profiles-1_a0_sf_2026-07/run.json,"value_per_household_year at alpha=0, beta=0"

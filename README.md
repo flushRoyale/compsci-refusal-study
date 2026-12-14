@@ -10,7 +10,7 @@ ECON 630-02 (LLM Foundations and Economic Applications) final project by Jhon Ca
 - **The pivot (Dec 11):** we changed direction in one evening, and that speed is evidence too ([`report/`](report/index.html), "The pivot as evidence").
 - **Part 2 (main):** virtual power plants. Does grouping household solar and batteries create value, and does it hold up when prices spike? San Francisco (CAISO) is the main market and NYC (NYISO) the comparison. Real 2026 day-ahead prices; demand and solar are simulated.
 
-## Status (Mon Dec 14, 2026)
+## Status (final, Mon Dec 14, 2026)
 
 - Spec frozen at v1.0.1 ([`vpp/SPEC.md`](vpp/SPEC.md)). Two models built separately from it: R (Jhon, [`vpp/R/`](vpp/R/)) and Python (Ian, [`vpp/python/`](vpp/python/)).
 - Both read the same simulated households ([`vpp/data/synthetic/py-profiles-1/`](vpp/data/synthetic/py-profiles-1/)) and the same real prices.
@@ -23,6 +23,8 @@ ECON 630-02 (LLM Foundations and Economic Applications) final project by Jhon Ca
   | the full wholesale price (α = 1) | $0 | $0 |
 
   R and Python give these numbers independently. In our model the value comes from market access, not from coordinating the batteries. Holding a larger battery reserve (40% vs 20%) raises average cost and barely helps on the worst day.
+- **Who gets the value (Program A):** with a $500 upfront payment, the home gets 40% of ten-year value in SF and 16% in NYC; the aggregator keeps the rest and carries the price risk. Computed by Ian in Python (`vpp/python/program_a.py`), checked against an independent R-side computation (`vpp/analysis/program_a/`, 144/144 rows). Program B (pay only in grid emergencies) is next work.
+- **How we present:** from the story page (decision D29): open `story/?present`, then ↓ / ↑ move one section at a time. The deck is the archive.
 - **Caveat:** these are wholesale values, not household bills. In California, net billing already pays households more than the wholesale price for exports. Ian's design for modeling that is [`vpp/PROPOSAL_v1.1.md`](vpp/PROPOSAL_v1.1.md), kept as next work.
 - Validation: [`vpp/VALIDATION.md`](vpp/VALIDATION.md). Decisions: [`report/index.html`](report/index.html) (D1–D28). Step log: [`report/process_log.csv`](report/process_log.csv).
 

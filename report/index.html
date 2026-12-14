@@ -109,27 +109,25 @@ body.paper .todo{min-height:160px;font-size:20px}
 
 <!-- 2 Status -->
 <section class="slide" data-t="Status">
-  <div class="head"><h2>Where we are (Mon Dec 14, 12:02)</h2><span class="n"></span></div>
+  <div class="head"><h2>Where we are (Mon Dec 14, final)</h2><span class="n"></span></div>
   <div class="body">
     <div class="cols">
       <div class="card">
         <h3>Done</h3>
         <ul>
-          <li><em class="t">Spec v1.0.1 frozen</em> (Dec 12); R model on real SF and NYC prices, built twice in parallel (Codex's build chosen).</li>
-          <li><em class="t">Ian's Python model</em> (Dec 13), built from the spec without opening R: 48 tests, 62/62 checks in every run, clean rerun bit-identical (T10).</li>
-          <li>Ian's decisions and sources: negative prices kept as a measured limitation (about 3% of value); 100 kW minimums (CAISO, NYISO) and the $500 sign-up sourced.</li>
-          <li><em class="t">Shared households</em> (Dec 14): R reads Ian's profiles; 30 R runs. Per household per year: SF $125 (&alpha; = 0), $81 (&alpha; = 0.5); NYC $306, $200; $0 at &alpha; = 1, the same as Python.</li>
-          <li>Reserve test (slide 9) rerun on the shared households.</li>
-          <li>Ian's v1.1 proposal (California net billing + a program modeled on PG&amp;E's ELRP) kept as backup (D25).</li>
+          <li><em class="t">Two models, built apart</em> (R by Jhon with AI agents, Python by Ian), on the same real prices and simulated homes.</li>
+          <li><em class="t">T7 passed</em>: 110/110 total costs agree, run twice independently (<a href="../vpp/VALIDATION.md">VALIDATION.md</a>).</li>
+          <li>Result: pooling is worth about $125 a year per home in SF and $306 in NYC when a home earns nothing for exports alone, and $0 at the full price: the value is market access.</li>
+          <li><em class="t">Program A</em> (a $500 upfront payment): the home gets 40% of ten-year value in SF, 16% in NYC; computed by Ian, checked three ways.</li>
+          <li><em class="t">D29</em>: we present from the <a href="../story/">story page</a>; the deck is the archive.</li>
         </ul>
       </div>
       <div class="card risk">
-        <h3>Open</h3>
+        <h3>Next</h3>
         <ul>
-          <li><em class="t">T7 passed</em> (Dec 14): 110/110 total costs agree (<a href="../vpp/VALIDATION.md">VALIDATION.md</a> §3).</li>
-          <li>Slides 4, 5, 10 (Ian); results slides 8&ndash;9 after T7 (both).</li>
-          <li>T10 clean rerun on the final commit, both sides (Tue morning).</li>
-          <li>One joint timed rehearsal (Tue afternoon).</li>
+          <li>Freeze: clean rerun on both sides; tag <code>talk-2026-12-15</code>.</li>
+          <li>Timed rehearsal on the story page, Tue afternoon.</li>
+          <li>After the talk: Program B (pay only in grid emergencies), California net billing (v1.1).</li>
         </ul>
       </div>
     </div>
@@ -662,7 +660,32 @@ const LOG=[
  ["L97","2026-12-14","11:58","Jhon + Claude Code","Jhon's speaker notes updated to the decisions","report/real_prices_validation/jhon_speaker_notes.md"],
  ["L98","2026-12-14","11:58","Jhon + Claude Code","Reserve test (slide 9) rerun on the shared households","vpp/results/R/risk_py-profiles-1_*"],
  ["L99","2026-12-14","11:59","Claude Code","AI mistake caught: estimated times in L97 and L98, corrected","report/process_log.csv"],
- ["L100","2026-12-14","12:02","Jhon + Claude Code","Process report, README and Ian's page updated to Dec 14","report/index.html, README.md, pivot/"]
+ ["L100","2026-12-14","12:02","Jhon + Claude Code","Process report, README and Ian's page updated to Dec 14","report/index.html, README.md, pivot/"],
+ ["L101","2026-12-14","12:09","Jhon + Claude Code","Brief for Codex: the final paper","report/decisions/"],
+ ["L102","2026-12-14","12:10","Jhon + Claude Code","Deck slides 8, 9, 11, 12 filled","deck/index.html"],
+ ["L103","2026-12-14","12:15","Codex","Final paper draft, numbers from a script","final-paper/"],
+ ["L104","2026-12-14","12:16","Jhon + Claude Code","Audit of the Codex paper run","report/process_log.csv"],
+ ["L105","2026-12-14","12:24","Codex","Story page data layer and number checker","story/"],
+ ["L106","2026-12-14","12:29","Jhon + Claude Code","Story page presenting the project","story/index.html"],
+ ["L107","2026-12-14","12:34","Codex","Story page data, round 2: daily price ranges","story/data.json"],
+ ["L108","2026-12-14","12:37","Jhon + Claude Code","Story page redesign after Jhon's review","story/index.html"],
+ ["L109","2026-12-14","12:39","Jhon + Claude Code","Story page linked from README and deck","README.md"],
+ ["L110","2026-12-14","13:55","Ian + Claude Code","Ian's idea: value of market access under two payment designs","vpp/PROPOSAL_market_access.md"],
+ ["L111","2026-12-14","14:15","Codex","Program A from the R results","vpp/analysis/program_a/"],
+ ["L112","2026-12-14","14:18","Jhon + Claude Code","Meeting: story page approved; Program A on the page and in backup","story/index.html"],
+ ["L113","2026-12-14","14:52","Ian + Claude Code","Decisions recorded; Program A from Python (Ian)","vpp/SPEC.md"],
+ ["L114","2026-12-14","14:50","Codex","Program A from Python, independent session","vpp/analysis/program_a_python/"],
+ ["L115","2026-12-14","14:53","Jhon + Claude Code","Program A cross-check, R vs Python","vpp/analysis/program_a_crosscheck.md"],
+ ["L116","2026-12-14","14:53","Ian + Claude Code","T7 passed, 110/110 (Ian's run)","vpp/VALIDATION.md"],
+ ["L117","2026-12-14","14:57","Jhon + Claude Code","T7 passed, 110/110 (second, independent run)","vpp/results/t7/2026-12-14/"],
+ ["L118","2026-12-14","14:58","Jhon + Claude Code","'Pending' wording removed after T7","story/, final-paper/"],
+ ["L119","2026-12-14","15:02","Jhon + Claude Code","D29: present from the story page; present mode","story/index.html"],
+ ["L120","2026-12-14","15:02","Ian + Claude Code","Program A methods aligned: 144/144 match; Ian's version cited","vpp/VALIDATION.md"],
+ ["L121","2026-12-14","15:06","Ian + Claude Code","Story page Program A wording","story/index.html"],
+ ["L122","2026-12-14","15:10","Jhon + Claude Code","Ian Dougherty's full name in the bylines","story/, README.md"],
+ ["L123","2026-12-14","15:12","Jhon + Claude Code","Legacy deck link removed from the page","story/index.html"],
+ ["L124","2026-12-14","15:27","Ian + Claude Code","S4n in the scenario list; value caption","story/index.html"],
+ ["L125","2026-12-14","15:24","Jhon + Claude Code","Start page rewritten for the finished project","index.html"]
 ];
 // Process-log table: Dec 11–14 rows (the pivot and Part 2)
 (()=>{const tb=document.querySelector('#logTbl tbody');
