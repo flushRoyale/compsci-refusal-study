@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 d = json.loads((ROOT / "story/data.json").read_text())
+pa = json.loads((ROOT / "vpp/analysis/program_a/program_a_summary.json").read_text())  # Program A (Codex, R side)
 
 main = list(csv.DictReader(open(ROOT / "report/process_log.csv", newline="")))
 codex = list(csv.DictReader(open(ROOT / "report/process_log_codex.csv", newline="")))
@@ -38,6 +39,9 @@ story = {
                 "worst": [rs["nyc"]["R1"]["worst_net_revenue_usd"], rs["nyc"]["R2"]["worst_net_revenue_usd"]]},
     },
     "days": days,
+    "progA": {m: (lambda r: {"u0": r["break_even_upfront_usd"]["0"], "u3": r["break_even_upfront_usd"]["0.03"], "u7": r["break_even_upfront_usd"]["0.07"],
+                            "share": r["base_upfront"]["0"]["household_share"], "margin": r["base_upfront"]["0"]["aggregator_margin_usd"],
+                            "payback": r["base_upfront"]["0"]["payback_years"], "worst": r["risk"]["worst_month_world_usd"], "best": r["risk"]["best_month_world_usd"]})(pa["results"][m]["0"]) for m in ("sf", "nyc")},
     "range": {m: [[x["date"], x["min"], x["mean"], x["max"]] for x in d["prices"][m]["daily"]] for m in ("sf", "nyc")},
     "mkt": [
         [str(d["prices"]["sf"]["negative_hours"]), "hours below zero in San Francisco (New York: " + str(d["prices"]["nyc"]["negative_hours"]) + ")", "s"],

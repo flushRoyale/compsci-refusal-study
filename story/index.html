@@ -211,11 +211,7 @@ footer p{max-width:90ch}
   <div>
    <h2>The value comes from market access, not from coordinating the batteries.</h2>
    <p>When a home earns the same export price alone as the group does, the group's plan is exactly the sum of the homes' own plans, and the gain is zero. So in our model, pooling pays because it opens a market, not because it schedules batteries more cleverly.</p>
-   <div class="figs">
-    <div class="fig s"><b>4.0 years</b><span>to earn back a $500 sign-up bonus in San Francisco</span></div>
-    <div class="fig g"><b>1.6 years</b><span>in New York, where evening prices spike more</span></div>
-   </div>
-   <p class="src">The $500 is the sign-up gift of one real program (Sunrun / Ava Resilient Home), used as an example. Source: <a href="../vpp/results/R/">R runs</a>, <a href="../vpp/SOURCES_CHECK.md">source notes</a>.</p>
+   <p class="src">Source: <a href="../vpp/results/R/">R runs on the shared households</a>; the theory is in <a href="../vpp/SPEC.md">the spec</a> (test T6).</p>
   </div>
   <div>
    <div class="chart" id="cMonths" aria-label="Bar chart of the value per home by month, San Francisco and New York"></div>
@@ -238,7 +234,28 @@ footer p{max-width:90ch}
  </div>
 </section>
 
-<section class="band">
+<section class="band" id="next">
+ <div class="wrap split">
+  <div>
+   <span class="tag">The next question: who gets the value?</span>
+   <h2>A $500 sign-up bonus hands homes 40% of the value in San Francisco and 16% in New York.</h2>
+   <p>Real VPPs pay homes in two ways. In the first, the aggregator pays a home once, here $500 like one real program, then sells the fleet's power for ten years and keeps the rest. The home gets a sure payment; the aggregator takes the price risk. Ten years of value is the most an aggregator could pay and still break even.</p>
+   <p>Even if every month were as weak as the weakest we saw, ten years would still cover the $500: <span id="worstTxt">$787 in San Francisco and $1,126 in New York</span>.</p>
+   <div class="figs">
+    <div class="fig s"><b>4.0 years</b><span>for the aggregator to earn back the $500 in San Francisco</span></div>
+    <div class="fig g"><b>1.6 years</b><span>in New York, where evening prices spike more</span></div>
+   </div>
+  </div>
+  <div>
+   <div class="bars" id="cSplit"></div>
+   <div class="key"><span><i style="background:var(--ink)"></i>$500 to the home</span><span><i style="background:var(--sun)"></i>San Francisco aggregator</span><span><i style="background:var(--grid)"></i>New York aggregator</span></div>
+   <div class="callout"><p style="margin:0"><b>The second way, next:</b> pay homes only when the grid is in trouble, like PG&amp;E's emergency program at $2 per kWh during 3-hour evening events. That needs a new scenario in both models, so we build it after the talk.</p></div>
+   <p class="src">Ten-year value per home with no discounting; at 3% a year it is <span id="discTxt">$1,070 in San Francisco and $2,613 in New York</span>. The $500 is the sign-up gift of one real program (Sunrun / Ava Resilient Home), used as an example. Source: <a href="../vpp/analysis/program_a/">Program A analysis</a> (R side; Ian computes the same from Python), <a href="../vpp/PROPOSAL_market_access.md">Ian's proposal</a>.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
  <div class="wrap split top">
   <div>
    <span class="tag">The caveat</span>
@@ -252,7 +269,7 @@ footer p{max-width:90ch}
  </div>
 </section>
 
-<section class="band alt" id="human">
+<section class="band" id="human">
  <div class="wrap split">
   <div>
    <span class="tag">What stayed human</span>
@@ -264,7 +281,7 @@ footer p{max-width:90ch}
  </div>
 </section>
 
-<section class="band">
+<section class="band alt">
  <div class="wrap split top">
   <div>
    <h2>People caught the errors that would have changed the answer.</h2>
@@ -284,7 +301,7 @@ footer p{max-width:90ch}
  </div>
 </section>
 
-<section class="band alt">
+<section class="band">
  <div class="wrap">
   <span class="tag">The answer</span>
   <h2 style="max-width:22ch">AI made building and checking cheap. Judgment stayed human.</h2>
@@ -298,7 +315,7 @@ footer p{max-width:90ch}
  </div>
 </section>
 
-<footer class="band">
+<footer class="band alt">
  <div class="wrap">
   <p>Jhon Castro and Ian, ECON 630-02, University of San Francisco, Fall 2026. Results are preliminary until the R vs Python cross-check (T7) passes. Wholesale values for simulated homes, not household bills. Built with Claude Code and Codex; every number comes from <a href="data.json">a data file</a> generated from the result files.</p>
  </div>
@@ -467,6 +484,11 @@ if (D) {
   ...pair('San Francisco, April: average daily cost', rs.sf.mean), ...pair("San Francisco, April: worst day's cost", rs.sf.worst),
   ...pair('New York, July: average daily net revenue', rs.nyc.mean), ...pair("New York, July: worst day's net revenue", rs.nyc.worst)
  ], rmax);
+ const pa = S.progA, pmax = Math.max(pa.sf.u0, pa.nyc.u0);
+ const seg = (m, name, c) => `<div class="row"><div class="lab"><span>${name}: ten-year value</span><b>${usd(pa[m].u0)}</b></div><div class="track" style="display:flex;height:22px"><div class="fill" style="--w:${500 / pmax * 100}%;background:var(--ink);border-radius:0"></div><div class="fill" style="--w:${(pa[m].u0 - 500) / pmax * 100}%;background:${c};margin-left:2px"></div></div><div class="src" style="margin-top:6px">$500 to the home · ${usd(pa[m].margin)} left for the aggregator</div></div>`;
+ $('#cSplit').innerHTML = seg('sf', 'San Francisco', C.sf) + seg('nyc', 'New York', C.nyc);
+ $('#worstTxt').textContent = `${usd(pa.sf.worst)} in San Francisco and ${usd(pa.nyc.worst)} in New York`;
+ $('#discTxt').textContent = `${usd(pa.sf.u3)} in San Francisco and ${usd(pa.nyc.u3)} in New York`;
  $('#figsBuild').innerHTML = figs(S.build);
  $('#figsLog').innerHTML = figs(S.log);
  $('#figsMkt').innerHTML = figs(S.mkt);

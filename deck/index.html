@@ -333,13 +333,22 @@ body.slides .head .n{font-size:16px}
   <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: sources read Dec 12 (Ian)</p><p><strong>Message:</strong> Why 100 kW, and what it does and does not prove for CAISO and NYISO.</p><p><strong>Evidence:</strong> <code>vpp/SOURCES_CHECK.md</code> (Dec 12): CAISO §4.17.5.1 "no smaller than 100kW"; CAISO §4.17.3(g) no double pay with retail programs; NYISO M-38 §2.2.2 100 kW per offer and response type, 10 kW per DER</p></div>
 </section>
 <section class="slide backup" data-t="B3">
-  <div class="head"><h2>B3 · Value created vs value shared</h2><span class="n">backup</span></div>
+  <div class="head"><h2>B3 · Who gets the value? Program A: a $500 upfront payment</h2><span class="n">backup</span></div>
   <div class="body">
-    <p class="big" style="font-size:26px">What a household is paid is a separate rule from the value the VPP creates.</p>
-    <div class="card" style="margin-top:16px"><h3>On this slide</h3><p style="margin:0">Sign-up payment and β; sign-up payback years.</p></div>
-    <p class="note-s" style="margin-top:12px">Evidence: <code>vpp/SPEC.md</code> §5.4; $500 upfront: Sunrun / Ava Resilient Home (sunrun.com/resilient-home)</p>
+    <p class="big" style="font-size:26px;max-width:46ch">The home gets a sure $500; the aggregator keeps the rest of ten years of value and carries the price risk.</p>
+    <table class="tbl" style="font-size:20px;max-width:1060px;margin-top:14px">
+      <thead><tr><th>No export credit for a home alone (α = 0)</th><th>San Francisco</th><th>New York</th></tr></thead>
+      <tbody>
+        <tr><td>Ten-year value per home (break-even upfront payment)</td><td>$1,254</td><td>$3,064</td></tr>
+        <tr><td>Same, discounted at 3% / 7% (our assumptions)</td><td>$1,070 / $881</td><td>$2,613 / $2,152</td></tr>
+        <tr><td>Home's share of the value with $500 upfront</td><td>40%</td><td>16%</td></tr>
+        <tr><td>Years for the aggregator to earn back $500</td><td>4.0</td><td>1.6</td></tr>
+        <tr><td>Ten years of the weakest month we saw</td><td>$787</td><td>$1,126</td></tr>
+      </tbody>
+    </table>
+    <p class="note-s" style="margin-top:12px">Program B (pay only in grid emergencies, like PG&amp;E's ELRP at $2/kWh) is next work. Evidence: <code>vpp/analysis/program_a/</code> (R side); <code>vpp/PROPOSAL_market_access.md</code> (Ian); $500: Sunrun / Ava Resilient Home</p>
   </div>
-  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: $500 sourced Dec 12 as one program's example (Sunrun/Ava); our model program is defined in vpp/PROPOSAL_v1.1.md</p><p><strong>Message:</strong> What a household is paid is a separate rule from the value the VPP creates.</p><p><strong>Evidence:</strong> <code>vpp/SPEC.md</code> §5.4; Sunrun / Ava Resilient Home: "$500 Visa Gift Card upfront", 10-year program, NEM credit kept "in addition to" the reward</p></div>
+  <div class="po notes"><p><strong>Backup (Q&amp;A)</strong> · status: <span class="t">filled Dec 14 (Program A, R side; Ian's Python numbers to match)</span></p><p><strong>Message:</strong> What a home is paid is a separate choice from the value the VPP creates: with $500 upfront the home gets 40% of the value in SF and 16% in NYC.</p><p><strong>Evidence:</strong> <code>vpp/analysis/program_a/program_a_summary.json</code>; <code>vpp/analysis/program_a/REPORT.md</code></p></div>
 </section>
 <section class="slide backup" data-t="B4">
   <div class="head"><h2>B4 · The parallel-build protocol</h2><span class="n">backup</span></div>

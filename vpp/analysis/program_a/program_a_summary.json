@@ -1,0 +1,383 @@
+{
+  "assumptions": {
+    "horizon_years": 10,
+    "base_upfront_usd": 500,
+    "discount_rates": [
+      0.0,
+      0.03,
+      0.07
+    ],
+    "beta": 0,
+    "alpha_one_zero_tolerance_usd": 1e-09
+  },
+  "results": {
+    "sf": {
+      "0": {
+        "annual_value_usd": 125.42059637532901,
+        "monthly_value_usd": {
+          "2026-04": 78.7343513535118,
+          "2026-06": 95.304936043893,
+          "2026-07": 155.835169394889,
+          "2026-08": 201.913834030977,
+          "2026-10": 95.3146910533743
+        },
+        "break_even_upfront_usd": {
+          "0": 1254.2059637532902,
+          "0.03": 1069.8631269909476,
+          "0.07": 880.901785554519
+        },
+        "base_upfront": {
+          "0": {
+            "break_even_upfront_usd": 1254.2059637532902,
+            "household_share": 0.398658605085658,
+            "aggregator_margin_usd": 754.2059637532902,
+            "payback_years": 3.9865860508565802,
+            "discounted_payback_years": 4
+          },
+          "0.03": {
+            "break_even_upfront_usd": 1069.8631269909476,
+            "household_share": 0.46734950236697953,
+            "aggregator_margin_usd": 569.8631269909476,
+            "payback_years": 3.9865860508565802,
+            "discounted_payback_years": 5
+          },
+          "0.07": {
+            "break_even_upfront_usd": 880.901785554519,
+            "household_share": 0.567600166328707,
+            "aggregator_margin_usd": 380.90178555451905,
+            "payback_years": 3.9865860508565802,
+            "discounted_payback_years": 5
+          }
+        },
+        "risk": {
+          "min_usd": 78.7343513535118,
+          "max_usd": 201.913834030977,
+          "mean_usd": 125.42059637532901,
+          "population_sd_usd": 46.40945090322804,
+          "coefficient_of_variation": 0.37003053919744444,
+          "worst_month_world_usd": 787.343513535118,
+          "worst_month_covers_base_upfront": true,
+          "best_month_world_usd": 2019.13834030977
+        }
+      },
+      "0.5": {
+        "annual_value_usd": 81.018215223977,
+        "monthly_value_usd": {
+          "2026-04": 57.5662117415249,
+          "2026-06": 56.7210056561033,
+          "2026-07": 92.2595572643129,
+          "2026-08": 127.692012833392,
+          "2026-10": 70.8522886245519
+        },
+        "break_even_upfront_usd": {
+          "0": 810.18215223977,
+          "0.03": 691.1018093340831,
+          "0.07": 569.0380409264293
+        },
+        "base_upfront": {
+          "0": {
+            "break_even_upfront_usd": 810.18215223977,
+            "household_share": 0.6171451674388738,
+            "aggregator_margin_usd": 310.18215223976995,
+            "payback_years": 6.171451674388738,
+            "discounted_payback_years": 7
+          },
+          "0.03": {
+            "break_even_upfront_usd": 691.1018093340831,
+            "household_share": 0.7234824062778524,
+            "aggregator_margin_usd": 191.1018093340831,
+            "payback_years": 6.171451674388738,
+            "discounted_payback_years": 7
+          },
+          "0.07": {
+            "break_even_upfront_usd": 569.0380409264293,
+            "household_share": 0.8786758776020825,
+            "aggregator_margin_usd": 69.03804092642929,
+            "payback_years": 6.171451674388738,
+            "discounted_payback_years": 9
+          }
+        },
+        "risk": {
+          "min_usd": 56.7210056561033,
+          "max_usd": 127.692012833392,
+          "mean_usd": 81.018215223977,
+          "population_sd_usd": 26.640225516701143,
+          "coefficient_of_variation": 0.3288177287422777,
+          "worst_month_world_usd": 567.2100565610331,
+          "worst_month_covers_base_upfront": true,
+          "best_month_world_usd": 1276.92012833392
+        }
+      },
+      "1": {
+        "annual_value_usd": 0.0,
+        "monthly_value_usd": {
+          "2026-04": 0.0,
+          "2026-06": 0.0,
+          "2026-07": 0.0,
+          "2026-08": 0.0,
+          "2026-10": 0.0
+        },
+        "break_even_upfront_usd": {
+          "0": 0.0,
+          "0.03": 0.0,
+          "0.07": 0.0
+        },
+        "base_upfront": {
+          "0": {
+            "break_even_upfront_usd": 0.0,
+            "household_share": null,
+            "aggregator_margin_usd": -500.0,
+            "payback_years": "never",
+            "discounted_payback_years": "never"
+          },
+          "0.03": {
+            "break_even_upfront_usd": 0.0,
+            "household_share": null,
+            "aggregator_margin_usd": -500.0,
+            "payback_years": "never",
+            "discounted_payback_years": "never"
+          },
+          "0.07": {
+            "break_even_upfront_usd": 0.0,
+            "household_share": null,
+            "aggregator_margin_usd": -500.0,
+            "payback_years": "never",
+            "discounted_payback_years": "never"
+          }
+        },
+        "risk": {
+          "min_usd": 0.0,
+          "max_usd": 0.0,
+          "mean_usd": 0.0,
+          "population_sd_usd": 0.0,
+          "coefficient_of_variation": null,
+          "worst_month_world_usd": 0.0,
+          "worst_month_covers_base_upfront": false,
+          "best_month_world_usd": 0.0
+        },
+        "raw_monthly_value_usd": {
+          "2026-04": 0.0,
+          "2026-06": 0.0,
+          "2026-07": 0.0,
+          "2026-08": 0.0,
+          "2026-10": 0.0
+        }
+      }
+    },
+    "nyc": {
+      "0": {
+        "annual_value_usd": 306.364160835681,
+        "monthly_value_usd": {
+          "2026-04": 182.933820363267,
+          "2026-06": 373.34771502674,
+          "2026-07": 613.280927665951,
+          "2026-08": 249.677338860371,
+          "2026-10": 112.581002262076
+        },
+        "break_even_upfront_usd": {
+          "0": 3063.64160835681,
+          "0.03": 2613.348433846972,
+          "0.07": 2151.7736648487953
+        },
+        "base_upfront": {
+          "0": {
+            "break_even_upfront_usd": 3063.64160835681,
+            "household_share": 0.16320446838041736,
+            "aggregator_margin_usd": 2563.64160835681,
+            "payback_years": 1.6320446838041738,
+            "discounted_payback_years": 2
+          },
+          "0.03": {
+            "break_even_upfront_usd": 2613.348433846972,
+            "household_share": 0.19132542508462083,
+            "aggregator_margin_usd": 2113.348433846972,
+            "payback_years": 1.6320446838041738,
+            "discounted_payback_years": 2
+          },
+          "0.07": {
+            "break_even_upfront_usd": 2151.7736648487953,
+            "household_share": 0.23236644641950988,
+            "aggregator_margin_usd": 1651.7736648487953,
+            "payback_years": 1.6320446838041738,
+            "discounted_payback_years": 2
+          }
+        },
+        "risk": {
+          "min_usd": 112.581002262076,
+          "max_usd": 613.280927665951,
+          "mean_usd": 306.364160835681,
+          "population_sd_usd": 175.8892012462234,
+          "coefficient_of_variation": 0.5741180716649227,
+          "worst_month_world_usd": 1125.81002262076,
+          "worst_month_covers_base_upfront": true,
+          "best_month_world_usd": 6132.80927665951
+        }
+      },
+      "0.5": {
+        "annual_value_usd": 200.04709347507307,
+        "monthly_value_usd": {
+          "2026-04": 131.231544245933,
+          "2026-06": 232.825730893117,
+          "2026-07": 374.685180843335,
+          "2026-08": 162.042516635678,
+          "2026-10": 99.4504947573023
+        },
+        "break_even_upfront_usd": {
+          "0": 2000.4709347507307,
+          "0.03": 1706.4422842498277,
+          "0.07": 1405.0470730487414
+        },
+        "base_upfront": {
+          "0": {
+            "break_even_upfront_usd": 2000.4709347507307,
+            "household_share": 0.24994114701411677,
+            "aggregator_margin_usd": 1500.4709347507307,
+            "payback_years": 2.4994114701411676,
+            "discounted_payback_years": 3
+          },
+          "0.03": {
+            "break_even_upfront_usd": 1706.4422842498277,
+            "household_share": 0.2930072728593959,
+            "aggregator_margin_usd": 1206.4422842498277,
+            "payback_years": 2.4994114701411676,
+            "discounted_payback_years": 3
+          },
+          "0.07": {
+            "break_even_upfront_usd": 1405.0470730487414,
+            "household_share": 0.3558599634068309,
+            "aggregator_margin_usd": 905.0470730487414,
+            "payback_years": 2.4994114701411676,
+            "discounted_payback_years": 3
+          }
+        },
+        "risk": {
+          "min_usd": 99.4504947573023,
+          "max_usd": 374.685180843335,
+          "mean_usd": 200.04709347507307,
+          "population_sd_usd": 97.84937810805151,
+          "coefficient_of_variation": 0.48913171597888805,
+          "worst_month_world_usd": 994.504947573023,
+          "worst_month_covers_base_upfront": true,
+          "best_month_world_usd": 3746.85180843335
+        }
+      },
+      "1": {
+        "annual_value_usd": 0.0,
+        "monthly_value_usd": {
+          "2026-04": 0.0,
+          "2026-06": 0.0,
+          "2026-07": 0.0,
+          "2026-08": 0.0,
+          "2026-10": 0.0
+        },
+        "break_even_upfront_usd": {
+          "0": 0.0,
+          "0.03": 0.0,
+          "0.07": 0.0
+        },
+        "base_upfront": {
+          "0": {
+            "break_even_upfront_usd": 0.0,
+            "household_share": null,
+            "aggregator_margin_usd": -500.0,
+            "payback_years": "never",
+            "discounted_payback_years": "never"
+          },
+          "0.03": {
+            "break_even_upfront_usd": 0.0,
+            "household_share": null,
+            "aggregator_margin_usd": -500.0,
+            "payback_years": "never",
+            "discounted_payback_years": "never"
+          },
+          "0.07": {
+            "break_even_upfront_usd": 0.0,
+            "household_share": null,
+            "aggregator_margin_usd": -500.0,
+            "payback_years": "never",
+            "discounted_payback_years": "never"
+          }
+        },
+        "risk": {
+          "min_usd": 0.0,
+          "max_usd": 0.0,
+          "mean_usd": 0.0,
+          "population_sd_usd": 0.0,
+          "coefficient_of_variation": null,
+          "worst_month_world_usd": 0.0,
+          "worst_month_covers_base_upfront": false,
+          "best_month_world_usd": 0.0
+        },
+        "raw_monthly_value_usd": {
+          "2026-04": 2.76637971789266e-14,
+          "2026-06": 0.0,
+          "2026-07": 0.0,
+          "2026-08": 0.0,
+          "2026-10": -6.69285415619191e-15
+        }
+      }
+    }
+  },
+  "sources": [
+    "vpp/results/R/20261214-115130729_50513_py-profiles-1_a0_sf_2026-04/run.json",
+    "vpp/results/R/20261214-115130729_50513_py-profiles-1_a0_sf_2026-04/value.csv",
+    "vpp/results/R/20261214-115137507_50513_py-profiles-1_a0_sf_2026-06/run.json",
+    "vpp/results/R/20261214-115137507_50513_py-profiles-1_a0_sf_2026-06/value.csv",
+    "vpp/results/R/20261214-115144274_50513_py-profiles-1_a0_sf_2026-07/run.json",
+    "vpp/results/R/20261214-115144274_50513_py-profiles-1_a0_sf_2026-07/value.csv",
+    "vpp/results/R/20261214-115151051_50513_py-profiles-1_a0_sf_2026-08/run.json",
+    "vpp/results/R/20261214-115151051_50513_py-profiles-1_a0_sf_2026-08/value.csv",
+    "vpp/results/R/20261214-115158072_50513_py-profiles-1_a0_sf_2026-10/run.json",
+    "vpp/results/R/20261214-115158072_50513_py-profiles-1_a0_sf_2026-10/value.csv",
+    "vpp/results/R/20261214-115205317_50542_py-profiles-1_a0_nyc_2026-04/run.json",
+    "vpp/results/R/20261214-115205317_50542_py-profiles-1_a0_nyc_2026-04/value.csv",
+    "vpp/results/R/20261214-115211627_50542_py-profiles-1_a0_nyc_2026-06/run.json",
+    "vpp/results/R/20261214-115211627_50542_py-profiles-1_a0_nyc_2026-06/value.csv",
+    "vpp/results/R/20261214-115218125_50542_py-profiles-1_a0_nyc_2026-07/run.json",
+    "vpp/results/R/20261214-115218125_50542_py-profiles-1_a0_nyc_2026-07/value.csv",
+    "vpp/results/R/20261214-115224859_50542_py-profiles-1_a0_nyc_2026-08/run.json",
+    "vpp/results/R/20261214-115224859_50542_py-profiles-1_a0_nyc_2026-08/value.csv",
+    "vpp/results/R/20261214-115231925_50542_py-profiles-1_a0_nyc_2026-10/run.json",
+    "vpp/results/R/20261214-115231925_50542_py-profiles-1_a0_nyc_2026-10/value.csv",
+    "vpp/results/R/20261214-115240316_50560_py-profiles-1_a0.5_sf_2026-04/run.json",
+    "vpp/results/R/20261214-115240316_50560_py-profiles-1_a0.5_sf_2026-04/value.csv",
+    "vpp/results/R/20261214-115247722_50560_py-profiles-1_a0.5_sf_2026-06/run.json",
+    "vpp/results/R/20261214-115247722_50560_py-profiles-1_a0.5_sf_2026-06/value.csv",
+    "vpp/results/R/20261214-115255463_50560_py-profiles-1_a0.5_sf_2026-07/run.json",
+    "vpp/results/R/20261214-115255463_50560_py-profiles-1_a0.5_sf_2026-07/value.csv",
+    "vpp/results/R/20261214-115303319_50560_py-profiles-1_a0.5_sf_2026-08/run.json",
+    "vpp/results/R/20261214-115303319_50560_py-profiles-1_a0.5_sf_2026-08/value.csv",
+    "vpp/results/R/20261214-115311873_50560_py-profiles-1_a0.5_sf_2026-10/run.json",
+    "vpp/results/R/20261214-115311873_50560_py-profiles-1_a0.5_sf_2026-10/value.csv",
+    "vpp/results/R/20261214-115320636_50588_py-profiles-1_a0.5_nyc_2026-04/run.json",
+    "vpp/results/R/20261214-115320636_50588_py-profiles-1_a0.5_nyc_2026-04/value.csv",
+    "vpp/results/R/20261214-115328546_50588_py-profiles-1_a0.5_nyc_2026-06/run.json",
+    "vpp/results/R/20261214-115328546_50588_py-profiles-1_a0.5_nyc_2026-06/value.csv",
+    "vpp/results/R/20261214-115336703_50588_py-profiles-1_a0.5_nyc_2026-07/run.json",
+    "vpp/results/R/20261214-115336703_50588_py-profiles-1_a0.5_nyc_2026-07/value.csv",
+    "vpp/results/R/20261214-115344993_50588_py-profiles-1_a0.5_nyc_2026-08/run.json",
+    "vpp/results/R/20261214-115344993_50588_py-profiles-1_a0.5_nyc_2026-08/value.csv",
+    "vpp/results/R/20261214-115353484_50588_py-profiles-1_a0.5_nyc_2026-10/run.json",
+    "vpp/results/R/20261214-115353484_50588_py-profiles-1_a0.5_nyc_2026-10/value.csv",
+    "vpp/results/R/20261214-115359586_50609_py-profiles-1_a1_sf_2026-04/run.json",
+    "vpp/results/R/20261214-115359586_50609_py-profiles-1_a1_sf_2026-04/value.csv",
+    "vpp/results/R/20261214-115404707_50609_py-profiles-1_a1_sf_2026-06/run.json",
+    "vpp/results/R/20261214-115404707_50609_py-profiles-1_a1_sf_2026-06/value.csv",
+    "vpp/results/R/20261214-115409725_50609_py-profiles-1_a1_sf_2026-07/run.json",
+    "vpp/results/R/20261214-115409725_50609_py-profiles-1_a1_sf_2026-07/value.csv",
+    "vpp/results/R/20261214-115414705_50609_py-profiles-1_a1_sf_2026-08/run.json",
+    "vpp/results/R/20261214-115414705_50609_py-profiles-1_a1_sf_2026-08/value.csv",
+    "vpp/results/R/20261214-115419591_50609_py-profiles-1_a1_sf_2026-10/run.json",
+    "vpp/results/R/20261214-115419591_50609_py-profiles-1_a1_sf_2026-10/value.csv",
+    "vpp/results/R/20261214-115425377_50624_py-profiles-1_a1_nyc_2026-04/run.json",
+    "vpp/results/R/20261214-115425377_50624_py-profiles-1_a1_nyc_2026-04/value.csv",
+    "vpp/results/R/20261214-115430266_50624_py-profiles-1_a1_nyc_2026-06/run.json",
+    "vpp/results/R/20261214-115430266_50624_py-profiles-1_a1_nyc_2026-06/value.csv",
+    "vpp/results/R/20261214-115435269_50624_py-profiles-1_a1_nyc_2026-07/run.json",
+    "vpp/results/R/20261214-115435269_50624_py-profiles-1_a1_nyc_2026-07/value.csv",
+    "vpp/results/R/20261214-115440304_50624_py-profiles-1_a1_nyc_2026-08/run.json",
+    "vpp/results/R/20261214-115440304_50624_py-profiles-1_a1_nyc_2026-08/value.csv",
+    "vpp/results/R/20261214-115445505_50624_py-profiles-1_a1_nyc_2026-10/run.json",
+    "vpp/results/R/20261214-115445505_50624_py-profiles-1_a1_nyc_2026-10/value.csv"
+  ]
+}
