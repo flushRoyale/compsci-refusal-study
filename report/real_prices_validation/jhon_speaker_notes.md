@@ -45,7 +45,7 @@ Evidence: process log L83–L88 (Ian); `vpp/PROPOSAL_v1.1.md`.
 - **Why does the advantage disappear at the full price?** With no peak charge, no shared feeder limit and the same export price, the fleet's problem splits into the same problems each household solves alone. S4n checks that split.
 - **Why not model net billing?** We wrote the design for it (Ian's v1.1: PG&E retail rates, the hourly net billing credit, and a program like PG&E's ELRP at $2/kWh during grid events). It would roughly double both builds, so it is the next step, not part of today's result.
 - **Can the fleet earn this under real market rules?** CAISO needs at least 100 kW, which 100 homes × 5 kW meets. NYISO also needs at least 10 kW per device, so our 5 kW batteries couldn't join there; an 11.5 kW Powerwall 3 could. The model still credits exports in hours below the 100 kW bid and counts those hours separately.
-- **Negative prices?** In those hours the model can charge and discharge at the same time. Ian measured it: at most 3% of the VPP value, and those hours add nothing to the value gap.
+- **Negative prices?** In those hours the model can charge and discharge at the same time. Ian measured it: about 3% of the VPP value at most (3.04% in the worst month), and those hours add nothing to the value gap.
 - **Are these household bill savings?** No. They are wholesale values with simulated demand and solar. Bills and payments to households need separate accounting.
 - **What did the model leave out?** Capacity (resource adequacy) payments, September and the winter months, and the Powerwall's lower charging limit.
 - **Isn't part of this a transfer?** Yes. Export credits and program payments are paid by other ratepayers, so part of what a home gains is a transfer, not new value.

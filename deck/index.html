@@ -240,18 +240,45 @@ body.slides .head .n{font-size:16px}
   <div class="po notes"><p><strong>Jhon · 0:30</strong> · 5-min cut: 0:20 · status: <span class="t">ready</span></p><p><strong>Message:</strong> Two AI agents built the same piece independently; they agreed exactly and found different problems, and the choice stayed human.</p><p><strong>Evidence:</strong> <code>report/decisions/2026-12-12_real_prices_build.md</code>; <code>report/decisions/2026-12-12_deck_structure.md</code>; <code>project/PARALLEL_BUILDS.md</code></p></div>
 </section>
 <section class="slide" data-t="8">
-  <div class="head"><h2>Result 1: what creates the value?</h2><span class="n">Jhon · 0:35</span></div>
+  <div class="head"><h2>Result 1: what creates the value?</h2><span class="n">Jhon · 0:45</span></div>
   <div class="body">
-<div class="todo">Filled after T7 and the α decision (Q10)<br>Monthly fleet value by α = 0, 0.5, 1<br><span style="font-size:18px">from report/real_prices_validation/export_credit_sensitivity.csv · modeled wholesale value · synthetic demand and solar</span></div>
+    <p class="big" style="max-width:40ch;margin:0 0 18px">The value comes from <em class="t">market access</em>, not from coordinating the batteries.</p>
+    <div class="cols" style="grid-template-columns:1.25fr 1fr;gap:28px">
+      <div>
+        <table class="tbl" style="font-size:22px">
+          <thead><tr><th>What a home gets for exports on its own</th><th>San Francisco</th><th>New York</th></tr></thead>
+          <tbody>
+            <tr><td>nothing (α = 0)</td><td><strong>$125</strong></td><td><strong>$306</strong></td></tr>
+            <tr><td>half the wholesale price (α = 0.5)</td><td><strong>$81</strong></td><td><strong>$200</strong></td></tr>
+            <tr><td>the full wholesale price (α = 1)</td><td><strong>$0</strong></td><td><strong>$0</strong></td></tr>
+          </tbody>
+        </table>
+        <p class="note-s" style="margin-top:10px">Value of joining the VPP, per home per year. Real 2026 day-ahead prices (Apr, Jun, Jul, Aug, Oct), 100 simulated homes with solar and a 10 kWh / 5 kW battery. Wholesale value, not bills. R and Python, built separately, give the same numbers on the same inputs.</p>
+      </div>
+      <div class="card risk">
+        <h3>The California caveat</h3>
+        <p style="margin:0">Here a home can only sell at wholesale. In California, net billing already pays homes <strong>more</strong> than wholesale for exports, so a real VPP has to earn on top of it, through program payments. That is our next step (backup).</p>
+      </div>
+    </div>
   </div>
-  <div class="po notes"><p><strong>Jhon · 0:35</strong> · status: <span class="amb">draft; needs Q10 + T7</span></p><p><strong>Message:</strong> How much of the VPP's value depends on what households can earn for exports on their own? (The one-sentence answer is written after T7.)</p><p><strong>Evidence:</strong> <code>report/real_prices_validation/export_credit_sensitivity.csv</code>; Jhon's draft slide 1 in <code>results_slides_draft.html</code></p></div>
+  <div class="po notes"><p><strong>Jhon · 0:45</strong> (35 s result + 10 s caveat) · 5-min cut: 0:35 · status: <span class="t">filled Dec 14</span>; say "R and Python agree" only after T7 passes</p><p><strong>Message:</strong> Pooling homes is worth $125 a year per home in SF and $306 in NYC when a home earns nothing for exports alone, and nothing when it earns the full price: the value is market access.</p><p><strong>Evidence:</strong> <code>vpp/results/R/*_py-profiles-1_a0*</code>, <code>_a0.5*</code>, <code>_a1*</code> (value.csv, mean of 5 months); <code>vpp/results/python/20261213T090325Z_*</code>; <code>vpp/VALIDATION.md</code> (T7); <code>vpp/PROPOSAL_v1.1.md</code> (caveat)</p></div>
 </section>
 <section class="slide" data-t="9">
   <div class="head"><h2>Result 2: does holding more reserve help?</h2><span class="n">Jhon · 0:30</span></div>
   <div class="body">
-<div class="todo">Filled after T7 and the negative-price decision (Q8)<br>20% vs 40% reserve: mean and worst day<br><span style="font-size:18px">from vpp/results/R/risk_sf_2026-04/ and risk_nyc_2026-07/ · fixed-schedule test, linear in the spike size</span></div>
+    <p class="big" style="max-width:40ch;margin:0 0 18px">More reserve <em class="r">costs money on average</em> and buys very little protection.</p>
+    <table class="tbl" style="font-size:22px;max-width:980px">
+      <thead><tr><th></th><th>20% reserve</th><th>40% reserve</th></tr></thead>
+      <tbody>
+        <tr><td>San Francisco, April: average daily cost</td><td>$9</td><td><strong>$13</strong></td></tr>
+        <tr><td>San Francisco, April: worst day's cost</td><td>$47</td><td>$46</td></tr>
+        <tr><td>New York, July: average daily net revenue</td><td>$94</td><td><strong>$81</strong></td></tr>
+        <tr><td>New York, July: worst day's net revenue</td><td>$31</td><td><strong>$27</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="note-s" style="margin-top:12px">Batteries planned on prices from one week earlier, then settled at the prices that actually happened. Whole fleet of 100 homes, same simulated homes as Result 1. R only: the Python model has no risk layer.</p>
   </div>
-  <div class="po notes"><p><strong>Jhon · 0:30</strong> · dropped in the 5-min cut · status: <span class="amb">draft; needs Q8 note</span></p><p><strong>Message:</strong> Does keeping a larger battery reserve buy protection on bad days, and at what average cost? (Answer written after T7.)</p><p><strong>Evidence:</strong> <code>vpp/results/R/risk_sf_2026-04/</code>, <code>risk_nyc_2026-07/</code>, <code>risk_reserve_comparison.png</code>; <code>vpp/RISK_RUN_PLAN.md</code></p></div>
+  <div class="po notes"><p><strong>Jhon · 0:30</strong> · dropped in the 5-min cut · status: <span class="t">filled Dec 14</span> (rerun on the shared households)</p><p><strong>Message:</strong> Going from 20% to 40% reserve raises average cost in both markets; it saves about $1 on San Francisco's worst day and makes New York's worst day worse.</p><p><strong>Evidence:</strong> <code>vpp/results/R/risk_py-profiles-1_sf_2026-04/summary.csv</code>, <code>vpp/results/R/risk_py-profiles-1_nyc_2026-07/summary.csv</code> (multiplier 1); exact values in <code>report/real_prices_validation/jhon_speaker_notes.md</code>; protocol <code>vpp/RISK_RUN_PLAN.md</code></p></div>
 </section>
 <section class="slide" data-t="10">
   <div class="head"><h2>Independent validation and limits</h2><span class="n">Ian · 1:20</span></div>
@@ -273,19 +300,19 @@ body.slides .head .n{font-size:16px}
   <div class="head"><h2>Where human judgment mattered</h2><span class="n">Jhon · 0:45</span></div>
   <div class="body">
     <div class="cols3" style="gap:14px"><div class="card risk" style="padding:10px 14px"><h3 style="font-size:18px">Wrong deadline</h3><p class="note-s" style="margin:0">Caught by checking the source.</p></div><div class="card risk" style="padding:10px 14px"><h3 style="font-size:18px">Wrong weekday</h3><p class="note-s" style="margin:0">Caught by ChatGPT.</p></div><div class="card risk" style="padding:10px 14px"><h3 style="font-size:18px">An unsupported fact</h3><p class="note-s" style="margin:0">Removed before sending.</p></div><div class="card risk" style="padding:10px 14px"><h3 style="font-size:18px">A wrong test formula (Dec 12)</h3><p class="note-s" style="margin:0">Caught by Codex on real prices; fixed in spec v1.0.1.</p></div><div class="card risk" style="padding:10px 14px"><h3 style="font-size:18px">"Random" run IDs that repeat (Dec 12)</h3><p class="note-s" style="margin:0">Caught by Claude Code in its own output; Codex missed it.</p></div><div class="card risk" style="padding:10px 14px"><h3 style="font-size:18px">Guessed times in the log (Dec 12)</h3><p class="note-s" style="margin:0">Caught by Claude Code on rereading; corrected to recorded times or blank.</p></div></div>
-    <p class="big" style="font-size:24px;margin-top:18px">The AI did most of the mechanical work; people caught the errors that would have changed the answer.</p>
+    <div class="card" style="margin-top:14px;padding:10px 16px;border-color:var(--teal);border-width:2px"><h3 style="font-size:19px">The biggest catch: exports are not worth zero (Dec 12&ndash;13)</h3><p class="note-s" style="margin:0">Our AI-drafted design assumed a home earns nothing for exports on its own. Ian knew California already pays through net billing; the tariffs confirmed it, and it changed how we state the headline.</p></div>
+    <p class="big" style="font-size:24px;margin-top:14px">The AI did most of the mechanical work; people caught the errors that would have changed the answer.</p>
   </div>
-  <div class="po notes"><p><strong>Jhon · 0:45</strong> · 5-min cut: 0:25 · status: <span class="t">ready (productivity chart dropped)</span></p><p><strong>Message:</strong> AI did most of the mechanical work; people caught the errors that would have changed the answer.</p><p><strong>Evidence:</strong> <code>report/index.html</code> (Mistakes caught); <code>report/process_log.csv</code> (rows marked as an AI mistake caught); chart to be built</p></div>
+  <div class="po notes"><p><strong>Jhon · 0:45</strong> · 5-min cut: 0:25 · status: <span class="t">ready; Ian's net-billing catch added Dec 14</span></p><p><strong>Message:</strong> AI did most of the mechanical work; people caught the errors that would have changed the answer.</p><p><strong>Evidence:</strong> <code>report/index.html</code> (Mistakes caught); <code>report/process_log.csv</code> (rows marked as an AI mistake caught; Ian's catch L83&ndash;L88)</p></div>
 </section>
 <section class="slide" data-t="12">
   <div class="head"><h2>The answer (Jhon closes)</h2><span class="n">Jhon · 0:40</span></div>
   <div class="body">
-    <p class="big" style="max-width:38ch">AI made producing <em class="t">and</em> checking the work cheaper. Deciding what the model means, and which version to trust, stayed human.</p>
-    <p class="note-s">(Draft wording; final sentence after the results.)</p>
+    <p class="big" style="max-width:40ch">AI made building <em class="t">and</em> checking the model cheap: two models, two agents, exact reruns, in four days. Knowing what the model leaves out, like California's export credit, and deciding what the numbers can claim stayed human.</p>
     <div class="card" style="max-width:760px;margin-top:22px"><h3>Everything is public</h3><p style="margin:0;font-size:22px"><strong>flushroyale.github.io/compsci-refusal-study</strong></p><p class="note-s" style="margin:4px 0 0">Code, data, tests, process log, decisions and the AI mistakes we caught. Shown fast, no live demo.</p></div>
     <p class="hero" style="font-size:44px;margin-top:26px">Thank you</p>
   </div>
-  <div class="po notes"><p><strong>Jhon · 0:40</strong> · 5-min cut: 0:25 · status: <span class="amb">draft</span></p><p><strong>Message:</strong> AI lowered the cost of producing and checking the work; deciding what the model means stayed human.</p><p><strong>Evidence:</strong> <code>jhon_speaker_notes.md</code> (close); public site address</p></div>
+  <div class="po notes"><p><strong>Jhon · 0:40</strong> · 5-min cut: 0:25 · status: <span class="t">final wording Dec 14</span></p><p><strong>Message:</strong> AI lowered the cost of building and checking the work; knowing what the model leaves out and what the numbers can claim stayed human.</p><p><strong>Evidence:</strong> <code>jhon_speaker_notes.md</code> (close); public site address</p></div>
 </section>
 <section class="slide backup" data-t="B1">
   <div class="head"><h2>B1 · Negative prices: buying power to burn it</h2><span class="n">backup</span></div>

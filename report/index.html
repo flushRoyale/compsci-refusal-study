@@ -117,7 +117,7 @@ body.paper .todo{min-height:160px;font-size:20px}
         <ul>
           <li><em class="t">Spec v1.0.1 frozen</em> (Dec 12); R model on real SF and NYC prices, built twice in parallel (Codex's build chosen).</li>
           <li><em class="t">Ian's Python model</em> (Dec 13), built from the spec without opening R: 48 tests, 62/62 checks in every run, clean rerun bit-identical (T10).</li>
-          <li>Ian's decisions and sources: negative prices kept as a measured limitation (at most 3% of value); 100 kW minimums (CAISO, NYISO) and the $500 sign-up sourced.</li>
+          <li>Ian's decisions and sources: negative prices kept as a measured limitation (about 3% of value); 100 kW minimums (CAISO, NYISO) and the $500 sign-up sourced.</li>
           <li><em class="t">Shared households</em> (Dec 14): R reads Ian's profiles; 30 R runs. Per household per year: SF $125 (&alpha; = 0), $81 (&alpha; = 0.5); NYC $306, $200; $0 at &alpha; = 1, the same as Python.</li>
           <li>Reserve test (slide 9) rerun on the shared households.</li>
           <li>Ian's v1.1 proposal (California net billing + a program modeled on PG&amp;E's ELRP) kept as backup (D25).</li>
@@ -290,7 +290,7 @@ body.paper .todo{min-height:160px;font-size:20px}
         <tr><td>D20</td><td>Deck structure: follow the Claude Code build; Codex skipped after two usage-limit stops</td><td>Jhon</td><td>Needed now; a smaller Codex setting would not be a fair comparison (<a href="decisions/2026-12-12_deck_structure.md">record</a>, <a href="deck_structure.html">structure</a>)</td></tr>
         <tr><td>D21</td><td>The talk: own slide page, 8 minutes, no live demo (website shown fast), the parallel build gets its own slide, Jhon closes</td><td>Jhon</td><td>Keep the paper separate; avoid the riskiest 90 seconds; the parallel build is strong evidence (<a href="../deck/">draft deck</a>)</td></tr>
         <tr><td>D22</td><td>Handoff: Jhon rehearses only; Ian leads the remaining work and decides Q8 (negative prices) and Q10 (α); the productivity chart and the extra stress tests are dropped</td><td>Jhon</td><td>Time: Jhon's Micro final and rehearsal; Ian holds the energy expertise (<a href="../vpp/IAN_ASSIGNMENT.md">handoff</a>)</td></tr>
-        <tr><td>D23</td><td>Negative prices (Q8): keep the LP and state same-hour cycling as a limitation, with its size measured</td><td>Ian</td><td>At most 3% of the VPP value; no time for a new constraint (<a href="../vpp/SPEC.md">spec change log</a>)</td></tr>
+        <tr><td>D23</td><td>Negative prices (Q8): keep the LP and state same-hour cycling as a limitation, with its size measured</td><td>Ian</td><td>About 3% of the VPP value at most (3.04%); no time for a new constraint (<a href="../vpp/SPEC.md">spec change log</a>)</td></tr>
         <tr><td>D24</td><td>R reads Ian's shared households (py-profiles-1); the slides use those numbers</td><td>Jhon</td><td>The spec never fixed the households, so T7 would have compared inputs, not models</td></tr>
         <tr><td>D25</td><td>Spec v1.1 (California net billing + a program modeled on ELRP) becomes one backup slide, not a rebuild</td><td>Jhon (Ian's recommendation)</td><td>It would roughly double both builds a day before the talk</td></tr>
         <tr><td>D26</td><td>Headline: grouping creates value through market access, for households that can only sell at wholesale; the California net-billing caveat is said out loud</td><td>Jhon</td><td>Ian showed that California already pays more than wholesale for exports</td></tr>
@@ -653,7 +653,7 @@ const LOG=[
  ["L89","2026-12-13","","Ian + Claude Code","Python model: hand derivations, tests first, then the LP engine","vpp/python/"],
  ["L90","2026-12-13","01:14","Ian + Claude Code","Shared household profiles; Python runs on real prices","vpp/data/synthetic/py-profiles-1/"],
  ["L91","2026-12-13","01:21","Ian + Claude Code","v1.1 source files saved with hashes","vpp/data/raw/"],
- ["L92","2026-12-13","01:47","Ian + Claude Code","Q8 decided (Ian): keep the LP; cycling measured at most 3% of value","vpp/python/q8_cycling.py"],
+ ["L92","2026-12-13","01:47","Ian + Claude Code","Q8 decided (Ian): keep the LP; cycling measured at about 3% of value","vpp/python/q8_cycling.py"],
  ["L93","2026-12-13","02:05","Ian + Claude Code","Battery sensitivity (Powerwall 3) and source check","vpp/results/python/"],
  ["L94","2026-12-14","10:41","Ian + Claude Code","T7 script, VALIDATION.md draft, Python clean rerun passed","vpp/VALIDATION.md"],
  ["L95","2026-12-14","11:55","Jhon + Claude Code","Jhon's decisions: shared households, v1.1 as backup, headline scoped to wholesale","reply to Ian (private)"],

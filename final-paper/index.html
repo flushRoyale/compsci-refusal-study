@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Refusal · ECON 630-02 final paper</title>
+<style>
+  :root { color-scheme: light; --cream: #f8f3e8; --ink: #292622; --teal: #105854; --red: #94342e; --line: #d8cebb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 1.1rem/1.62 Georgia, serif; }
+  main { max-width: 53rem; margin: auto; padding: 1.1rem clamp(.8rem, 4vw, 2rem) 3rem; }
+  header { background: var(--teal); color: white; padding: clamp(1rem, 5vw, 2.4rem); border-radius: .35rem; }
+  header p { margin: .5rem 0 0; }
+  h1, h2, h3 { line-height: 1.16; }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0; }
+  h2, h3 { color: var(--teal); }
+  h2 { margin: 2rem 0 .75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  h3 { margin: 1.5rem 0 .5rem; }
+  p { margin: .6rem 0 1rem; }
+  .draft { background: #f4e2db; border-left: .25rem solid var(--red); color: var(--red); padding: .65rem .8rem; margin-top: 1rem; font-weight: bold; }
+  .note { font-size: .93rem; color: #51473d; }
+  a { color: var(--teal); text-underline-offset: .14em; overflow-wrap: anywhere; }
+  abbr { text-decoration: none; }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 1rem 0 .45rem; font: .97rem/1.35 system-ui, sans-serif; }
+  caption { color: var(--teal); font-weight: bold; text-align: left; margin-bottom: .45rem; }
+  th, td { padding: .5rem .4rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; vertical-align: top; }
+  thead th { background: var(--teal); color: white; }
+  th:first-child { width: 46%; text-align: left; }
+  td { text-align: center; font-variant-numeric: tabular-nums; }
+  li { margin-bottom: .45rem; }
+  @media (max-width: 420px) {
+    body { font-size: 1rem; }
+    table { font-size: .84rem; }
+    th, td { padding: .45rem .25rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Beyond Refusal</h1>
+  <p>AI, human capital, and the economics of research production</p>
+  <p>Jhon Castro and Ian · ECON 630-02 · December 14, 2026</p>
+</header>
+<p class="draft">Draft, Dec 14. Results preliminary until the R vs Python test (T7) passes.</p>
+
+<section>
+<h2>Abstract</h2>
+<p>We use a study of virtual power plants to examine how AI changes the cost of producing reliable economic research. We built separate R and Python models with real electricity prices and simulated households, and kept a record of the decisions, mistakes and checks along the way. In the wholesale model, pooling batteries creates value by improving access to a selling price that households cannot get individually. Raising battery reserves makes average outcomes worse in the two stress runs and offers little protection on the worst observed day. A tariff check revealed that California households already have a valuable export option, narrowing the scope of our result. AI helped us change direction, build models and repeat checks. The case shows where domain knowledge and verification remained necessary. The formal cross-language cost test is pending.</p>
+</section>
+
+<section>
+<h2>The cost of producing a result we can defend</h2>
+<p>A researcher trying a new idea must decide whether it is worth the time to gather data, write code, check the answers and explain what they mean. AI can reduce the cost of some of those tasks. It can also make errors cheap to produce and easy to carry forward. A table with plausible numbers saves little if someone still has to reconstruct its inputs, discover that the benchmark was wrong, or replace the economic interpretation after reading a tariff.</p>
+<p>We treat research as production with several inputs. These include researcher time, domain knowledge, software, data and computing. They are complements when a researcher's knowledge makes an agent's output more valuable. For example, an agent can calculate an export premium quickly once someone defines the household's alternative. The alternative itself depends on market rules and contracts. We ask which parts of the project became easier to attempt and which decisions still required us to understand the economics and evidence.</p>
+<p>We use the project record as a case study. The step log records work, failed attempts and how errors were caught. A clock interval can show how quickly the team reached a milestone. It cannot isolate active human work, agent compute, prior preparation or the time the same team would have spent without the tools. [Active human hours and comparable no-AI productivity: unmeasured.] The record lets us describe where effort went and what kinds of checks changed the work. <a href="../report/index.html">Process report</a> · <a href="../report/process_log.csv">Step log</a></p>
+</section>
+
+<section>
+<h2>Part 1 · Beyond Refusal</h2>
+<p>The original project asked how model restrictions, technical skill and human help affect the chance of producing working software. We prepared a local setup, a draft protocol, hypotheses and a paper draft. The proposed comparison covered ChatGPT, Claude, regular Qwen and an abliterated Qwen checkpoint. The study design used safe, non-operational boundary questions to measure response behavior and benign software tasks with predefined tests to measure functional performance. A model can decline a request despite having the capability to answer it. A willing model can provide code that fails.</p>
+<p>Only the initial boundary pilot ran (<em>n</em> = 1 per pilot model, with settings still unfrozen). That observation helped motivate the distinction between willingness and capability. We cannot use it to estimate refusal rates, attribute differences to the checkpoint modification, or infer how much help a researcher would need on legitimate code. The draft used Becker's expected-payoff framework to organize a question about the cost of obtaining unauthorized help. The planned software tasks concerned the cost term. The pilot produced no estimates of gains, detection or penalties. <a href="../project/DESIGN.md">Original design</a> · <a href="../paper/index.html">Part 1 draft</a> · <a href="../report/index.html">Pilot status</a></p>
+</section>
+
+<section>
+<h2>The pivot · December 11</h2>
+<p>We kept the pilot as a short first part and used an applied energy study to explore the same question about human skill from a different angle. The process report puts 29 minutes between the handoff note and the start of a new ChatGPT interview. By that point the existing materials had been assembled into a brief for rethinking the project. The interval measures the start of redirection. Developing the virtual power plant specification, collecting prices, running models and checking results came later.</p>
+<p>The switch preserved the repository, public pages, local setup and rules about evidence. It also preserved the original question about the gap between generating a response and producing a usable result. We dropped the planned pilot and paused the folder reorganization. We gave up the chance to observe model and researcher differences under the draft protocol. That is part of the cost of changing direction, even though the short handoff interval made the switch feasible. ChatGPT helped rebuild context and explore options. Jhon decided what to keep and which applied problem the team could defend in the time available. <a href="../report/index.html">Pivot record and decisions</a></p>
+</section>
+
+<section>
+<h2>Part 2 · What can a virtual power plant earn?</h2>
+<p>A virtual power plant, or VPP, runs many small devices as a group. Here those devices are residential solar panels and batteries. An aggregator can sell electricity from the fleet when individual households lack access to the same wholesale selling price. We ask how much the opportunity is worth, how it changes with the household's own export credit and whether keeping more battery energy in reserve improves outcomes under forecast error.</p>
+<p>We use hourly day-ahead prices for San Francisco's CAISO price area and the NYISO New York City zone for April, June, July, August and October 2026. San Francisco is the primary case. New York provides a second price series with different conditions. Both models use the same simulated household inputs, <code>py-profiles-1</code>. The fleet has 100 households. Each baseline battery stores 10 kWh and can charge or discharge at up to 5 kW. The price histories are observed. The household demand, solar generation and resulting dispatch are simulated. <a href="../vpp/SPEC.md">Model specification</a> · <a href="../vpp/SOURCES_CHECK.md">Source checks</a></p>
+
+<table>
+<caption>Scenarios in the wholesale model</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">Equipment and control</th><th scope="col">Export price</th></tr></thead>
+<tbody>
+<tr><th scope="row">S1</th><td>Grid only, independent</td><td>No exports</td></tr>
+<tr><th scope="row">S2</th><td>Solar, independent</td><td>Household credit</td></tr>
+<tr><th scope="row">S3</th><td>Solar and battery, independent</td><td>Household credit</td></tr>
+<tr><th scope="row">S4</th><td>Solar and battery, pooled</td><td>Wholesale</td></tr>
+<tr><th scope="row">S4n</th><td>Solar and battery, pooled</td><td>Household credit</td></tr>
+</tbody>
+</table>
+
+<p>We choose hourly imports, exports, battery charge and discharge, and any solar to leave unused. A linear program (LP) finds the lowest cost plan under linear rules for energy balance, battery efficiency, power and storage limits, minimum reserves and ending battery charge. The benchmark uses the entire month's observed price path when choosing dispatch. It measures the value of an optimized schedule with hindsight. The reserve exercise uses a forecast instead.</p>
+<p>The model charges wholesale for imports. A household's own export rate is the smaller of wholesale and α times wholesale, where α represents the share of the wholesale price that the household can earn. Exports are prohibited at a nonpositive export rate. We compare α values of 0, 0.5 and 1, corresponding to no payment, half the price and the full price in positive-price hours. The group sells at wholesale once its installed power clears a modeled 100 kW minimum. The LP counts below-minimum positive export hours as a diagnostic and still credits sales in those hours. That simplification matters if the question is whether a real offer could clear.</p>
+<p>We define value created as independent battery cost minus pooled battery cost (S3 minus S4). The diagnostic S4n lets us divide it into coordination at a common export price (S3 minus S4n) and the incremental effect of wholesale access (S4n minus S4). We turn off peak charges and there is no shared feeder limit in the benchmark. At a common export price the fleet problem then splits into the same household problems. The parameter β specifies how much of the incremental value is paid to households. We report β = 0 for the aggregator payback illustration. The division of value does not change what the dispatch creates. <a href="../vpp/SPEC.md">Dispatch and value accounting</a></p>
+</section>
+
+<section>
+<h2>How we checked the work</h2>
+<p>Jhon led the research direction, the R implementation with agents and the process evidence. Ian built the Python implementation, checked market sources and reviewed the economics. We froze the math and recorded the correction as spec v1.0.1. The two teams built separately from the specification. The Python side was kept from the R code and results during development. Independence helps expose mistakes that one implementation alone can carry through every scenario. Matching data also matters. Ian found that the spec allowed different synthetic households, so Jhon switched R to the shared profiles before the comparison.</p>
+<p>The acceptance tests cover energy balance, operating limits and ending charge (T1–T3), then a hand-solvable battery trade, the zero-storage case and the separable fleet case (T4–T6). Economic curtailment and value accounting are checked under T11 and T12. The R run record and Python validation draft document feasibility and benchmark checks. The R reserve protocol uses lagged information for the no-look-ahead requirement (T8). The proposed tail-average risk check (T9) was left outside the reported exercise. For reproducibility (T10), Ian's December 14 clean Python rerun rebuilt prices from raw inputs and regenerated the archived numeric results exactly. The formal cross-language comparison tests scenario total cost against tolerances. [T7 result: pending.] <a href="../vpp/VALIDATION.md">Validation record</a> · <a href="../REAL_PRICES_REPORT.md">R price validation</a> · <a href="../vpp/RISK_RUN_PLAN.md">Reserve protocol</a></p>
+<p>We also ran a separate experiment in checking the work. On December 12, Codex and Claude Code each connected real prices to the existing R model from the same brief in separate worktrees. Their outputs matched to numerical precision. Each found a problem the other missed. Jhon chose the Codex build for its trace from raw prices through failing and passing tests to reproducible runs, then brought in Claude Code's run identifier fix, deliberate test breakage checks and findings. Claude Code later reproduced the earlier R export-credit and reserve outputs byte for byte. These exercises checked the R workflow and preserved useful failures. T7 addresses the distinct question of whether the separately written R and Python models meet the total-cost comparison criterion. <a href="../report/decisions/2026-12-12_real_prices_build.md">Build decision</a> · <a href="../report/process_log.csv">R rerun record</a></p>
+</section>
+
+<section>
+<h2>Preliminary results</h2>
+<h3>Market access creates the modeled value</h3>
+<table>
+<caption>Annualized wholesale value per household, R</caption>
+<thead><tr><th scope="col">Household export credit</th><th scope="col">San Francisco</th><th scope="col">New York City</th></tr></thead>
+<tbody>
+<tr><th scope="row">None (α = 0)</th><td data-num="r_sf_a0_mean" data-dp="0">$125</td><td data-num="r_nyc_a0_mean" data-dp="0">$306</td></tr>
+<tr><th scope="row">Half wholesale (α = 0.5)</th><td data-num="r_sf_a0.5_mean" data-dp="0">$81</td><td data-num="r_nyc_a0.5_mean" data-dp="0">$200</td></tr>
+<tr><th scope="row">Full wholesale (α = 1)</th><td data-num="r_sf_a1_mean" data-dp="0">$0</td><td data-num="r_nyc_a1_mean" data-dp="0">$0</td></tr>
+</tbody>
+</table>
+<p class="note">Equal-weight means of five monthly annualized figures. <a href="numbers.csv">Monthly R and Python values and calculation sources</a></p>
+<p>Granting households part of the wholesale export price reduces the gain from joining. Granting them the full price removes it to the precision shown. The coordination term is zero to cents throughout the baseline. This matches the separability built into the benchmark. The larger numbers under New York prices illustrate how the same modeled opportunity changes with a different price series. Real participation depends on each market's rules.</p>
+<p>Python produces the same headline table to the dollar on the shared inputs. The largest absolute difference across matched monthly annualized figures is below <span data-num="max_monthly_gap" data-limit="0.000002">$0.000002</span> per household per year. That check uses a difference between scenario costs. A discrepancy common to both scenarios could cancel in the difference, which is why the formal test uses the total costs themselves.</p>
+<p>An illustrative <span data-num="signup" data-dp="0">$500</span> sign-up payment takes about <span data-num="r_sf_a0_payback" data-dp="1">4.0</span> years to recover in San Francisco and <span data-num="r_nyc_a0_payback" data-dp="1">1.6</span> years in the New York price case, at α = 0 and β = 0. We divide the payment by the unrounded annualized mean. This is a simple recovery period for the aggregator before other expenses or recurring household payments. The Sunrun and Ava program supplies an example of the payment amount. The calculation applies to our modeled dispatch and revenue. <a href="../vpp/SOURCES_CHECK.md">Payment source</a></p>
+
+<h3>Additional reserve costs more on average</h3>
+<p>In the R stress exercise we schedule each day using the price from the same hour a week earlier, carry battery charge between days and settle the fixed schedule against observed prices. The opening week has no within-month forecast and is omitted. We compare the reference reserve (R1) with a higher reserve (R2). This comparison shows outcomes at a price multiplier of 1, meaning the historical prices receive no additional spike. The worst day is the highest cost or lowest revenue observed for each strategy, so those days may differ.</p>
+<table>
+<caption>Reserve comparison, USD per fleet per day</caption>
+<thead><tr><th scope="col">Outcome</th><th scope="col">R1 · <span data-num="risk_R1_reserve" data-dp="0">20%</span></th><th scope="col">R2 · <span data-num="risk_R2_reserve" data-dp="0">40%</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">SF April mean cost</th><td data-num="risk_sf_R1_mean" data-dp="2">$9.49</td><td data-num="risk_sf_R2_mean" data-dp="2">$13.17</td></tr>
+<tr><th scope="row">SF April worst cost</th><td data-num="risk_sf_R1_worst" data-dp="2">$47.33</td><td data-num="risk_sf_R2_worst" data-dp="2">$46.25</td></tr>
+<tr><th scope="row">NYC July mean net revenue</th><td data-num="risk_nyc_R1_mean" data-dp="2">$93.86</td><td data-num="risk_nyc_R2_mean" data-dp="2">$80.89</td></tr>
+<tr><th scope="row">NYC July worst net revenue</th><td data-num="risk_nyc_R1_worst" data-dp="2">$30.88</td><td data-num="risk_nyc_R2_worst" data-dp="2">$26.80</td></tr>
+</tbody>
+</table>
+<p>A higher reserve leaves less stored energy available to sell when it is valuable. In San Francisco, it raises average cost and trims the worst cost slightly. In New York, average revenue and the revenue on the worst day both fall. These outcomes value reserve only through scheduled wholesale energy trades. The setup leaves out outage protection and the option to change dispatch after a shock. For a fixed schedule, the cost response to scaling selected prices is linear, so this exercise cannot identify accelerating losses from that kind of price shock. <a href="../vpp/results/R/risk_py-profiles-1_sf_2026-04/summary.csv">SF reserve run</a> · <a href="../vpp/results/R/risk_py-profiles-1_nyc_2026-07/summary.csv">NYC reserve run</a></p>
+</section>
+
+<section>
+<h2>What the model leaves open</h2>
+<p>These dollar amounts measure wholesale value with simulated households. Household bills depend on what the utility charges for imports, what it credits for exports and what a program pays participants. Ian found that PG&amp;E's California net-billing credits averaged above the San Francisco wholesale price in the sample's solar and evening hours. The zero-credit case therefore misses a valuable household alternative in that setting. CAISO's tariff also bars receiving wholesale and retail compensation for the same services. The deferred v1.1 proposal models retail imports, hourly net-billing credits and separate payments for reducing net demand in grid events. It is next work under decision D25. <a href="../vpp/PROPOSAL_v1.1.md">California proposal</a> · <a href="../vpp/SOURCES_CHECK.md">Tariff checks</a></p>
+<p>NYISO requires at least 10 kW per device. The modeled 5 kW batteries would fail that condition even if the fleet clears the modeled aggregation threshold. New York serves as a price comparison. The larger-battery sensitivity has a separate limitation: it uses one power limit for both directions, whereas the cited Powerwall datasheet gives a lower charging limit. The reported benchmark also annualizes five selected months without observing a full year, so weather, demand, solar output and prices outside the sample could change the annual value substantially. <a href="../vpp/SOURCES_CHECK.md">Eligibility and battery sources</a></p>
+<p>Negative prices let the LP charge and discharge within the same hour and earn money by consuming electricity through battery losses. Under decision D23, Ian retained the LP and measured the artifact. Negative-price hours contributed no incremental value in the archived comparison. The estimated maximum shift from cycling is about <span data-num="cycling_max" data-dp="0">3%</span> of modeled value where value is positive. Some cycling schedules cannot be netted without changing the plan, so the bound is approximate there. The artifact can matter more for cost levels than for the difference between scenarios. <a href="../vpp/VALIDATION.md">Cycling caveat</a></p>
+<p>Capacity payments for being available when the grid needs power, known as resource adequacy, are outside the model. Private value is the gain to the participants under specific prices and payments. Social value would also account for what happens to other customers, network costs and reliability. A program payment shifts money between parties. Establishing an additional benefit to the system would require evidence of a change in system costs or service.</p>
+</section>
+
+<section>
+<h2>Where human judgment mattered</h2>
+<p>Codex found that a test benchmark written with Claude Code gave the wrong answer for solar without storage at negative prices. The old test inputs never included those prices. At a negative import price, curtailing solar can be profitable because the model is paid to import electricity. Jhon confirmed the result with a hand calculation and the benchmark was corrected. Claude Code spotted repeated run identifiers that could obscure which output came from which attempt. The record also retains clerical errors, including a mistaken deadline and estimated clock times entered as measured. Checking the course materials and recorded times corrected those claims.</p>
+<p>Ian's net-billing catch changed the economic question. A program competes against the household's existing opportunities, including export credits. A technically correct optimizer can give a precise answer to the wrong comparison. The tariff evidence led Jhon to scope the headline to the wholesale model and defer the retail redesign. The team needed both the ability to check where a number came from and the domain knowledge to know which contract belonged in the model. The same division of labor applied to stress testing, where Jhon approved what the forecast could see and what counted as settlement. <a href="../report/index.html">Mistakes and decisions</a></p>
+</section>
+
+<section>
+<h2>Conclusion</h2>
+<p>In this project, AI lowered the practical cost of trying a new direction, building a second workflow and repeating checks. The record shows those activities taking place and identifies errors that the checks caught. It leaves the size of any productivity gain unmeasured. The most consequential human inputs were setting a defensible comparison, recognizing a missing tariff, checking assumptions against hand examples and deciding how far the evidence could support a claim. The VPP case makes that division of labor concrete. A reproducible wholesale calculation can help narrow an economic question, while institutional knowledge determines whether its answer applies to the households and markets we care about.</p>
+</section>
+
+<section>
+<h2>Sources</h2>
+<ul>
+<li>Becker (1968), <em>Crime and Punishment: An Economic Approach</em>, as cited in the project report. <a href="../report/index.html">Project sources</a></li>
+<li>CAISO tariff and NYISO aggregation rules. <a href="https://www.caiso.com/documents/conformed-tariff-as-of-feb-27-2026.pdf#page=97">CAISO tariff</a> · <a href="https://www.nyiso.com/documents/20142/23494579/2024-DER-Fact-Sheet.pdf/914f93cc-8d62-6ad6-0329-1e39c22fa7db">NYISO fact sheet</a></li>
+<li>PG&amp;E Solar Billing Plan export rates and Sunrun/Ava Resilient Home program. <a href="https://www.pge.com/EECvalues">PG&amp;E rates</a> · <a href="https://www.sunrun.com/resilient-home">Sunrun program</a></li>
+<li>Electricity data, battery documentation and tariff checks already gathered for the study. <a href="../vpp/SOURCES_CHECK.md">Study source register</a></li>
+</ul>
+</section>
+</main>
+</body>
+</html>
