@@ -261,10 +261,10 @@ footer p{max-width:90ch}
  <div class="wrap split top">
   <div>
    <span class="tag">The caveat</span>
-   <h2>In California, homes already earn more than wholesale for their exports.</h2>
+   <h2>In California, homes are already paid for exports, usually above the wholesale price.</h2>
   </div>
   <div>
-   <p>Our model gives a home on its own nothing for exports, or a share of the wholesale price. Ian pointed out that California's net billing tariff already pays solar homes for exports, and in 2026 it pays more than the wholesale price, especially in the evening. California's grid operator also bars being paid twice for the same energy. So for a real Californian home, a VPP has to earn on top of net billing, through program payments for helping on stressed grid days.</p>
+   <p>Our model gives a home on its own nothing for exports, or a share of the wholesale price. Ian pointed out that California's net billing tariff already pays solar homes for exports. Its rates are the utility's forecast avoided costs, which add capacity, delivery and greenhouse-gas value to energy, so in our 2026 months PG&amp;E's export rate was above the day-ahead price in most hours, and several times higher in the evening. Most San Francisco homes buy power from CleanPowerSF, whose export rate we did not check. California's grid operator also bars being paid twice for the same energy. So for a real Californian home, a VPP has to earn on top of net billing, through program payments for helping on stressed grid days.</p>
    <div class="callout"><p style="margin:0">We wrote that version of the model (a "v1.1" with PG&amp;E's tariffs and a program like its emergency load reduction program) but kept it as next work: building and checking it twice would have taken the time we needed to check the main result.</p></div>
    <h3 style="margin:22px 0 4px;font:600 17px Inter,sans-serif">What else the model leaves out</h3>
    <ul class="list">
@@ -275,7 +275,7 @@ footer p{max-width:90ch}
     <li><b>Battery rules</b><span>New York wants at least 10 kW per device; our 5 kW batteries would not qualify there alone.</span></li>
     <li><b>Who pays</b><span>Export credits and program payments come from other customers, so part of a home's gain is a transfer, not new value.</span></li>
    </ul>
-   <p class="src">Source: <a href="../vpp/PROPOSAL_v1.1.md">Ian's proposal</a>; CAISO tariff §4.17.3(g); PG&amp;E net billing export rates and NYISO rules, in <a href="../vpp/SOURCES_CHECK.md">source notes</a>; the cycling bound in <a href="../vpp/SPEC.md">the spec change log</a>.</p>
+   <p class="src">Source: <a href="../vpp/PROPOSAL_v1.1.md">Ian's proposal</a>; CAISO tariff §4.17.3(g); PG&amp;E net billing export rates, the CPUC <a href="https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/energy-division/documents/demand-side-management/2026-acc-models/2026-acc-documentation-v1b.pdf">Avoided Cost Calculator documentation</a> and NYISO rules, in <a href="../vpp/SOURCES_CHECK.md">source notes</a>; the cycling bound in <a href="../vpp/SPEC.md">the spec change log</a>.</p>
   </div>
  </div>
 </section>
