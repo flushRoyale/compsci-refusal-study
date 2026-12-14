@@ -7,7 +7,7 @@ Built from `vpp/SPEC.md` v1.0.1 and `vpp/data/clean/` only. Under the independen
 Use the Anaconda Python (scipy ≥ 1.6 with HiGHS, pandas, pytest) and run from `vpp/python/`:
 
 ```sh
-/opt/anaconda3/bin/python3 -m pytest -q                       # 40 tests
+/opt/anaconda3/bin/python3 -m pytest -q                       # 48 tests
 /opt/anaconda3/bin/python3 run.py --synthetic --N 20           # labelled synthetic dry run (gitignored)
 /opt/anaconda3/bin/python3 run.py --market SF  --months 2026-04 2026-06 2026-07 2026-08 2026-10
 /opt/anaconda3/bin/python3 run.py --market NYC --months 2026-04 2026-06 2026-07 2026-08 2026-10
@@ -25,7 +25,9 @@ Outputs go to `vpp/results/python/<UTCstamp>_<market>_<month>/`: `summary.csv`, 
 | `vpp_py/checks.py` | Run-time checks T1, T2, T3 and T11 on every solution |
 | `vpp_py/accounting.py` | §5.4 value accounting and the §9 summary metrics |
 | `vpp_py/data.py` | Price loader and the synthetic profile generator (`PROFILES.md`) |
-| `tests/` | pytest: hand-checked T4, T5, T11, T12 (`HAND_DERIVATIONS.md`), properties T1–T3, T6, input rules, profiles |
+| `tests/` | pytest: hand-checked T4, T5, T11, T12 (`HAND_DERIVATIONS.md`), properties T1–T3, T6, input rules, profiles, the T7 script |
+| `t7_compare.py` | T7: compares R and Python `total_cost` per (scenario, α) at rel 1e-6 / abs $1e-4; other columns reported as info (`vpp/VALIDATION.md` §3) |
+| `t10_rerun.py` | T10: fresh clone, re-clean prices from raw, rerun everything, compare with the committed outputs (`vpp/VALIDATION.md` §4) |
 
 ## Interpretations where the spec leaves a choice (to confirm with Jhon before T7)
 

@@ -1,0 +1,86 @@
+[
+  {
+    "cmd": "git clone --quiet --no-local <repo> <workdir>/repo",
+    "cwd": "<workdir>",
+    "rc": 0,
+    "seconds": 5.2,
+    "tail": ""
+  },
+  {
+    "cmd": "git checkout --quiet a122295ceff413021a31d4a99f78b2dd6ef499da",
+    "cwd": "<workdir>/repo",
+    "rc": 0,
+    "seconds": 0.1,
+    "tail": ""
+  },
+  {
+    "cmd": "/opt/anaconda3/bin/python3 vpp/data/get_caiso.py clean 2026-04 2026-06 2026-07 2026-08 2026-10",
+    "cwd": "<workdir>/repo",
+    "rc": 0,
+    "seconds": 1.0,
+    "tail": "<workdir>/repo/vpp/data/clean/2026-04_SLAP_PGSF-APND.csv\n<workdir>/repo/vpp/data/clean/2026-06_SLAP_PGSF-APND.csv\n<workdir>/repo/vpp/data/clean/2026-07_SLAP_PGSF-APND.csv\n<workdir>/repo/vpp/data/clean/2026-08_SLAP_PGSF-APND.csv\n<workdir>/repo/vpp/data/clean/2026-10_SLAP_PGSF-APND.csv\n"
+  },
+  {
+    "cmd": "/opt/anaconda3/bin/python3 vpp/data/get_nyiso.py clean --zone N.Y.C. 2026-04 2026-06 2026-07 2026-08 2026-10",
+    "cwd": "<workdir>/repo",
+    "rc": 0,
+    "seconds": 1.5,
+    "tail": "<workdir>/repo/vpp/data/clean/2026-04_N.Y.C..csv\n<workdir>/repo/vpp/data/clean/2026-06_N.Y.C..csv\n<workdir>/repo/vpp/data/clean/2026-07_N.Y.C..csv\n<workdir>/repo/vpp/data/clean/2026-08_N.Y.C..csv\n<workdir>/repo/vpp/data/clean/2026-10_N.Y.C..csv\n"
+  },
+  {
+    "cmd": "/opt/anaconda3/bin/python3 -m pytest -q vpp/data/tests",
+    "cwd": "<workdir>/repo",
+    "rc": 0,
+    "seconds": 1.6,
+    "tail": ".........                                                                [100%]\n9 passed in 0.93s\n"
+  },
+  {
+    "cmd": "/opt/anaconda3/bin/python3 run.py --market SF --months 2026-04 2026-06 2026-07 2026-08 2026-10 --stamp 20261213T090325Z",
+    "cwd": "<workdir>/repo/vpp/python",
+    "rc": 0,
+    "seconds": 295.0,
+    "tail": "{\"run_id\": \"20261213T090325Z_SF_2026-04\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 58.94}\n{\"run_id\": \"20261213T090325Z_SF_2026-06\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 60.49}\n{\"run_id\": \"20261213T090325Z_SF_2026-07\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 53.45}\n{\"run_id\": \"20261213T090325Z_SF_2026-08\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 58.68}\n{\"run_id\": \"20261213T090325Z_SF_2026-10\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 61.17}\n"
+  },
+  {
+    "cmd": "/opt/anaconda3/bin/python3 run.py --market SF --months 2026-04 2026-06 2026-07 2026-08 2026-10 --E 13.5 --P 11.5 --tag pw3 --stamp 20261213T095505Z",
+    "cwd": "<workdir>/repo/vpp/python",
+    "rc": 0,
+    "seconds": 284.5,
+    "tail": "{\"run_id\": \"20261213T095505Z_SF_2026-04_pw3\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 52.92}\n{\"run_id\": \"20261213T095505Z_SF_2026-06_pw3\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 55.6}\n{\"run_id\": \"20261213T095505Z_SF_2026-07_pw3\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 57.21}\n{\"run_id\": \"20261213T095505Z_SF_2026-08_pw3\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 54.16}\n{\"run_id\": \"20261213T095505Z_SF_2026-10_pw3\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 62.61}\n"
+  },
+  {
+    "cmd": "/opt/anaconda3/bin/python3 run.py --market NYC --months 2026-04 2026-06 2026-07 2026-08 2026-10 --stamp 20261213T090325Z",
+    "cwd": "<workdir>/repo/vpp/python",
+    "rc": 0,
+    "seconds": 296.5,
+    "tail": "{\"run_id\": \"20261213T090325Z_NYC_2026-04\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 58.77}\n{\"run_id\": \"20261213T090325Z_NYC_2026-06\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 55.8}\n{\"run_id\": \"20261213T090325Z_NYC_2026-07\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 57.92}\n{\"run_id\": \"20261213T090325Z_NYC_2026-08\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 62.25}\n{\"run_id\": \"20261213T090325Z_NYC_2026-10\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 59.65}\n"
+  },
+  {
+    "cmd": "/opt/anaconda3/bin/python3 run.py --market NYC --months 2026-04 2026-06 2026-07 2026-08 2026-10 --E 13.5 --P 11.5 --tag pw3 --stamp 20261213T095505Z",
+    "cwd": "<workdir>/repo/vpp/python",
+    "rc": 0,
+    "seconds": 290.0,
+    "tail": "{\"run_id\": \"20261213T095505Z_NYC_2026-04_pw3\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 56.88}\n{\"run_id\": \"20261213T095505Z_NYC_2026-06_pw3\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 54.93}\n{\"run_id\": \"20261213T095505Z_NYC_2026-07_pw3\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 54.48}\n{\"run_id\": \"20261213T095505Z_NYC_2026-08_pw3\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 59.7}\n{\"run_id\": \"20261213T095505Z_NYC_2026-10_pw3\", \"tests_passed\": 62, \"tests_total\": 62, \"wall_time_s\": 61.67}\n"
+  },
+  {
+    "cmd": "/opt/anaconda3/bin/python3 q8_cycling.py --stamp 20261213T090325Z",
+    "cwd": "<workdir>/repo/vpp/python",
+    "rc": 0,
+    "seconds": 253.1,
+    "tail": "<workdir>/repo/vpp/results/python/20261213T090325Z_q8_cycling\n"
+  },
+  {
+    "cmd": "/opt/anaconda3/bin/python3 export_profiles.py",
+    "cwd": "<workdir>/repo/vpp/python",
+    "rc": 0,
+    "seconds": 10.1,
+    "tail": "<workdir>/repo/vpp/data/synthetic/py-profiles-1\n"
+  },
+  {
+    "cmd": "/opt/anaconda3/bin/python3 -m pytest -q",
+    "cwd": "<workdir>/repo/vpp/python",
+    "rc": 0,
+    "seconds": 2.5,
+    "tail": "........................................                                 [100%]\n40 passed in 1.81s\n"
+  }
+]

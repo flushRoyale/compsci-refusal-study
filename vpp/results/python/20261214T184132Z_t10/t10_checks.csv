@@ -1,0 +1,136 @@
+item,passed,detail
+clean/2026-04_N.Y.C..csv,True,byte-identical
+clean/2026-04_SLAP_PGSF-APND.csv,True,byte-identical
+clean/2026-06_N.Y.C..csv,True,byte-identical
+clean/2026-06_SLAP_PGSF-APND.csv,True,byte-identical
+clean/2026-07_N.Y.C..csv,True,byte-identical
+clean/2026-07_SLAP_PGSF-APND.csv,True,byte-identical
+clean/2026-08_N.Y.C..csv,True,byte-identical
+clean/2026-08_SLAP_PGSF-APND.csv,True,byte-identical
+clean/2026-10_N.Y.C..csv,True,byte-identical
+clean/2026-10_SLAP_PGSF-APND.csv,True,byte-identical
+pytest vpp/data/tests,True,9 passed in 0.93s
+pytest vpp/python,True,40 passed in 1.81s
+results/20261213T090325Z_NYC_2026-04/dispatch.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-04/summary.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-04/tests.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-04/value.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-04/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T090325Z_NYC_2026-06/dispatch.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-06/summary.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-06/tests.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-06/value.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-06/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T090325Z_NYC_2026-07/dispatch.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-07/summary.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-07/tests.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-07/value.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-07/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T090325Z_NYC_2026-08/dispatch.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-08/summary.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-08/tests.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-08/value.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-08/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T090325Z_NYC_2026-10/dispatch.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-10/summary.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-10/tests.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-10/value.csv,True,max abs diff 0
+results/20261213T090325Z_NYC_2026-10/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T090325Z_SF_2026-04/dispatch.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-04/summary.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-04/tests.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-04/value.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-04/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T090325Z_SF_2026-06/dispatch.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-06/summary.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-06/tests.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-06/value.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-06/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T090325Z_SF_2026-07/dispatch.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-07/summary.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-07/tests.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-07/value.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-07/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T090325Z_SF_2026-08/dispatch.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-08/summary.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-08/tests.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-08/value.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-08/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T090325Z_SF_2026-10/dispatch.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-10/summary.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-10/tests.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-10/value.csv,True,max abs diff 0
+results/20261213T090325Z_SF_2026-10/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T090325Z_q8_cycling/cycling_by_scenario.csv,True,max abs diff 0
+results/20261213T090325Z_q8_cycling/value_bounds.csv,True,max abs diff 0
+results/20261213T090325Z_q8_cycling/run.json,True,keys compared: 
+results/20261213T095505Z_NYC_2026-04_pw3/dispatch.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-04_pw3/summary.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-04_pw3/tests.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-04_pw3/value.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-04_pw3/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T095505Z_NYC_2026-06_pw3/dispatch.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-06_pw3/summary.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-06_pw3/tests.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-06_pw3/value.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-06_pw3/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T095505Z_NYC_2026-07_pw3/dispatch.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-07_pw3/summary.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-07_pw3/tests.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-07_pw3/value.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-07_pw3/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T095505Z_NYC_2026-08_pw3/dispatch.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-08_pw3/summary.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-08_pw3/tests.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-08_pw3/value.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-08_pw3/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T095505Z_NYC_2026-10_pw3/dispatch.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-10_pw3/summary.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-10_pw3/tests.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-10_pw3/value.csv,True,max abs diff 0
+results/20261213T095505Z_NYC_2026-10_pw3/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T095505Z_SF_2026-04_pw3/dispatch.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-04_pw3/summary.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-04_pw3/tests.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-04_pw3/value.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-04_pw3/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T095505Z_SF_2026-06_pw3/dispatch.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-06_pw3/summary.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-06_pw3/tests.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-06_pw3/value.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-06_pw3/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T095505Z_SF_2026-07_pw3/dispatch.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-07_pw3/summary.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-07_pw3/tests.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-07_pw3/value.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-07_pw3/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T095505Z_SF_2026-08_pw3/dispatch.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-08_pw3/summary.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-08_pw3/tests.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-08_pw3/value.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-08_pw3/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+results/20261213T095505Z_SF_2026-10_pw3/dispatch.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-10_pw3/summary.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-10_pw3/tests.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-10_pw3/value.csv,True,max abs diff 0
+results/20261213T095505Z_SF_2026-10_pw3/run.json,True,"keys compared: tests_passed, tests_total, simultaneous_household_hours, battery, profiles, hours, N, first_hour_utc, last_hour_utc"
+synthetic/py-profiles-1/NYC_2026-04.csv.gz,True,identical content
+synthetic/py-profiles-1/NYC_2026-04.json,True,identical content
+synthetic/py-profiles-1/NYC_2026-06.csv.gz,True,identical content
+synthetic/py-profiles-1/NYC_2026-06.json,True,identical content
+synthetic/py-profiles-1/NYC_2026-07.csv.gz,True,identical content
+synthetic/py-profiles-1/NYC_2026-07.json,True,identical content
+synthetic/py-profiles-1/NYC_2026-08.csv.gz,True,identical content
+synthetic/py-profiles-1/NYC_2026-08.json,True,identical content
+synthetic/py-profiles-1/NYC_2026-10.csv.gz,True,identical content
+synthetic/py-profiles-1/NYC_2026-10.json,True,identical content
+synthetic/py-profiles-1/SF_2026-04.csv.gz,True,identical content
+synthetic/py-profiles-1/SF_2026-04.json,True,identical content
+synthetic/py-profiles-1/SF_2026-06.csv.gz,True,identical content
+synthetic/py-profiles-1/SF_2026-06.json,True,identical content
+synthetic/py-profiles-1/SF_2026-07.csv.gz,True,identical content
+synthetic/py-profiles-1/SF_2026-07.json,True,identical content
+synthetic/py-profiles-1/SF_2026-08.csv.gz,True,identical content
+synthetic/py-profiles-1/SF_2026-08.json,True,identical content
+synthetic/py-profiles-1/SF_2026-10.csv.gz,True,identical content
+synthetic/py-profiles-1/SF_2026-10.json,True,identical content

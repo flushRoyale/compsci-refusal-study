@@ -1,0 +1,9 @@
+{
+  "date_utc": "2026-12-14T18:41:32Z",
+  "commit": "a122295ceff413021a31d4a99f78b2dd6ef499da",
+  "python": "3.14.6",
+  "checks": 135,
+  "failed": 0,
+  "passed": true,
+  "workdir": "scratch clone (not kept)"
+}
