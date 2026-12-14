@@ -1,29 +1,49 @@
 # Jhon’s speaking segment
 
-**About 75–90 seconds.** Use with the [two results slides](results_slides_draft.html). The figures come from the R rehearsal runs. The independent Python comparison and the one-mode battery sensitivity are pending.
+**About 90 seconds.** Updated Dec 14 after the decisions in process log L95. Slide 8 now uses the shared households (`py-profiles-1`) that both the R and the Python model read, so the numbers below are the ones T7 checks. The unit is now **dollars per household per year** (mean of the five 2026 months, scaled to a year), not dollars per month for the whole fleet. The line marked [after T7] is said only if T7 passes.
 
-## Slide 1. What creates the value? (about 35 seconds)
+## Slide 8. What creates the value? (about 35 seconds)
 
-> We held battery and solar capacity fixed. Pooling helped because the VPP received a better export price. Take San Francisco in April. For the 100-household fleet, the modeled gain is about $785 when households receive no export credit. It falls to $542 when they get half the wholesale price. When they get the same export price as the VPP, the advantage disappears. These are monthly wholesale values for simulated households.
+> We kept the batteries and the solar the same, and changed only one thing: who sells the exports. Pooled together, a hundred homes can sell into the wholesale market. On its own, a home can't. If a home gets nothing for its exports on its own, the VPP is worth about $125 a year per home in San Francisco and about $306 in New York. If it gets half the wholesale price, that drops to $81 and $200. If it gets the full price, the value is zero. So in our model the value comes from market access, not from coordinating the batteries.
+>
+> [after T7] Two models, one in R and one in Python, built separately from the same spec, give the same numbers.
 
-[Export-credit sensitivity and run IDs](export_credit_sensitivity.csv)
+Backup numbers if asked: a $500 sign-up bonus pays back in about 4 years in San Francisco and about 1.6 years in New York (no export credit for the home on its own). July is the best month in New York ($613 a year); August is the best in San Francisco ($202).
 
-## Slide 2. Does holding more in reserve help? (about 30 seconds)
+Evidence: `vpp/results/R/*_py-profiles-1_a*` (30 runs, process log L96); `vpp/results/python/20261213T090325Z_*`; `vpp/VALIDATION.md` (T7).
+
+## Slide 8, one more sentence: the California caveat (about 10 seconds)
+
+> One honest caveat. This is a home that can only sell at wholesale. In California, a home with solar already gets paid for its exports through net billing, often more than the wholesale price. There, a VPP has to earn on top of that, through program payments. That is our next step.
+
+Evidence: `vpp/PROPOSAL_v1.1.md` (Ian); CAISO tariff §4.17.3(g) (no double payment); backup slide.
+
+## Slide 9. Does holding more in reserve help? (about 30 seconds)
 
 > We scheduled the batteries using prices from one week earlier, then settled that schedule at the prices that actually occurred. Raising the reserve from 20 to 40 percent increased average daily cost in both months. It did help on the worst day in San Francisco, where cost went from about $46 to $43. In New York, even the worst day's net revenue fell. The reserve trade-off differed by market.
 
+Note: this test was run on R's own simulated households (seed 42), not the shared ones, and only R has the risk layer. If asked: "That test is R only. It isn't part of the cross-check."
+
 [San Francisco run](../../vpp/results/R/risk_sf_2026-04/summary.csv) · [New York run](../../vpp/results/R/risk_nyc_2026-07/summary.csv)
+
+## Slide 11. Where human judgment mattered: add one line (about 10 seconds)
+
+> The biggest catch came from domain knowledge. Our AI-drafted design assumed a home earns nothing for its exports on its own. Ian knew that California already pays for exports through net billing, and the tariff documents confirmed it. That changed how we state our headline.
+
+Evidence: process log L83–L88 (Ian); `vpp/PROPOSAL_v1.1.md`.
 
 ## Close. Where did human judgment matter? (about 15 seconds)
 
-> A check exposed a flaw in our benchmark. At negative prices, the model can earn money by curtailing solar and importing more electricity. We corrected the benchmark and kept that assumption visible. The tools helped us run and check the model. We still had to decide what the model represented and what the results could support.
+> A check exposed a flaw in our benchmark. At negative prices, the model can earn money by curtailing solar and importing more electricity. We corrected the benchmark and kept that assumption visible. The tools helped us build and check the model. We still had to decide what the model represented and what the results could support.
 
 [Frozen spec change log](../../vpp/SPEC.md#change-log)
 
 ## If asked
 
-- **Why does the advantage disappear?** With a zero peak charge, no shared feeder constraint, and the same export prices, the fleet objective separates into the same household problems. S4n checks the separability when export prices match S3.
-- **Can the fleet earn the estimate under actual market rules?** The model checks fleet capacity and credits exports below its modeled 100 kW threshold. It also allows simultaneous charging and discharging, which can earn modeled import revenue during negative-price hours. Both assumptions matter for interpreting the dollar figures.
-- **Does the spike chart show fragility?** The schedule and the set of stressed hours stay fixed, so settlement changes linearly with the multiplier. The chart measures which schedule is more exposed to the selected hours.
-- **Are these household bill savings?** We score flows at wholesale prices with synthetic demand and solar. Household compensation and actual retail tariffs require separate accounting.
-- **What has been independently validated?** Keep the two R price-loader builds separate from the planned R-versus-Python model check. The rehearsal results come from the R model.
+- **Why does the advantage disappear at the full price?** With no peak charge, no shared feeder limit and the same export price, the fleet's problem splits into the same problems each household solves alone. S4n checks that split.
+- **Why not model net billing?** We wrote the design for it (Ian's v1.1: PG&E retail rates, the hourly net billing credit, and a program like PG&E's ELRP at $2/kWh during grid events). It would roughly double both builds, so it is the next step, not part of today's result.
+- **Can the fleet earn this under real market rules?** CAISO needs at least 100 kW, which 100 homes × 5 kW meets. NYISO also needs at least 10 kW per device, so our 5 kW batteries couldn't join there; an 11.5 kW Powerwall 3 could. The model still credits exports in hours below the 100 kW bid and counts those hours separately.
+- **Negative prices?** In those hours the model can charge and discharge at the same time. Ian measured it: at most 3% of the VPP value, and those hours add nothing to the value gap.
+- **Are these household bill savings?** No. They are wholesale values with simulated demand and solar. Bills and payments to households need separate accounting.
+- **What did the model leave out?** Capacity (resource adequacy) payments, September and the winter months, and the Powerwall's lower charging limit.
+- **Isn't part of this a transfer?** Yes. Export credits and program payments are paid by other ratepayers, so part of what a home gains is a transfer, not new value.
