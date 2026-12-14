@@ -1,6 +1,6 @@
 # Proposal: how much value does market access create, under two kinds of VPP program?
 
-**From Ian, Dec 14, 2026. An idea to discuss with Jhon. Not frozen.** `SPEC.md` v1.0.1 stays in force, and nothing here changes the Tuesday talk unless we both agree. This proposal reuses parts of `PROPOSAL_v1.1.md` (the ELRP A.4 program terms, the CAISO event calendar and the $500 sign-up source) and reorganizes them around one question.
+**From Ian, Dec 14, 2026. Discussed with Jhon on Dec 14: decisions below. Program A agreed; Program B after the talk.** `SPEC.md` v1.0.1 stays in force, and nothing here changes the Tuesday talk unless we both agree. This proposal reuses parts of `PROPOSAL_v1.1.md` (the ELRP A.4 program terms, the CAISO event calendar and the $500 sign-up source) and reorganizes them around one question.
 
 ## The idea in one paragraph
 
@@ -113,3 +113,36 @@ Both are reported for SF. NYC has Program A only, because the event program is P
 2. If agreed, Ian computes the Program A outputs from the existing Python runs: break-even U\*, split and payback by market, month and α. After T7, the same comes from R.
 3. Program B: build S5 per `PROPOSAL_v1.1.md` with the agreed baseline, then validate on both sides (T14–T16, T7). After the talk unless time allows.
 4. Record the decision in the SPEC change log.
+
+## Decisions (Dec 14, Jhon's reply)
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | Baseline | v1.0.1 (α × wholesale) for Program A. Net billing waits for Program B after the talk |
+| 2 | Combined A + B | Next work, not before Tuesday |
+| 3 | Timing | A tonight, B after the talk. Main talk stays on v1.0.1; A is a backup slide and a story-page section |
+| 4 | Headline | "In our energy-only setting, coordinating batteries creates no value on its own; access to markets a single household cannot reach creates all of it." Jhon reports R matches Python to the dollar; the formal T7 is pending |
+| 5 | Discounting | Plain 10-year sum as the base case; 3% and 7% as a sensitivity, labelled as our assumptions |
+
+Both sides compute Program A independently (Jhon from R, Ian from Python) as a second cross-check.
+
+## Program A results (Python, base battery 10 kWh / 5 kW, U = $500, 10 years)
+
+`vpp/python/program_a.py` → `vpp/results/python/20261214T224736Z_program_A/`. M = mean of the five annualized months. Payment at the start, M at the end of each year. Python only until compared with Jhon's R numbers.
+
+| Market | α | M, $/hh-yr (month range) | Break-even U\*: plain / 3% / 7% | Household share of U\* at $500 (plain) | Payback, years (plain / 7%) | Aggregator PV margin if every year were the worst month (plain / 7%) |
+|---|---|---|---|---|---|---|
+| SF | 0 | 125 (79–202) | 1,254 / 1,070 / 881 | 40% | 4.0 / 4.8 | +287 / +53 |
+| SF | 0.5 | 81 (57–128) | 810 / 691 / 569 | 62% | 6.2 / 8.4 | +67 / −102 |
+| NYC | 0 | 306 (113–613) | 3,064 / 2,613 / 2,152 | 16% | 1.6 / 1.8 | +626 / +291 |
+| NYC | 0.5 | 200 (99–375) | 2,000 / 1,706 / 1,405 | 25% | 2.5 / 2.8 | +495 / +199 |
+| both | 1 | 0 | 0 | – | never | −500 |
+
+With the Powerwall 3 (13.5 kWh / 11.5 kW), break-even at α = 0 (plain) rises to $1,531 in SF and $3,612 in NYC.
+
+**Reading.**
+- $500 is below break-even in every case except α = 1.
+- At α = 0 the aggregator still covers $500 even if every year looked like the worst month in our sample (SF +$53 at 7%).
+- At α = 0.5 in SF, a $500 payment loses money under that worst case once discounted.
+- At α = 1 the households alone already get the wholesale price, access adds nothing, and any upfront payment is a loss.
+- The month swing overstates year-to-year risk: seasons are predictable, and our sample is one year.
