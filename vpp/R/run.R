@@ -13,7 +13,7 @@ for (f in sources) source(f)
 args <- commandArgs(trailingOnly = TRUE)
 synthetic <- "--synthetic" %in% args
 options_with_values <- paste0("--", c("market", "month", "households", "hours", "seed",
-  "lambda", "alpha", "beta", "b-min", "signup", "e", "p", "eta-c", "eta-d", "reserve", "e0"))
+  "lambda", "alpha", "beta", "b-min", "signup", "e", "p", "eta-c", "eta-d", "reserve", "e0", "profiles"))
 args <- args[args != "--synthetic"]
 if (length(args) %% 2 != 0) stop("each option requires a value")
 flags <- args[seq_along(args) %% 2 == 1]
@@ -48,6 +48,14 @@ if (synthetic) {
 n <- integer_option("--households", 100, positive = TRUE)
 synthetic_hours <- integer_option("--hours", 168, positive = TRUE)
 seed <- integer_option("--seed", 42)
+# Shared household profiles (T7, decision Dec 14): a folder name in vpp/data/synthetic/.
+profiles <- opt("--profiles", NULL)
+if (!is.null(profiles)) {
+  if (synthetic) stop("--profiles applies only to real-price runs")
+  if (!grepl("^[A-Za-z0-9._-]+$", profiles)) stop("--profiles must be a folder name in vpp/data/synthetic/")
+  profiles_dir <- file.path("..", "data", "synthetic", profiles)
+  if (!dir.exists(profiles_dir)) stop("no profile folder ", profiles_dir)
+}
 lambda <- number("--lambda", 0)
 alpha <- number("--alpha", 0)
 beta <- number("--beta", 0)
@@ -83,7 +91,7 @@ run_one <- function(market = NULL, month = NULL) {
     prices <- load_prices(market, month)
     hours <- nrow(prices)
     p <- prices$price_usd_per_kwh
-    syn <- list(demand = synthetic_demand(n, hours, seed, local_hour = prices$local_hour),
+    syn <- if (!is.null(profiles)) load_profiles(profiles_dir, market, month, prices$timestamp, n) else list(demand = synthetic_demand(n, hours, seed, local_hour = prices$local_hour),
                 solar = synthetic_solar(n, hours, seed, local_hour = prices$local_hour,
                                         local_date = prices$local_date), label = real_price_label)
     site <- price_markets[[market]]
@@ -91,8 +99,12 @@ run_one <- function(market = NULL, month = NULL) {
       price_file = file.path("vpp/data/clean", attr(prices, "filename")),
       price_sha256 = attr(prices, "sha256"), negative_price_hours = sum(p < 0),
       min_price_usd_per_kwh = min(p), max_price_usd_per_kwh = max(p),
-      code_sha256 = code_sha256, highs_package_version = as.character(packageVersion("highs")))
+      code_sha256 = code_sha256, highs_package_version = as.character(packageVersion("highs")),
+      profiles = if (is.null(profiles)) NA else profiles,
+      profile_file = if (is.null(profiles)) NA else file.path("vpp/data/synthetic", profiles, syn$file),
+      profile_sha256 = if (is.null(profiles)) NA else syn$sha256)
     suffix <- paste(market, month, sep = "_")
+    if (!is.null(profiles)) suffix <- paste0(profiles, "_a", alpha, "_", suffix)
   }
 
   if (synthetic) t0 <- Sys.time()  # retain the original solver-only dry-run timing
@@ -162,7 +174,8 @@ run_one <- function(market = NULL, month = NULL) {
   write.csv(tests, file.path(out_dir, "tests.csv"), row.names = FALSE)
   wall <- if (synthetic) solver_wall else as.numeric(difftime(Sys.time(), t0, units = "secs"))
   write_json(c(list(
-    run_id = run_id, data = syn$label, households = n, hours = hours, seed = seed,
+    run_id = run_id, data = syn$label, households = n, hours = hours,
+    seed = if (is.null(profiles)) seed else NA,
     lambda = lambda, alpha = alpha, beta = beta, b_min_kW = b_min, signup = signup,
     battery = battery, solver = "HiGHS via R package highs",
     solver_version = if (synthetic) as.character(packageVersion("highs")) else highs_version,

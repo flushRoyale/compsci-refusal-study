@@ -38,6 +38,7 @@ The runner reads the local April, June, July, August and October 2026 CSVs in `v
 | Option | Default | Meaning |
 |---|---:|---|
 | `--households`, `--seed` | 100, 42 | Households and profile seed |
+| `--profiles` | none | Folder in `vpp/data/synthetic/` with shared demand and solar files (`SF_<month>.csv.gz`, `NYC_<month>.csv.gz`). Replaces the R generator and `--seed`; used for T7 (decision Dec 14: `py-profiles-1`). Folder name gets `<profiles>_a<alpha>_` before the market-month |
 | `--e`, `--p` | 10, 5 | Battery capacity (kWh) and power (kW) per household |
 | `--eta-c`, `--eta-d` | 0.95, 0.95 | Charge and discharge efficiencies |
 | `--reserve`, `--e0` | 0.2, half of E | Reserve fraction and initial energy (kWh) |

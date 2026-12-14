@@ -1,0 +1,2 @@
+"N","hours","alpha","beta","signup","coordination_value","market_access_value","total_value","value_per_household_year","household_payment_year","aggregator_margin_year","signup_payback_years","data"
+100,720,1,0,500,2.27373675443232e-13,0,2.27373675443232e-13,2.76637971789266e-14,0,2.76637971789266e-14,18074163744263012,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), shared synthetic demand and solar (py-profiles-1)"
