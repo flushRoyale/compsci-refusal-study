@@ -242,7 +242,7 @@ footer p{max-width:90ch}
    <span class="tag">The next question: who gets the value?</span>
    <h2>A $500 sign-up bonus hands homes 40% of the value in San Francisco and 16% in New York.</h2>
    <p>Real VPPs pay homes in two ways. In the first, the aggregator pays a home once, here $500 like one real program, then sells the fleet's power for ten years and keeps the rest. The home gets a sure payment; the aggregator takes the price risk. Ten years of value is the most an aggregator could pay and still break even.</p>
-   <p>Even if every month were as weak as the weakest we saw, ten years would still cover the $500: <span id="worstTxt">$787 in San Francisco and $1,126 in New York</span>.</p>
+   <p>Even if every month were as weak as the weakest we saw, ten years would still cover the $500 when homes earn nothing for exports on their own: <span id="worstTxt">$787 in San Francisco and $1,126 in New York</span>, and still more than $500 at a 7% discount rate. If homes could already sell at half the wholesale price, discounting erases that cushion in San Francisco.</p>
    <div class="figs">
     <div class="fig s"><b>4.0 years</b><span>for the aggregator to earn back the $500 in San Francisco</span></div>
     <div class="fig g"><b>1.6 years</b><span>in New York, where evening prices spike more</span></div>
@@ -252,7 +252,7 @@ footer p{max-width:90ch}
    <div class="bars" id="cSplit"></div>
    <div class="key"><span><i style="background:var(--ink)"></i>$500 to the home</span><span><i style="background:var(--sun)"></i>San Francisco aggregator</span><span><i style="background:var(--grid)"></i>New York aggregator</span></div>
    <div class="callout"><p style="margin:0"><b>The second way, next:</b> pay homes only when the grid is in trouble, like PG&amp;E's emergency program at $2 per kWh during 3-hour evening events. That needs a new scenario in both models, so we build it after the talk.</p></div>
-   <p class="src">Ten-year value per home with no discounting; at 3% a year it is <span id="discTxt">$1,070 in San Francisco and $2,613 in New York</span>. The $500 is the sign-up gift of one real program (Sunrun / Ava Resilient Home), used as an example. Source: <a href="../vpp/analysis/program_a/">Program A analysis</a> (R side; Ian computes the same from Python), <a href="../vpp/PROPOSAL_market_access.md">Ian's proposal</a>.</p>
+   <p class="src">Ten-year value per home with no discounting; at 3% a year it is <span id="discTxt">$1,070 in San Francisco and $2,613 in New York</span>. The $500 is the sign-up gift of one real program (Sunrun / Ava Resilient Home), used as an example. Source: <a href="../vpp/results/python/20261214T230158Z_program_A/">Ian's Program A analysis</a> (Python), checked against an <a href="../vpp/analysis/program_a/">independent R-side computation</a>, and every row matches (<a href="../vpp/VALIDATION.md">validation report</a>). <a href="../vpp/PROPOSAL_market_access.md">Ian's proposal</a>.</p>
   </div>
  </div>
 </section>
