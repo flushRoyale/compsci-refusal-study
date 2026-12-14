@@ -14,7 +14,7 @@ ECON 630-02 (LLM Foundations and Economic Applications) final project by Jhon Ca
 
 - Spec frozen at v1.0.1 ([`vpp/SPEC.md`](vpp/SPEC.md)). Two models built separately from it: R (Jhon, [`vpp/R/`](vpp/R/)) and Python (Ian, [`vpp/python/`](vpp/python/)).
 - Both read the same simulated households ([`vpp/data/synthetic/py-profiles-1/`](vpp/data/synthetic/py-profiles-1/)) and the same real prices.
-- **Preliminary result (until the R vs Python test T7 passes).** Value per household per year of joining a VPP:
+- **Result (the R vs Python test T7 passed on Dec 14: 110/110 total costs agree; `vpp/VALIDATION.md` §3).** Value per household per year of joining a VPP:
 
   | Export credit a household gets on its own | San Francisco | New York |
   |---|---:|---:|

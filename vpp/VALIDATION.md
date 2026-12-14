@@ -92,6 +92,8 @@ Comparison in `vpp/results/t7/20261214_program_A_crosscheck.csv`: 18 rows, SF an
 - **Value M, break-even upfront payment U\*, household share at $500 and aggregator margin** agree to within 4.2e-9 relative.
 - **Payback is reported differently.** R gives simple payback plus discounted payback in whole year-ends. Python gives discounted payback in fractional years. Rounding Python's up gives R's whole-year figure in all 12 positive cases. Labelling only: say which one a slide shows.
 
+**Second, independent run (Jhon + Claude Code, Dec 14, 14:57).** Run at the same time as the one above, without seeing it: the unchanged Dec 14 morning version of `t7_compare.py`, with R's three α folders merged first by a separate adapter (`vpp/analysis/t7_combine_r.py`). Result identical: 110 of 110 `total_cost` rows pass, largest difference $1.09e-05. Output: `vpp/results/t7/2026-12-14/`.
+
 ## 4. T10: clean rerun (Python side)
 
 `vpp/python/t10_rerun.py --workdir <empty dir>` clones the given commit. It then:

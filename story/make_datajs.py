@@ -52,7 +52,7 @@ story = {
     "build": [
         ["2", "builds of the model, in R and in Python, from one written spec", ""],
         ["< 0.001¢" if h["max_monthly_gap"] < 1e-5 else f"${h['max_monthly_gap']:.5f}", "largest gap between them, per home per year", "bl"],
-        ["Pending", "the formal test on total cost (T7), run before the talk", "r"],
+        ["110 / 110", "total costs that agree in the formal test (T7), Dec 14", "r"],
     ],
     "log": [
         [str(len(rows)), "steps in the process logs", ""],

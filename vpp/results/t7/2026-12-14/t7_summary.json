@@ -1,0 +1,10 @@
+{
+  "pairs": 10,
+  "t7_rows": 110,
+  "t7_failed": 0,
+  "info_rows_differing": 2,
+  "unpaired_python_runs": [],
+  "rel_tol": 1e-06,
+  "abs_tol": 0.0001,
+  "passed": true
+}

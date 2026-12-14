@@ -6,7 +6,7 @@
 
 > We kept the batteries and the solar the same, and changed only one thing: who sells the exports. Pooled together, a hundred homes can sell into the wholesale market. On its own, a home can't. If a home gets nothing for its exports on its own, the VPP is worth about $125 a year per home in San Francisco and about $306 in New York. If it gets half the wholesale price, that drops to $81 and $200. If it gets the full price, the value is zero. So in our model the value comes from market access, not from coordinating the batteries.
 >
-> [after T7] Two models, one in R and one in Python, built separately from the same spec, give the same numbers.
+> Two models, one in R and one in Python, built separately from the same spec, give the same numbers. (T7 passed Dec 14: 110 of 110.)
 
 Backup numbers if asked: a $500 sign-up bonus pays back in about 4 years in San Francisco and about 1.6 years in New York (no export credit for the home on its own). July is the best month in New York ($613 a year); August is the best in San Francisco ($202).
 
