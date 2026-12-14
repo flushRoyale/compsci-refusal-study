@@ -128,7 +128,7 @@ Both sides compute Program A independently (Jhon from R, Ian from Python) as a s
 
 ## Program A results (Python, base battery 10 kWh / 5 kW, U = $500, 10 years)
 
-`vpp/python/program_a.py` → `vpp/results/python/20261214T224736Z_program_A/`. M = mean of the five annualized months. Payment at the start, M at the end of each year. Python only until compared with Jhon's R numbers.
+`vpp/python/program_a.py` → `vpp/results/python/20261214T230158Z_program_A/` (same numbers as the first run, `20261214T224736Z_program_A`, plus the R-side measures). M = mean of the five annualized months. Payment at the start, M at the end of each year. Payback here is discounted and fractional. Checked against the R-side analysis on R's definitions: all 144 grid rows and 48 risk values match (`vpp/VALIDATION.md` §3).
 
 | Market | α | M, $/hh-yr (month range) | Break-even U\*: plain / 3% / 7% | Household share of U\* at $500 (plain) | Payback, years (plain / 7%) | Aggregator PV margin if every year were the worst month (plain / 7%) |
 |---|---|---|---|---|---|---|

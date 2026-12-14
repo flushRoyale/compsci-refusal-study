@@ -1,0 +1,29 @@
+{
+  "script": "vpp/python/program_a.py",
+  "source_runs": {
+    "base 10 kWh / 5 kW": "20261213T090325Z_<market>_<month>",
+    "Powerwall 3 13.5 kWh / 11.5 kW": "20261213T095505Z_<market>_<month>_pw3"
+  },
+  "U": 500.0,
+  "upfront_grid": [
+    0,
+    250,
+    500,
+    750,
+    1000,
+    1500,
+    2000,
+    3000
+  ],
+  "years": 10,
+  "discount_rates": [
+    0.0,
+    0.03,
+    0.07
+  ],
+  "zero_tol": 1e-06,
+  "git_commit": "fcbdc0a05ecdce5b8ee5d04ee3d7f76446a19a84",
+  "conventions": "U paid at t=0; M at the end of years 1..10; annual M = mean of 5 annualized months; discount rates 3% and 7% are our assumptions (decided Dec 14), not sourced. Primary: fractional discounted payback, sample SD, discounted worst case. R-compatible columns and program_a_grid*.csv follow vpp/analysis/program_a/REPORT.md",
+  "supersedes": "20261214T224736Z_program_A (same numbers; added R-compatible measures and the U grid)",
+  "notes": "Python only; demand and solar synthetic (py-profiles-1); prices real 2026 day-ahead"
+}

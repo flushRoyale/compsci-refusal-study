@@ -82,17 +82,36 @@ Tolerance rule wherever two numbers are compared (SPEC §8): |a − b| ≤ max(a
 - **No. 4:** `below_min_bid_hours` is identical in every S4 and S4n row.
 - **No. 6:** R's `value.csv` holds β = 0 only, one α per folder; Python's holds the full α × β grid. The rows R has match.
 
-### Program A cross-check (second cross-check)
+**Second, independent run (Jhon + Claude Code, Dec 14, 14:57).** Run at the same time as the run above, without seeing it: the unchanged Dec 14 morning version of `t7_compare.py`, with R's three α folders merged first by a separate adapter (`vpp/analysis/t7_combine_r.py`). Result identical: 110 of 110 `total_cost` rows pass, largest difference $1.09e-05. Output: `vpp/results/t7/2026-12-14/`.
 
-Computed independently on each side from its own runs:
-- R: Codex, `vpp/analysis/program_a/`.
-- Python: `vpp/python/program_a.py`.
+### Program A: the project's numbers and the R-side check
 
-Comparison in `vpp/results/t7/20261214_program_A_crosscheck.csv`: 18 rows, SF and NYC × α 0 / 0.5 / 1 × discount 0 / 3% / 7%.
-- **Value M, break-even upfront payment U\*, household share at $500 and aggregator margin** agree to within 4.2e-9 relative.
-- **Payback is reported differently.** R gives simple payback plus discounted payback in whole year-ends. Python gives discounted payback in fractional years. Rounding Python's up gives R's whole-year figure in all 12 positive cases. Labelling only: say which one a slide shows.
+**Decided Dec 14:** the project uses Ian's Python Program A (`vpp/python/program_a.py`, current output `vpp/results/python/20261214T230158Z_program_A/`). The R-side analysis by Codex (`vpp/analysis/program_a/`) is the independent check. A third computation, from Ian's Python runs by a separate Codex session (`vpp/analysis/program_a_python/`), was Jhon's own verification and is not cited for results.
 
-**Second, independent run (Jhon + Claude Code, Dec 14, 14:57).** Run at the same time as the one above, without seeing it: the unchanged Dec 14 morning version of `t7_compare.py`, with R's three α folders merged first by a separate adapter (`vpp/analysis/t7_combine_r.py`). Result identical: 110 of 110 `total_cost` rows pass, largest difference $1.09e-05. Output: `vpp/results/t7/2026-12-14/`.
+**Methodology, side by side.** The shared definitions are identical:
+- M = the equal-weight mean of the five annualized months (β = 0);
+- 10 years, U paid at the start, M received at each year-end;
+- U\* = M × annuity factor, at 0, 3% and 7%;
+- household share = U / U\*, aggregator margin = U\* − U.
+
+The two sides differ only in which extra measures they report. The Python script now writes both sets, under explicit names:
+
+| Measure | Ian's primary measure (Python) | R-side measure (also written by Python) |
+|---|---|---|
+| Payback | `payback_discounted_years`: fractional years to recover U from discounted receipts; "> 10" past the program | `payback_simple_years` = U / M, uncapped; `payback_discounted_whole_years` = first year-end with cumulative discounted M ≥ U, 0 at U = 0, "not within 10 years" |
+| Month-to-month spread | `M_sd_sample` (n − 1) | `M_sd_population` (n), `cv_population` |
+| Worst case (every year like the worst month) | margin at each discount rate (`margin_pv_worst_month`) | `worst_month_world_undiscounted` and "covers $500" |
+| Upfront payments | $500 | grid {0, 250, 500, 750, 1000, 1500, 2000, 3000}, in R's long format (`program_a_grid.csv`) |
+| Zero tolerance at α = 1 | 1e-6 | 1e-9 (no effect: residues are about 1e-13) |
+
+**Comparison on R's definitions** (`vpp/python/program_a_compare.py` → `vpp/results/t7/20261214_program_A/`):
+- **Grid: 144 of 144 rows pass, 864 values.** This covers M, U\*, share and margin at T7 tolerances, plus both paybacks as exact text, including 0 at U = 0 and "not within 10 years".
+- **Spread and worst case: 48 of 48 values pass.** These are the min, max, mean, population SD, CV, worst- and best-month worlds and "covers $500".
+- **Largest relative difference: 7.4e-6.** It is an aggregator margin of $0.47 (NYC, α = 0.5, U = $2,000) that differs by $0.000003, which is the same input difference as T7.
+
+**For slides:**
+- Name the payback convention. Simple payback is easiest to say aloud.
+- The "worst month covers $500" statement holds **undiscounted**. Discounted, SF at α = 0.5 loses money in the worst case: −$16 at 3%, −$102 at 7% (`margin_pv_worst_month`).
 
 ## 4. T10: clean rerun (Python side)
 
@@ -123,6 +142,7 @@ To repeat before Tue 7 PM on the final commit, together with the R side's own cl
 | Dec 13 | Python dry run | S4 refused a 5-household synthetic run (25 kW < B_min = 100 kW) | Intended behavior (§4.9 precondition); rerun with N = 20 | the precondition (L90) |
 | Dec 13 | Q8 bound | The first cycling bound ignored that netting a same-hour charge and discharge can force an unpaid export | Export when q > 0, otherwise curtail more solar. About 6% of cycling household-hours still cannot be netted; there the bound is approximate (documented in `q8_cycling.py`) | own check (L92) |
 | Dec 14 | T7 layout | R writes one folder per α, with no `alpha` column, unlike the §9 layout the script assumed | Adapter added to `t7_compare.py` (merge, then compare), with a test. The spec's §9 does not fix the folder layout; to note in the change log | running T7 |
+| Dec 14 | Program A methodology | The two sides reported payback, spread and worst case under different conventions, so only part of the output was comparable | Python now also writes the R-side measures and the U grid; all 144 grid rows and 48 risk values match (`program_a_compare.py`) | Ian, comparing methods |
 | Dec 14 | Program A | NYC α = 1 value was float residue (about 1e-13), not 0, giving a household share of 4.5e15 | Values below 1e-6 count as 0 (R used 1e-9). First output deleted | own check (L113) |
 
 ## 6. AI mistakes caught (Python side and validation)

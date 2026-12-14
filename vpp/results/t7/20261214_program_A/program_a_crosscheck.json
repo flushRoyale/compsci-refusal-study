@@ -1,0 +1,11 @@
+{
+  "python_source": "20261214T230158Z_program_A",
+  "r_source": "vpp/analysis/program_a/",
+  "grid_rows": 144,
+  "grid_values": 864,
+  "grid_failed": 0,
+  "risk_values": 48,
+  "risk_failed": 0,
+  "max_relative_difference_numeric": 7.384894339749082e-06,
+  "passed": true
+}

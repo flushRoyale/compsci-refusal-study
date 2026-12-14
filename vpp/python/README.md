@@ -27,6 +27,8 @@ Outputs go to `vpp/results/python/<UTCstamp>_<market>_<month>/`: `summary.csv`, 
 | `vpp_py/data.py` | Price loader and the synthetic profile generator (`PROFILES.md`) |
 | `tests/` | pytest: hand-checked T4, T5, T11, T12 (`HAND_DERIVATIONS.md`), properties T1–T3, T6, input rules, profiles, the T7 script |
 | `t7_compare.py` | T7: compares R and Python `total_cost` per (scenario, α) at rel 1e-6 / abs $1e-4; other columns reported as info (`vpp/VALIDATION.md` §3) |
+| `program_a.py` | Program A (upfront incentive) from the published runs: break-even, split, payback, month swing; also the R-side measures and U grid (`vpp/VALIDATION.md` §3) |
+| `program_a_compare.py` | Compares Program A with the R-side analysis on R's definitions |
 | `t10_rerun.py` | T10: fresh clone, re-clean prices from raw, rerun everything, compare with the committed outputs (`vpp/VALIDATION.md` §4) |
 
 ## Interpretations where the spec leaves a choice (to confirm with Jhon before T7)
