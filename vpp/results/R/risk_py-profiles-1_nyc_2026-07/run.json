@@ -1,0 +1,29 @@
+{
+  "market": "nyc",
+  "month": "2026-07",
+  "spec": "v1.0.1",
+  "households": 100,
+  "seed": null,
+  "reserve": {
+    "R1": 0.2,
+    "R2": 0.4
+  },
+  "spike_multipliers": [1, 2, 5, 10],
+  "spike_rows": [354, 355, 353, 356, 357],
+  "price_file": "2026-07_N.Y.C..csv",
+  "price_sha256": "0e77b702cd9dc35825b9d022e64e841ee918af1634569cf8be1991127c47a1da",
+  "code_sha256": {
+    "run-risk.R": "be061a920538821abf1c8679ff23830b3548a50a0cf42a931a9e6bd577bd241d",
+    "R/checks.R": "e0aa0f9c1ab371840ca4532fb64cba52d1f2e36c4e6362fc6f831495509e62d3",
+    "R/model.R": "f3d8b39b6bfa2dc1271b1eafde883c15a60df0780fb81cfdec7e6a3b8023932e",
+    "R/prices.R": "de95ec024083dc011b7d5cc2a49aae05b0c0bc2acf3f414dca2ae2206510b958",
+    "R/profiles.R": "b5cc894a1718a74ffe3a2fcdc5a164d9f776088cb1210a0a4e96e5d69d772d0f",
+    "R/risk.R": "d00afba80fd515586541220bb7ff8a72b7fe167397ce95f33cd377ed3182fb7c",
+    "R/synth.R": "cea140163e134f4e4c2d94279436bec15cb7084de4f7d3360b588f61b1d3dd00"
+  },
+  "profile_info": {
+    "profiles": "py-profiles-1",
+    "profile_file": "NYC_2026-07.csv.gz",
+    "profile_sha256": "ed5b99215bfe4a8846291b362d49b76baad7fc266c4b58417f7b26455db21096"
+  }
+}

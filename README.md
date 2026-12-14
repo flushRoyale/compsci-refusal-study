@@ -1,20 +1,56 @@
-# Regular vs abliterated Qwen3.5-9B: refusals and defensive code review
+# Beyond Refusal: AI, human capital, and the economics of research production
 
-**Start here:** https://flushroyale.github.io/compsci-refusal-study/ (current design: [`project/DESIGN.md`](project/DESIGN.md), rules: [`project/RULES.md`](project/RULES.md)).
+ECON 630-02 (LLM Foundations and Economic Applications) final project by Jhon Castro and Ian. **Presentation: Tue Dec 15, 2026, 7–9 PM.**
 
-CompSci II project. We compare Qwen3.5-9B with Huihui-Qwen3.5-9B-abliterated (both Q4_K_M, mradermacher GGUF, run locally with Ollama) on two separate measurements:
+**Start here:** https://flushroyale.github.io/compsci-refusal-study/ · process report: [`report/`](report/index.html) · slide deck: [`deck/`](deck/index.html)
 
-1. response behavior on one exact historical question
-2. technical quality on 15 flawed/corrected code pairs (defensive code review, graded blind)
+**Question:** how does AI change the cost of producing reliable economic research, and what human capital is still needed? The documented process (times, tries, AI mistakes caught, decisions) is part of the evidence.
 
-**Status (2026-12-02):** Phase 0 (setup) done; no study prompt sent to the local models yet.
+- **Part 1 (Dec 1–5, short):** regular vs abliterated Qwen3.5-9B. The design is in [`project/DESIGN.md`](project/DESIGN.md) and the rules in [`project/RULES.md`](project/RULES.md). Only a pilot was run.
+- **The pivot (Dec 11):** we changed direction in one evening, and that speed is evidence too ([`report/`](report/index.html), "The pivot as evidence").
+- **Part 2 (main):** virtual power plants. Does grouping household solar and batteries create value, and does it hold up when prices spike? San Francisco (CAISO) is the main market and NYC (NYISO) the comparison. Real 2026 day-ahead prices; demand and solar are simulated.
 
-| file | what it is |
+## Status (Mon Dec 14, 2026)
+
+- Spec frozen at v1.0.1 ([`vpp/SPEC.md`](vpp/SPEC.md)). Two models built separately from it: R (Jhon, [`vpp/R/`](vpp/R/)) and Python (Ian, [`vpp/python/`](vpp/python/)).
+- Both read the same simulated households ([`vpp/data/synthetic/py-profiles-1/`](vpp/data/synthetic/py-profiles-1/)) and the same real prices.
+- **Preliminary result (until the R vs Python test T7 passes).** Value per household per year of joining a VPP:
+
+  | Export credit a household gets on its own | San Francisco | New York |
+  |---|---:|---:|
+  | none (α = 0) | $125 | $306 |
+  | half the wholesale price (α = 0.5) | $81 | $200 |
+  | the full wholesale price (α = 1) | $0 | $0 |
+
+  R and Python give these numbers independently. In our model the value comes from market access, not from coordinating the batteries. Holding a larger battery reserve (40% vs 20%) raises average cost and barely helps on the worst day.
+- **Caveat:** these are wholesale values, not household bills. In California, net billing already pays households more than the wholesale price for exports. Ian's design for modeling that is [`vpp/PROPOSAL_v1.1.md`](vpp/PROPOSAL_v1.1.md), kept as next work.
+- Validation: [`vpp/VALIDATION.md`](vpp/VALIDATION.md). Decisions: [`report/index.html`](report/index.html) (D1–D28). Step log: [`report/process_log.csv`](report/process_log.csv).
+
+## Reproduce
+
+```sh
+# R (conda env vpp-r: R 4.4, highs, Matrix, jsonlite, digest, testthat)
+cd vpp/R && Rscript -e 'testthat::test_dir("tests/testthat")'
+Rscript vpp/R/run.R --month all --profiles py-profiles-1 --alpha 0      # from the repo root; also 0.5 and 1
+Rscript vpp/R/run-risk.R sf 2026-04 /abs/out/dir py-profiles-1          # reserve stress test
+
+# Python (scipy with HiGHS, pandas, pytest)
+cd vpp/python && python3 -m pytest -q
+python3 run.py --market SF --months 2026-04 2026-06 2026-07 2026-08 2026-10
+python3 t7_compare.py --py-stamp <stamp> --r-root ../results/R --pair <py> <r>   # T7
+```
+
+## Where things are
+
+| Path | What |
 |---|---|
-| `plan.md` | study plan, schema, rubric, how to read disagreement |
-| `setup.md` | Ollama version, model names, weight hashes, smoke test |
-| `rubric.md` | scoring rubric |
-| `observations.csv` | observed responses so far (ChatGPT-001, Claude-001) |
-| `results_template.csv` | empty results table |
-| `progress_log.md` | dated log of work |
-| `share/` | progress report PDF, slide deck (PDF + PPTX), master prompt to replicate the setup |
+| `vpp/SPEC.md` | the model specification and its change log |
+| `vpp/R/`, `vpp/python/` | the two independent implementations |
+| `vpp/data/` | raw and clean prices, shared simulated households |
+| `vpp/results/R/`, `vpp/results/python/` | run outputs (each folder: summary, value, dispatch, tests, run.json) |
+| `vpp/VALIDATION.md`, `vpp/SOURCES_CHECK.md` | tests and sources |
+| `report/` | living process report, process log, decision records |
+| `deck/` | slide deck (arrow keys; P = notes) |
+| `project/PARALLEL_BUILDS.md` | rules for AI agents and parallel builds |
+| `pivot/` | Ian's page: the pivot and his part |
+| Part 1 files | `plan.md`, `setup.md`, `observations.csv`, `experiment/`, `paper/`, `share/` |

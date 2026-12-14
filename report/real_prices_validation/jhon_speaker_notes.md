@@ -20,11 +20,13 @@ Evidence: `vpp/PROPOSAL_v1.1.md` (Ian); CAISO tariff §4.17.3(g) (no double paym
 
 ## Slide 9. Does holding more in reserve help? (about 30 seconds)
 
-> We scheduled the batteries using prices from one week earlier, then settled that schedule at the prices that actually occurred. Raising the reserve from 20 to 40 percent increased average daily cost in both months. It did help on the worst day in San Francisco, where cost went from about $46 to $43. In New York, even the worst day's net revenue fell. The reserve trade-off differed by market.
+> We scheduled the batteries using prices from one week earlier, then settled that schedule at the prices that actually occurred. Raising the reserve from 20 to 40 percent increased average daily cost in both months. On the worst day in San Francisco it barely helped: cost went from about $47 to $46. In New York, even the worst day's net revenue fell, from about $31 to $27. Extra reserve costs money on average and buys very little protection.
 
-Note: this test was run on R's own simulated households (seed 42), not the shared ones, and only R has the risk layer. If asked: "That test is R only. It isn't part of the cross-check."
+Same shared households as slide 8 (rerun Dec 14, process log L98). Only R has the risk layer, so this test is not part of the R vs Python check. If asked: "That test is R only."
 
-[San Francisco run](../../vpp/results/R/risk_sf_2026-04/summary.csv) · [New York run](../../vpp/results/R/risk_nyc_2026-07/summary.csv)
+Numbers at multiplier 1 (no extra spike): SF April mean daily cost $9.49 (20%) vs $13.17 (40%), worst day $47.33 vs $46.25. NYC July mean daily net revenue $93.86 vs $80.89, worst day $30.88 vs $26.80.
+
+[San Francisco run](../../vpp/results/R/risk_py-profiles-1_sf_2026-04/summary.csv) · [New York run](../../vpp/results/R/risk_py-profiles-1_nyc_2026-07/summary.csv) · earlier runs on R's own households: `vpp/results/R/risk_sf_2026-04/`, `risk_nyc_2026-07/` (kept as evidence)
 
 ## Slide 11. Where human judgment mattered: add one line (about 10 seconds)
 

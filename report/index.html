@@ -101,38 +101,35 @@ body.paper .todo{min-height:160px;font-size:20px}
     <p class="sub">AI, human capital, and the economics of research production. Part 2: virtual power plants and financial fragility. <span class="note-s">(proposed title)</span></p>
     <p class="who">Jhon Castro &amp; Ian · ECON 630-02, LLM Foundations and Economic Applications · Tue Dec 15, 2026 <span class="draft">LIVING DRAFT</span></p>
     <div class="po">
-      <p><strong>What this page is.</strong> A process report that is also the paper draft. It records how the project is being made, as it happens: decisions, timestamps, the AI tools used, the mistakes caught, and the artifacts produced. The process itself is part of the evidence. <span class="r">Part 2 is in progress (Dec 12): the spec is frozen (v1.0.1), real prices are downloaded and the R model has run on them, but the headline results wait for two modeling choices and the Python cross-check. Every placeholder is empty on purpose, and no number on this page is invented.</span></p>
-      <p class="note-s">Last updated: Sat Dec 12, 2026, 16:39. Press <kbd>P</kbd> or use the buttons to switch between paper and slides.</p>
+      <p><strong>What this page is.</strong> A process report that is also the paper draft. It records how the project is being made, as it happens: decisions, timestamps, the AI tools used, the mistakes caught, and the artifacts produced. The process itself is part of the evidence. <span class="r">Part 2 status (Mon Dec 14): R and Python were built separately from the frozen spec v1.0.1 and now read the same households. Their headline numbers agree to the dollar; the formal cross-check (T7) is being run by Ian. No number on this page is invented.</span></p>
+      <p class="note-s">Last updated: Mon Dec 14, 2026, 12:02. Press <kbd>P</kbd> or use the buttons to switch between paper and slides.</p>
     </div>
   </div>
 </section>
 
 <!-- 2 Status -->
 <section class="slide" data-t="Status">
-  <div class="head"><h2>Where we are (Sat Dec 12, 16:39)</h2><span class="n"></span></div>
+  <div class="head"><h2>Where we are (Mon Dec 14, 12:02)</h2><span class="n"></span></div>
   <div class="body">
     <div class="cols">
       <div class="card">
-        <h3>Decided</h3>
+        <h3>Done</h3>
         <ul>
-          <li>Rescoped Dec 11: earlier work = <em class="t">Part 1</em>; the fast pivot and the whole process are <em class="t">evidence</em>.</li>
-          <li>Presentation <strong>Tue Dec 15, 7–9 PM</strong>, 5–10 min; no paper deadline.</li>
-          <li><em class="t">Part 2: virtual power plants + financial fragility</em>; R (Jhon) and Python (Ian) built independently and compared.</li>
-          <li><em class="t">Spec v1.0.1 frozen</em> (Dec 12) with Ian's energy input.</li>
-          <li><em class="t">R model runs on real prices</em> (10 market-months); built twice in parallel, results identical; Codex's build chosen.</li>
-          <li><em class="t">Export-credit sensitivity and reserve stress test</em> run by Codex and reproduced exactly by Claude Code. Figures stay in the R review area until T7.</li>
-          <li>Agent rules: git is read-only for agents; parallel-build protocol (<a href="../project/PARALLEL_BUILDS.md">PARALLEL_BUILDS.md</a>).</li>
+          <li><em class="t">Spec v1.0.1 frozen</em> (Dec 12); R model on real SF and NYC prices, built twice in parallel (Codex's build chosen).</li>
+          <li><em class="t">Ian's Python model</em> (Dec 13), built from the spec without opening R: 48 tests, 62/62 checks in every run, clean rerun bit-identical (T10).</li>
+          <li>Ian's decisions and sources: negative prices kept as a measured limitation (at most 3% of value); 100 kW minimums (CAISO, NYISO) and the $500 sign-up sourced.</li>
+          <li><em class="t">Shared households</em> (Dec 14): R reads Ian's profiles; 30 R runs. Per household per year: SF $125 (&alpha; = 0), $81 (&alpha; = 0.5); NYC $306, $200; $0 at &alpha; = 1, the same as Python.</li>
+          <li>Reserve test (slide 9) rerun on the shared households.</li>
+          <li>Ian's v1.1 proposal (California net billing + a program modeled on PG&amp;E's ELRP) kept as backup (D25).</li>
         </ul>
       </div>
       <div class="card risk">
         <h3>Open</h3>
         <ul>
-          <li>Negative prices: the model buys far more than demand and burns it in battery losses (Q8). Decide with Ian.</li>
-          <li>Which export share α for the headline number (Q10). Decide with Ian.</li>
-          <li>Ian's Python model; then the R vs Python comparison (T7).</li>
-          <li>Ian leads from Dec 12 evening (handoff, D22): Python model, T7, Q8, Q10, his slides, sources.</li>
-          <li>Sources: 100 kW rule cited in <a href="../vpp/ASSUMPTIONS_REVIEW.md">assumptions review</a> (to read ourselves); $500 sign-up still open.</li>
-          <li>Hours available per day, for each of us (Ian's schedule).</li>
+          <li>T7: formal R vs Python check on total cost (Ian, Mon).</li>
+          <li>Slides 4, 5, 10 (Ian); results slides 8&ndash;9 after T7 (both).</li>
+          <li>T10 clean rerun on the final commit, both sides (Tue morning).</li>
+          <li>One joint timed rehearsal (Tue afternoon).</li>
         </ul>
       </div>
     </div>
@@ -211,8 +208,8 @@ body.paper .todo{min-height:160px;font-size:20px}
   <div class="head"><h2>When the work actually happened</h2><span class="n"></span></div>
   <div class="body">
     <svg id="tl" viewBox="0 0 1000 335" width="100%" role="img" aria-labelledby="tlT tlD">
-      <title id="tlT">Project timeline, Dec 1 to Dec 11</title>
-      <desc id="tlD">Each dot is a recorded step, placed by date and clock time. Work clusters on Dec 2, 3, 4 and 5. There is no recorded project activity Dec 6 to 10. The pivot happens on the evening of Dec 11. The table in the process log below lists every point.</desc>
+      <title id="tlT">Project timeline, Dec 1 to Dec 14</title>
+      <desc id="tlD">Each dot is a recorded step, placed by date and clock time. Work clusters on Dec 2, 3, 4 and 5. There is no recorded project activity Dec 6 to 10. The pivot happens on the evening of Dec 11. Part 2 runs from Dec 11 to Dec 14, including Ian's overnight Python build on Dec 13. The table in the process log below lists every point.</desc>
     </svg>
     <p class="cite">Times come from git commits, file creation times, the Canvas post and this session's clock. Steps without a recorded time are listed in the log but not plotted. This is clock time, not active work time.</p>
   </div>
@@ -254,7 +251,7 @@ body.paper .todo{min-height:160px;font-size:20px}
 
 <!-- 7 Process log -->
 <section class="slide" data-t="Process log">
-  <div class="head"><h2>Process log: Dec 11–12, step by step</h2><span class="n"></span></div>
+  <div class="head"><h2>Process log: Dec 11–14, step by step</h2><span class="n"></span></div>
   <div class="body scroll">
     <table class="tbl" id="logTbl">
       <thead><tr><th>ID</th><th>Time</th><th>Who / tool</th><th>Step</th><th>Output</th></tr></thead>
@@ -293,6 +290,12 @@ body.paper .todo{min-height:160px;font-size:20px}
         <tr><td>D20</td><td>Deck structure: follow the Claude Code build; Codex skipped after two usage-limit stops</td><td>Jhon</td><td>Needed now; a smaller Codex setting would not be a fair comparison (<a href="decisions/2026-12-12_deck_structure.md">record</a>, <a href="deck_structure.html">structure</a>)</td></tr>
         <tr><td>D21</td><td>The talk: own slide page, 8 minutes, no live demo (website shown fast), the parallel build gets its own slide, Jhon closes</td><td>Jhon</td><td>Keep the paper separate; avoid the riskiest 90 seconds; the parallel build is strong evidence (<a href="../deck/">draft deck</a>)</td></tr>
         <tr><td>D22</td><td>Handoff: Jhon rehearses only; Ian leads the remaining work and decides Q8 (negative prices) and Q10 (α); the productivity chart and the extra stress tests are dropped</td><td>Jhon</td><td>Time: Jhon's Micro final and rehearsal; Ian holds the energy expertise (<a href="../vpp/IAN_ASSIGNMENT.md">handoff</a>)</td></tr>
+        <tr><td>D23</td><td>Negative prices (Q8): keep the LP and state same-hour cycling as a limitation, with its size measured</td><td>Ian</td><td>At most 3% of the VPP value; no time for a new constraint (<a href="../vpp/SPEC.md">spec change log</a>)</td></tr>
+        <tr><td>D24</td><td>R reads Ian's shared households (py-profiles-1); the slides use those numbers</td><td>Jhon</td><td>The spec never fixed the households, so T7 would have compared inputs, not models</td></tr>
+        <tr><td>D25</td><td>Spec v1.1 (California net billing + a program modeled on ELRP) becomes one backup slide, not a rebuild</td><td>Jhon (Ian's recommendation)</td><td>It would roughly double both builds a day before the talk</td></tr>
+        <tr><td>D26</td><td>Headline: grouping creates value through market access, for households that can only sell at wholesale; the California net-billing caveat is said out loud</td><td>Jhon</td><td>Ian showed that California already pays more than wholesale for exports</td></tr>
+        <tr><td>D27</td><td>NYC is one comparison slide, with NYISO's 10 kW-per-device rule</td><td>Jhon</td><td>Our 5 kW batteries could not join NYISO on their own</td></tr>
+        <tr><td>D28</td><td>Rerun the reserve test (slide 9) on the shared households</td><td>Jhon</td><td>Every result in the talk on the same inputs</td></tr>
       </tbody>
     </table>
   </div>
@@ -311,6 +314,11 @@ body.paper .todo{min-height:160px;font-size:20px}
       <div class="card risk"><h3>A wrong test formula (Dec 12)</h3><p style="margin:0">The spec's closed-form check for S2 (test T5), written with Claude Code, is wrong when prices are negative. The synthetic test prices were never negative, so the tests passed.</p><p class="note-s">Caught by Codex on real prices; fixed in spec v1.0.1.</p></div>
       <div class="card risk"><h3>"Random" run IDs that repeat (Dec 12)</h3><p style="margin:0">Both agents' run folders reused the same "random" suffix, because the data generator resets the random seed.</p><p class="note-s">Caught by Claude Code in its own output; Codex missed it.</p></div>
       <div class="card risk"><h3>Guessed times in the log (Dec 12)</h3><p style="margin:0">Claude Code wrote estimated clock times into three process-log rows; the rule is real times only.</p><p class="note-s">Caught by Claude Code on rereading; corrected to recorded times or blank.</p></div>
+    </div>
+    <div class="cols3" style="margin-top:20px">
+      <div class="card risk"><h3>Exports are not worth zero (Dec 12&ndash;13)</h3><p style="margin:0">The AI-drafted design assumed a household earns nothing for exports on its own. In California, net billing already pays more than the wholesale price.</p><p class="note-s">Caught by Ian (energy-market knowledge), confirmed in the tariffs.</p></div>
+      <div class="card risk"><h3>Households never fixed (Dec 14)</h3><p style="margin:0">The spec left demand and solar to each builder, so R and Python generated different households and T7 would have compared inputs.</p><p class="note-s">Caught by Ian before running T7; both now read one file.</p></div>
+      <div class="card risk"><h3>Guessed times, again (Dec 14)</h3><p style="margin:0">Claude Code wrote estimated times into two log rows.</p><p class="note-s">Caught by Claude Code against the clock and file times; corrected (L99).</p></div>
     </div>
     <p class="po">These are small, but they are the mechanism behind Part 1's main point: output is cheap, and verification is where human judgment still matters. Each mistake is logged with how it was caught.</p>
   </div>
@@ -427,19 +435,19 @@ body.paper .todo{min-height:160px;font-size:20px}
 </section>
 
 <section class="slide" data-t="Plan">
-  <div class="head"><h2>Plan to Tue Dec 15 and proposed roles</h2><span class="n"></span></div>
+  <div class="head"><h2>Plan to Tue Dec 15 and roles</h2><span class="n"></span></div>
   <div class="body scroll">
     <table class="tbl">
-      <thead><tr><th>Day</th><th>Focus</th><th>Target</th></tr></thead>
+      <thead><tr><th>Day</th><th>What happened / what is next</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td class="m">Fri 11</td><td>Master brief for Claude Code; Ian's technical assignment; process log</td><td>Shared spec, agreed roles</td></tr>
-        <tr><td class="m">Sat 12</td><td>Python engine (Ian); R version, data pipeline, risk framework (Jhon)</td><td>Minimum model passes the analytical check</td></tr>
-        <tr><td class="m">Sun 13</td><td>Compare R vs Python; historical and stress runs</td><td>Validated flagship; method frozen</td></tr>
-        <tr><td class="m">Mon 14</td><td>Website, paper, charts, process analysis</td><td>Scope freeze, rehearsal</td></tr>
-        <tr><td class="m">Tue 15</td><td>Clean-run reproduction, Q&amp;A prep</td><td>Present 7–9 PM</td></tr>
+        <tr><td class="m">Fri 11</td><td>Pivot, master brief, Ian's assignment, R model on synthetic data</td><td>done</td></tr>
+        <tr><td class="m">Sat 12</td><td>Spec v1.0.1 frozen; R on real prices (parallel build); deck structure and draft; handoff to Ian</td><td>done</td></tr>
+        <tr><td class="m">Sun 13</td><td>Ian: Python model, sources, Q8, battery sensitivity, v1.1 proposal</td><td>done</td></tr>
+        <tr><td class="m">Mon 14</td><td>Decisions D24&ndash;D28; R on shared households; T7 (Ian); slides 4, 5, 10 (Ian) and 8&ndash;9 (both)</td><td>in progress</td></tr>
+        <tr><td class="m">Tue 15</td><td>Freeze the commit; T10 clean rerun on both sides; joint timed rehearsal; present 7&ndash;9 PM</td><td>next</td></tr>
       </tbody>
     </table>
-    <p class="note-s">Roles (proposal): Jhon leads direction, the R version, risk and stress testing, agents, website and process evidence. Ian owns energy assumptions, the VPP specification, the Python engine, data validation and the validation report. Each reviews the other's work.</p>
+    <p class="note-s">Roles since the Dec 12 handoff: Ian leads the Python model, validation (T7, VALIDATION.md), sources and slides 4, 5, 10. Jhon owns the R model, his speaking part (slides 1&ndash;3, 6&ndash;9, 11, 12) and the final scope decisions.</p>
   </div>
 </section>
 
@@ -447,7 +455,7 @@ body.paper .todo{min-height:160px;font-size:20px}
 <section class="slide" data-t="Results">
   <div class="head"><h2>Results</h2><span class="n"></span></div>
   <div class="body">
-    <div class="todo">Not filled yet, on purpose. Since Dec 12 the R model has run on real prices for 10 market-months (real CAISO / NYISO day-ahead prices, synthetic demand and solar), with every check passing, and two independent builds agree to 1e-16 (<a href="../REAL_PRICES_REPORT.md">report</a>). The export-credit sensitivity (α = 0, 0.5, 1) and a first reserve stress test also exist, and a second agent reproduced every output file exactly. The headline numbers stay off this slide until two modeling choices are settled with Ian (negative-price behaviour, Q8; the household export share α, Q10) and the Python model has its own results (T7). Stress-test payoffs and the productivity curves come after that, from real runs only.</div>
+    <div class="todo">Preliminary until T7 passes. With the same real prices and the same simulated households, the VPP is worth about <strong>$125</strong> per household per year in San Francisco and <strong>$306</strong> in New York when a household earns nothing for exports on its own, <strong>$81</strong> and <strong>$200</strong> at half the wholesale price, and <strong>$0</strong> at the full price: the value comes from market access. R and Python reach these numbers independently (<a href="../vpp/VALIDATION.md">VALIDATION.md</a>). A larger battery reserve (40% vs 20%) raises average cost in both markets and barely helps the worst day. These are wholesale values for simulated households, not bills; in California net billing already pays more for exports (backup).</div>
   </div>
 </section>
 
@@ -517,7 +525,7 @@ body.paper .todo{min-height:160px;font-size:20px}
         <li>The ChatGPT interview, round by round</li>
         <li>Part 2 design: <a href="../project/PART2_DESIGN.md">PART2_DESIGN.md</a></li>
         <li>17 decision screenshots from the interview, kept locally</li>
-        <li class="r">VPP app, R + Python code, results: placeholder</li>
+        <li>VPP model: <a href="../vpp/R/">R</a>, <a href="../vpp/python/">Python</a>, <a href="../vpp/SPEC.md">spec</a>, <a href="../vpp/VALIDATION.md">validation</a></li>
       </ul>
     </div>
   </div>
@@ -635,22 +643,40 @@ const LOG=[
  ["L79","2026-12-12","17:04","Jhon","Deck decisions: own page, 8 min, no live demo, parallel-build slide, Jhon closes","report/deck_structure.html"],
  ["L80","2026-12-12","17:07","Claude Code","Draft slide deck built from the structure","deck/index.html"],
  ["L81","2026-12-12","17:18","Jhon + Claude Code","Handoff to Ian: he leads the remaining work and decides Q8 and Q10","vpp/IAN_ASSIGNMENT.md"],
- ["L82","2026-12-12","17:23","Jhon","Handoff message sent to Ian; end-of-session save","message (private)"]
+ ["L82","2026-12-12","17:23","Jhon","Handoff message sent to Ian; end-of-session save","message (private)"],
+ ["L83","2026-12-12","","Ian + Claude Code","Research: California net-billing export credits vs SF wholesale prices; VPP programs","vpp/PROPOSAL_v1.1.md"],
+ ["L84","2026-12-12","20:53","Ian + Claude Code","SPEC v1.1 proposal drafted (net-billing mode, program scenario, new tests)","vpp/PROPOSAL_v1.1.md"],
+ ["L85","2026-12-12","20:53","Ian + Claude Code","Sources: CAISO and NYISO 100 kW rules, $500 sign-up, PG&E tariffs","vpp/SOURCES_CHECK.md"],
+ ["L86","2026-12-13","00:35","Ian + Claude Code","One model VPP program instead of copying a real one","vpp/PROPOSAL_v1.1.md"],
+ ["L87","2026-12-13","00:49","Ian + Claude Code","Program modeled on PG&E's ELRP A.4 from primary terms","vpp/PROPOSAL_v1.1.md"],
+ ["L88","2026-12-13","00:53","Ian + Claude Code","Event days from CAISO's grid emergency record","vpp/PROPOSAL_v1.1.md"],
+ ["L89","2026-12-13","","Ian + Claude Code","Python model: hand derivations, tests first, then the LP engine","vpp/python/"],
+ ["L90","2026-12-13","01:14","Ian + Claude Code","Shared household profiles; Python runs on real prices","vpp/data/synthetic/py-profiles-1/"],
+ ["L91","2026-12-13","01:21","Ian + Claude Code","v1.1 source files saved with hashes","vpp/data/raw/"],
+ ["L92","2026-12-13","01:47","Ian + Claude Code","Q8 decided (Ian): keep the LP; cycling measured at most 3% of value","vpp/python/q8_cycling.py"],
+ ["L93","2026-12-13","02:05","Ian + Claude Code","Battery sensitivity (Powerwall 3) and source check","vpp/results/python/"],
+ ["L94","2026-12-14","10:41","Ian + Claude Code","T7 script, VALIDATION.md draft, Python clean rerun passed","vpp/VALIDATION.md"],
+ ["L95","2026-12-14","11:55","Jhon + Claude Code","Jhon's decisions: shared households, v1.1 as backup, headline scoped to wholesale","reply to Ian (private)"],
+ ["L96","2026-12-14","11:54","Jhon + Claude Code","R reads the shared households; 30 R runs; headline matches Python to the dollar","vpp/results/R/"],
+ ["L97","2026-12-14","11:58","Jhon + Claude Code","Jhon's speaker notes updated to the decisions","report/real_prices_validation/jhon_speaker_notes.md"],
+ ["L98","2026-12-14","11:58","Jhon + Claude Code","Reserve test (slide 9) rerun on the shared households","vpp/results/R/risk_py-profiles-1_*"],
+ ["L99","2026-12-14","11:59","Claude Code","AI mistake caught: estimated times in L97 and L98, corrected","report/process_log.csv"],
+ ["L100","2026-12-14","12:02","Jhon + Claude Code","Process report, README and Ian's page updated to Dec 14","report/index.html, README.md, pivot/"]
 ];
-// Process-log table: Dec 11–12 rows (the pivot and Part 2)
+// Process-log table: Dec 11–14 rows (the pivot and Part 2)
 (()=>{const tb=document.querySelector('#logTbl tbody');
  LOG.filter(r=>r[1]>="2026-12-11").forEach(r=>{const tr=document.createElement('tr');
   tr.innerHTML=`<td class="m">${r[0]}</td><td class="m">${r[2]||'<span class="note-s">not recorded</span>'}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td>`;tb.appendChild(tr)})})();
-// Timeline: x = day (Dec 1–12), y = clock time (12:00–24:00)
+// Timeline: x = day (Dec 1–14), y = clock time (0:00–24:00)
 (()=>{const svg=document.getElementById('tl'),NS='http://www.w3.org/2000/svg',tip=document.getElementById('tip');
- const L=66,R=975,T=20,B=300,x=d=>L+(d-1)/(12)*(R-L),y=h=>B-(h-12)/12*(B-T);
+ const L=66,R=975,T=20,B=300,x=d=>L+(d-1)/(13)*(R-L),y=h=>B-h/24*(B-T);
  const el=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
  // no-activity band
  el('rect',{x:x(6)-6,y:T,width:x(10.6)-x(6)+12,height:B-T,fill:'#e2d6cc',opacity:.35,rx:6});
  const t=el('text',{x:(x(6)+x(10.6))/2,y:T+26,'text-anchor':'middle',fill:'#5d6468','font-size':21});t.textContent='no recorded project activity';
- [12,15,18,21,24].forEach(h=>{el('line',{x1:L,x2:R,y1:y(h),y2:y(h),stroke:'#e2d6cc','stroke-width':1});
+ [0,6,12,18,24].forEach(h=>{el('line',{x1:L,x2:R,y1:y(h),y2:y(h),stroke:'#e2d6cc','stroke-width':1});
   const l=el('text',{x:L-8,y:y(h)+5,'text-anchor':'end',fill:'#5d6468','font-size':18,'font-family':'Fira Sans'});l.textContent=(h===24?'24':h)+':00'});
- for(let d=1;d<=12;d++){const l=el('text',{x:x(d),y:B+24,'text-anchor':'middle',fill:'#5d6468','font-size':17,'font-family':'Fira Sans'});l.textContent='Dec '+d}
+ for(let d=1;d<=14;d++){const l=el('text',{x:x(d),y:B+24,'text-anchor':'middle',fill:'#5d6468','font-size':17,'font-family':'Fira Sans'});l.textContent='Dec '+d}
  el('line',{x1:L,x2:R,y1:B,y2:B,stroke:'#5d6468','stroke-width':1});
  // jitter dots that share a day so close times don't overlap
  const pts=LOG.filter(r=>r[2]).map(r=>{const d=+r[1].slice(8),[hh,mm]=r[2].split(':').map(Number);return{r,d,h:hh+mm/60}});
@@ -662,8 +688,8 @@ const LOG=[
    const bx=e.clientX??g.getBoundingClientRect().right, by=e.clientY??g.getBoundingClientRect().top;tip.style.left=Math.min(bx+12,innerWidth-290)+'px';tip.style.top=(by+12)+'px'};
   g.addEventListener('mousemove',show);g.addEventListener('focus',e=>show({}));g.addEventListener('mouseleave',()=>tip.style.display='none');g.addEventListener('blur',()=>tip.style.display='none')});
  // selective direct labels
- [[2,17.6,'setup + first design'],[3,12.6,'Test 1 pilot'],[4,19.2,'pages + paper draft'],[5,15.3,'protocol draft'],[11,20.3,'the pivot'],[12,17.6,'parallel build']].forEach(([d,h,s])=>{
-  const l=el('text',{x:x(d),y:y(h),'text-anchor':d===11?'end':'middle',fill:d===11?'#a5213a':'#0b5e66','font-size':22});l.textContent=s});
+ [[2,17.6,'setup'],[3,9.5,'Test 1'],[4,21.5,'paper draft'],[5,12.5,'protocol'],[11,22.5,'the pivot'],[12,9.5,'parallel build'],[13,5,'Python (Ian)'],[14,15,'R = Python']].forEach(([d,h,s])=>{
+  const l=el('text',{x:x(d),y:y(h),'text-anchor':(d===11||d===14)?'end':'middle',fill:d===11?'#a5213a':'#0b5e66','font-size':22});l.textContent=s});
 })();
 // slides / paper toggle (same behaviour as paper/index.html)
 (()=>{

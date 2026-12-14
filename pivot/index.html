@@ -66,7 +66,7 @@ footer{font-size:14px;color:var(--soft)}
 <header class="band strip"><div class="wrap">
   <h1>We pivoted. Here's the new plan, and your part.</h1>
   <p>On Fri Dec 11 we rescoped our ECON 630 final. The earlier work stays as Part 1. The main project is now a real piece of economic research made with AI agents: virtual power plants and financial fragility. Your assignment is at the end of this page.</p>
-  <p class="meta">ECON 630-02 · Jhon &amp; Ian · presentation <strong>Tue Dec 15, 7–9 PM</strong>, 5–10 min slot · no separate paper deadline (checked on Canvas and the syllabus) · draft of Dec 11</p>
+  <p class="meta">ECON 630-02 · Jhon &amp; Ian · presentation <strong>Tue Dec 15, 7–9 PM</strong>, 5–10 min slot · no separate paper deadline (checked on Canvas and the syllabus) · draft of Dec 11, status updated Mon Dec 14</p>
   <nav class="nav"><a href="#why">Why we pivoted</a><a href="#new">The new project</a><a href="#how">How we decided</a><a href="#model">The model</a><a href="#verify">How we check it</a><a href="#plan">Plan and roles</a><a href="#ian">Your assignment</a></nav>
 </div></header>
 
@@ -204,6 +204,20 @@ footer{font-size:14px;color:var(--soft)}
 
 <section class="band" id="ian"><div class="wrap">
   <h2>Your assignment</h2>
+  <div class="task" style="border-color:#0b5e66">
+    <h3>Dec 14 update: Jhon's decisions on your questions <span class="tag">Mon → Tue</span></h3>
+    <p><strong>Thank you: the Python model, the sources, Q8 and the net-billing catch are all in.</strong> Decisions (D24&ndash;D28 in the <a href="../report/">process report</a>):</p>
+    <ol>
+      <li><strong>Households:</strong> R now reads your <code>py-profiles-1</code> files, and the slides use those numbers. 30 R runs (SF and NYC, 5 months, &alpha; = 0, 0.5, 1) are pushed to <code>vpp/results/R/*_py-profiles-1_a*</code>, one folder per &alpha;, so T7 needs <code>--pair</code>. The early check agrees to the dollar (SF $125 / $81, NYC $306 / $200, $0 at &alpha; = 1).</li>
+      <li><strong>v1.1:</strong> one backup slide and one line on slide 10, no S5 numbers in the talk.</li>
+      <li><strong>Headline:</strong> grouping creates value through market access, for households that can only sell at wholesale, plus one sentence that in California net billing already pays more.</li>
+      <li><strong>NYC:</strong> one comparison slide, with the NYISO 10 kW-per-device note.</li>
+      <li><strong>Your seven interpretations:</strong> 1, 2, 4 and 5 match R. R counts <code>simultaneous_hours</code> as household-hours (info only), and R runs one &alpha; per folder.</li>
+      <li><strong>Slide 10 limits:</strong> Powerwall charge limit, resource adequacy, private vs social value. September waits until after the talk. Your net-billing catch goes on slide 11.</li>
+      <li><strong>Slide 9:</strong> the reserve test was rerun on the shared households (<code>vpp/results/R/risk_py-profiles-1_*</code>).</li>
+    </ol>
+    <p><strong>Next:</strong> you run T7 and fill <code>VALIDATION.md</code>; slides 4, 5, 10 (you) and 8&ndash;9 (both); Tue morning: freeze and T10 on both sides; Tue afternoon: one timed rehearsal together.</p>
+  </div>
   <div class="task" style="border-color:#a5213a">
     <h3>Dec 12 handoff: you lead from here <span class="tag">Sat → Tue</span></h3>
     <p>Jhon steps back to rehearse his part. The remaining work and two decisions are yours. In order:</p>

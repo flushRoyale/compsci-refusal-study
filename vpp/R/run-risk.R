@@ -5,19 +5,33 @@ sources <- sort(list.files("R", pattern = "\\.R$", full.names = TRUE))
 for (file in sources) source(file)
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 3L) stop("usage: Rscript run-risk.R MARKET MONTH OUTPUT_DIR")
+if (!length(args) %in% 3:4) stop("usage: Rscript run-risk.R MARKET MONTH OUTPUT_DIR [PROFILES]")
 market <- args[1]
 month <- args[2]
 out <- args[3]
+# Optional shared household profiles (folder in vpp/data/synthetic/, decision Dec 14).
+profiles <- if (length(args) == 4L) args[4] else NULL
+if (!is.null(profiles) && !grepl("^[A-Za-z0-9._-]+$", profiles))
+  stop("PROFILES must be a folder name in vpp/data/synthetic/")
 if (file.exists(out)) stop("output directory already exists: ", out)
 
 prices <- load_prices(market, month)
 n <- 100
 seed <- 42
 hours <- nrow(prices)
-demand <- synthetic_demand(n, hours, seed, local_hour = prices$local_hour)
-solar <- synthetic_solar(n, hours, seed, local_hour = prices$local_hour,
-                         local_date = prices$local_date)
+if (is.null(profiles)) {
+  demand <- synthetic_demand(n, hours, seed, local_hour = prices$local_hour)
+  solar <- synthetic_solar(n, hours, seed, local_hour = prices$local_hour,
+                           local_date = prices$local_date)
+  profile_info <- list()
+} else {
+  shared <- load_profiles(file.path("..", "data", "synthetic", profiles), market, month,
+                          prices$timestamp, n)
+  demand <- shared$demand
+  solar <- shared$solar
+  seed <- NA
+  profile_info <- list(profiles = profiles, profile_file = shared$file, profile_sha256 = shared$sha256)
+}
 realized <- prices$price_usd_per_kwh
 multipliers <- c(1, 2, 5, 10)
 reserves <- c(R1 = 0.2, R2 = 0.4)
@@ -60,6 +74,6 @@ jsonlite::write_json(list(market = market, month = month, spec = "v1.0.1",
   households = n, seed = seed, reserve = as.list(reserves), spike_multipliers = multipliers,
   spike_rows = spikes, price_file = attr(prices, "filename"), price_sha256 = attr(prices, "sha256"),
   code_sha256 = as.list(setNames(vapply(files, digest::digest, character(1),
-                                   algo = "sha256", file = TRUE), files))),
+                                   algo = "sha256", file = TRUE), files)), profile_info = profile_info),
   file.path(out, "run.json"), auto_unbox = TRUE, pretty = TRUE)
 print(metrics, row.names = FALSE)
