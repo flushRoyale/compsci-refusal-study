@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batteries, AI and trust</title>
+<meta name="claude:search" content="A scroll-style story page presenting a two-person economics class project: whether pooling home solar batteries into a virtual power plant creates value in San Francisco and New York, and what AI changed about producing and checking that research. Large serif sentence headlines, one finding per section with text beside a clean chart and its source line, on a white page with solar orange and grid blue. Also called a long-form explainer, data story or project showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#141a21);--panel:light-dark(#f4f2ee,#1b232c);--ink:light-dark(#18212b,#eef1f4);--soft:light-dark(#56616c,#a8b2bd);
+ --rule:light-dark(#e1ddd5,#2c3742);--sun:light-dark(#c75b12,#e07a2c);--grid:light-dark(#2b5f9e,#5b93d8);--track:light-dark(#ebe7e0,#26313c);--mute:light-dark(#8d959d,#6f7a85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:40px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.lead{font-family:Newsreader,Georgia,serif;letter-spacing:-.015em}
+h1{font-weight:600;font-size:clamp(38px,5.2vw,64px);line-height:1.03;margin:0 0 20px}
+h2{font-weight:600;font-size:clamp(30px,3.4vw,44px);line-height:1.06;margin:0 0 16px}
+p{margin:0 0 14px;max-width:62ch}
+a{color:inherit;text-decoration-color:var(--sun);text-underline-offset:3px}
+.lead{font-weight:400;font-size:clamp(21px,2.1vw,27px);line-height:1.3;margin:0 0 22px;max-width:30ch}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.tag{display:block;color:var(--sun);font:600 15px/1 Inter,sans-serif;margin:0 0 14px}
+.src{font-size:14px;color:var(--soft);margin-top:16px;max-width:70ch}
+.src a{color:var(--ink);font-weight:500}
+/* the main desktop pattern: words left, picture right; one column on phones */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split.top{align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+/* hero */
+.hero{padding-top:clamp(20px,3vw,32px)}
+.hero .split{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.hero h1{font-size:clamp(38px,4.6vw,62px)}
+@media(max-width:900px){.hero .split{grid-template-columns:minmax(0,1fr)}}
+.brand{display:flex;gap:10px;align-items:center;font:600 15px/1.15 Inter,sans-serif;margin-bottom:clamp(28px,5vw,64px)}
+.brand i{font:italic 400 16px Newsreader,serif;display:block}
+.brand svg{flex:none}
+.heroart{width:100%;height:auto;display:block}
+.hero .lead{color:var(--sun)}
+.cue{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font:600 15px Inter,sans-serif;color:var(--sun)}
+.who{font-size:14.5px;color:var(--soft);margin-top:22px}
+/* parts */
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin-top:8px}
+.parts a{display:block;text-decoration:none;padding:16px 18px 18px 0;min-height:44px}
+.parts b{display:block;font:600 23px/1.2 Newsreader,serif;margin-bottom:4px}
+.parts span{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* bar rows */
+.bars{display:grid;gap:12px}
+.row .lab{display:flex;justify-content:space-between;gap:12px;font-size:16px;margin-bottom:5px}
+.row .lab b{font-variant-numeric:tabular-nums}
+.track{height:14px;background:var(--track);border-radius:0 4px 4px 0}
+.fill{height:100%;border-radius:0 4px 4px 0;width:var(--w)}
+@keyframes grow{from{width:0}}
+@media(prefers-reduced-motion:no-preference){.fill{animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}}
+.group{font:600 14.5px Inter,sans-serif;color:var(--soft);margin:14px 0 -2px}
+.group:first-child{margin-top:0}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:18px 28px;margin:22px 0 6px}
+.fig b{display:block;font:600 clamp(32px,3.6vw,46px)/1.05 Newsreader,serif}
+.fig span{font-size:14.5px;color:var(--soft)}
+.fig.s b{color:var(--sun)}.fig.g b{color:var(--grid)}
+/* steps */
+.steps{border-top:1px solid var(--rule)}
+.steps div{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.steps b{font:600 21px Newsreader,serif;color:var(--sun)}
+.steps p{margin:0}
+/* charts */
+.chart{position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font:13px Inter,sans-serif;fill:var(--soft)}
+.chart .lbl{font-weight:600;font-size:14px;fill:var(--ink)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:13px/1.35 Inter,sans-serif;padding:6px 9px;border-radius:4px;white-space:nowrap;opacity:0;transform:translate(-50%,-115%);z-index:2}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--soft);margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.list{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.list li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.list li b{display:block}
+.list li span{font-size:15px;color:var(--soft)}
+.callout{border-left:4px solid var(--sun);padding:4px 0 4px 18px;margin:20px 0}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;border-top:2px solid var(--ink);margin-top:28px}
+.links a{display:block;padding:16px 18px 18px 0;text-decoration:none;min-height:44px}
+.links b{display:block;font:600 21px Newsreader,serif}
+.links span{font-size:15px;color:var(--soft)}
+footer{font-size:14px;color:var(--soft)}
+footer p{max-width:90ch}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="brand">
+   <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="12" width="12" height="19" rx="2" fill="var(--sun)"/><rect x="19" y="5" width="12" height="26" rx="2" fill="var(--grid)"/><rect x="21.5" y="2" width="7" height="3" rx="1" fill="var(--grid)"/><rect x="6" y="9" width="6" height="3" rx="1" fill="var(--sun)"/></svg>
+   <div>ECON 630 final project<i>Beyond Refusal</i></div>
+  </div>
+  <div class="split">
+   <div>
+    <h1>Can AI help two students produce research you can trust in four days?</h1>
+    <p class="lead">We tested it on one question: is a street of home batteries worth more pooled together than on its own?</p>
+    <a class="cue" href="#parts">Read the story <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+    <p class="who">Jhon Castro and Ian · ECON 630-02, LLM Foundations and Economic Applications · presented Tue Dec 15, 2026</p>
+   </div>
+   <svg class="heroart" viewBox="10 40 740 250" role="img" aria-labelledby="artT">
+    <title id="artT">A row of San Francisco houses with rooftop solar panels and a battery each, wired together into one virtual power plant that sells to the grid</title>
+    <circle cx="660" cy="60" r="26" fill="var(--sun)" opacity=".9"/>
+    <g stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round" fill="none"><g id="houses"></g><path d="M20 244 H740" stroke="var(--rule)" stroke-width="2"/></g>
+    <g id="wires"></g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<section class="band alt" id="parts">
+ <div class="wrap">
+  <h2>The project, in four parts.</h2>
+  <nav class="parts" aria-label="Parts of the story">
+   <a href="#question"><b>1. The question</b><span>What AI makes cheap, and what it doesn't</span></a>
+   <a href="#model"><b>2. The model</b><span>A virtual power plant on real 2026 prices</span></a>
+   <a href="#results"><b>3. The results</b><span>Where the value comes from</span></a>
+   <a href="#human"><b>4. What stayed human</b><span>The checks and the catches</span></a>
+  </nav>
+ </div>
+</section>
+
+<section class="band" id="question">
+ <div class="wrap split top">
+  <div>
+   <span class="tag">The question</span>
+   <h2>AI makes research cheap to produce. Trust is the expensive part.</h2>
+  </div>
+  <div>
+   <p class="lead" style="max-width:34ch">How does AI change the cost of producing reliable economic research, and what human skill is still needed?</p>
+   <p>We started on a different study: how a standard local language model and an "abliterated" copy with its refusals removed compare on safe questions and on benign coding tasks. We built the setup, the rules and one pilot. Then, four days before the talk, we asked a bigger question and pointed the AI tools at a real piece of economics instead, keeping a log of every step, time, mistake and decision along the way.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap split">
+  <div>
+   <h2>We changed direction in one evening.</h2>
+   <p>Steps recorded in the project's process log, by day. Part 1 ran Dec 2–5. On the evening of Dec 11 we pivoted, and Part 2 went from idea to two working models by Dec 14.</p>
+   <p class="src">Source: <a href="../report/process_log.csv">process log</a> and <a href="../report/process_log_codex.csv">Codex log</a>. Each step counts once. Clock records, not hours worked.</p>
+  </div>
+  <div class="chart" id="cDays" aria-label="Bar chart of logged steps per day, Dec 1 to Dec 14"></div>
+ </div>
+</section>
+
+<section class="band" id="model">
+ <div class="wrap split top">
+  <div>
+   <span class="tag">The model</span>
+   <h2>A virtual power plant pools home batteries and sells as one.</h2>
+   <p>Picture 100 homes in San Francisco, each with rooftop solar and a 10 kWh battery that charges and discharges at up to 5 kW. One home on its own is too small to sell into the wholesale electricity market: the grid operator wants offers of at least 100 kW. A hundred homes together can. That group is a virtual power plant, or VPP.</p>
+  </div>
+  <div>
+   <div class="steps" id="scen"></div>
+   <p class="src">The model is a linear program: it picks when each battery charges and discharges to make the cheapest plan, hour by hour. Full math: <a href="../vpp/SPEC.md">the spec (v1.0.1)</a>. The 100 kW rule: CAISO tariff §4.17.5.1, checked in <a href="../vpp/SOURCES_CHECK.md">our source notes</a>.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap split">
+  <div>
+   <h2>Two markets: San Francisco dips below zero, New York spikes.</h2>
+   <p>Every day in our five months, from the cheapest hour to the dearest. San Francisco's midday solar glut pushes prices below zero on some days. New York's summer evenings spike far higher. A battery earns from that spread.</p>
+   <div class="figs" id="figsMkt"></div>
+   <p class="src">Real 2026 day-ahead prices: CAISO (San Francisco, SLAP_PGSF-APND) and NYISO (zone N.Y.C.), April, June, July, August and October, cleaned in <a href="../vpp/data/">vpp/data</a>.</p>
+  </div>
+  <div class="chart" id="cRange" aria-label="Daily lowest and highest wholesale price in San Francisco and New York, five months"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap split">
+  <div>
+   <h2>On an average day, power is cheap at midday and dear in the evening.</h2>
+   <p>That daily gap is what a battery earns from: charge on cheap solar hours, sell in the evening peak. San Francisco is the main market and New York the comparison. Household demand and solar are simulated, and labelled as such.</p>
+   <p class="src">Average day-ahead price by local hour, five months pooled. Same sources as above.</p>
+  </div>
+  <div class="chart" id="cPrice" aria-label="Line chart of the average wholesale price by hour of day in San Francisco and New York"></div>
+ </div>
+</section>
+
+<section class="band alt" id="results">
+ <div class="wrap split">
+  <div>
+   <span class="tag">The results</span>
+   <h2>Pooling is worth about $125 a year per home in San Francisco, and $306 in New York.</h2>
+   <p>That is when a home earns nothing for its exports on its own. If it can already sell at half the wholesale price, the gain shrinks. If it can sell at the full price, the gain disappears.</p>
+   <p class="src">Value of joining the VPP per home per year, mean of the five months scaled to a year. Wholesale value with simulated homes, not a bill. Source: <a href="../vpp/results/R/">R runs on the shared households</a>.</p>
+  </div>
+  <div>
+   <div class="bars" id="cValue"></div>
+   <div class="key"><span><i style="background:var(--sun)"></i>San Francisco</span><span><i style="background:var(--grid)"></i>New York</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap split">
+  <div>
+   <h2>The value comes from market access, not from coordinating the batteries.</h2>
+   <p>When a home earns the same export price alone as the group does, the group's plan is exactly the sum of the homes' own plans, and the gain is zero. So in our model, pooling pays because it opens a market, not because it schedules batteries more cleverly.</p>
+   <div class="figs">
+    <div class="fig s"><b>4.0 years</b><span>to earn back a $500 sign-up bonus in San Francisco</span></div>
+    <div class="fig g"><b>1.6 years</b><span>in New York, where evening prices spike more</span></div>
+   </div>
+   <p class="src">The $500 is the sign-up gift of one real program (Sunrun / Ava Resilient Home), used as an example. Source: <a href="../vpp/results/R/">R runs</a>, <a href="../vpp/SOURCES_CHECK.md">source notes</a>.</p>
+  </div>
+  <div>
+   <div class="chart" id="cMonths" aria-label="Bar chart of the value per home by month, San Francisco and New York"></div>
+   <p class="src">Value per home per year by month, no export credit for a home on its own.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap split">
+  <div>
+   <h2>A bigger safety reserve costs money and buys little protection.</h2>
+   <p>We planned the batteries on last week's prices and settled the plan at the prices that actually happened, once with 20% of each battery held back and once with 40%. Holding more back raised the average daily cost in both cities. It barely helped San Francisco's worst day and made New York's worst day worse.</p>
+   <p class="src">Whole fleet of 100 homes, dollars per day: San Francisco in April (cost), New York in July (net revenue). Source: <a href="../vpp/results/R/risk_py-profiles-1_sf_2026-04/summary.csv">SF run</a>, <a href="../vpp/results/R/risk_py-profiles-1_nyc_2026-07/summary.csv">NYC run</a>, protocol in <a href="../vpp/RISK_RUN_PLAN.md">the risk plan</a>.</p>
+  </div>
+  <div>
+   <div class="bars" id="cReserve"></div>
+   <div class="key"><span><i style="background:var(--mute)"></i>20% reserve</span><span><i style="background:var(--sun)"></i>40% reserve</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap split top">
+  <div>
+   <span class="tag">The caveat</span>
+   <h2>In California, homes already earn more than wholesale for their exports.</h2>
+  </div>
+  <div>
+   <p>Our model gives a home on its own nothing for exports, or a share of the wholesale price. Ian pointed out that California's net billing tariff already pays solar homes for exports, and in 2026 it pays more than the wholesale price, especially in the evening. California's grid operator also bars being paid twice for the same energy. So for a real Californian home, a VPP has to earn on top of net billing, through program payments for helping on stressed grid days.</p>
+   <div class="callout"><p style="margin:0">We wrote that version of the model (a "v1.1" with PG&amp;E's tariffs and a program like its emergency load reduction program) but kept it as next work: building and checking it twice would have taken the time we needed to check the main result.</p></div>
+   <p class="src">Source: <a href="../vpp/PROPOSAL_v1.1.md">Ian's proposal</a>; CAISO tariff §4.17.3(g); PG&amp;E net billing export rates, in <a href="../vpp/SOURCES_CHECK.md">source notes</a>. Other limits: simulated demand and solar, five months scaled to a year, New York's 10 kW-per-device rule, and same-hour charging at negative prices (about 3% of the value at most).</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="human">
+ <div class="wrap split">
+  <div>
+   <span class="tag">What stayed human</span>
+   <h2>Two models, built apart, give the same answer.</h2>
+   <p>Jhon built the model in R with AI agents; Ian built it again in Python from the same written spec, without looking at the R code or results. Both read the same prices and the same simulated homes. The formal test on total cost is the last step before the talk.</p>
+   <p class="src">Source: <a href="../vpp/VALIDATION.md">validation record</a>, <a href="../vpp/R/">R</a> and <a href="../vpp/python/">Python</a> code. Twice, two AI agents (Codex and Claude Code) built the same task separately; we kept the losing build as evidence (<a href="../project/PARALLEL_BUILDS.md">protocol</a>).</p>
+  </div>
+  <div class="figs" id="figsBuild"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap split top">
+  <div>
+   <h2>People caught the errors that would have changed the answer.</h2>
+   <p>The AI tools did most of the mechanical work: data cleaning, two model builds, tests, reruns, pages and drafts. Every mistake we caught is logged with who caught it. The biggest one came from knowing the field, not from a test.</p>
+   <div class="figs" id="figsLog"></div>
+  </div>
+  <div>
+   <ul class="list">
+    <li><b>Exports are not worth zero in California</b><span>The AI-drafted design missed net billing. Caught by Ian; confirmed in the tariffs.</span></li>
+    <li><b>The two models had different homes</b><span>The spec never fixed demand and solar. Caught by Ian before the cross-check.</span></li>
+    <li><b>A test formula was wrong at negative prices</b><span>Caught by Codex on real prices; fixed in spec v1.0.1.</span></li>
+    <li><b>"Random" run IDs that repeat</b><span>Caught by Claude Code in its own output; Codex missed it.</span></li>
+    <li><b>Guessed times in the log</b><span>Written by Claude Code, caught by rereading, corrected to recorded times.</span></li>
+   </ul>
+   <p class="src">Source: <a href="../report/index.html">process report</a>, "AI mistakes caught", and the rows marked as mistakes in the <a href="../report/process_log.csv">process log</a>.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <span class="tag">The answer</span>
+  <h2 style="max-width:22ch">AI made building and checking cheap. Judgment stayed human.</h2>
+  <p class="lead" style="max-width:44ch">Two models, two agents and exact reruns in four days. Knowing what the model leaves out, and deciding what the numbers can claim, still took people.</p>
+  <nav class="links" aria-label="Project files">
+   <a href="../deck/"><b>The slides</b><span>The 8-minute talk, with notes (press P)</span></a>
+   <a href="../final-paper/"><b>The paper</b><span>The full write-up, every number sourced</span></a>
+   <a href="../report/"><b>The process report</b><span>Timeline, decisions, mistakes caught</span></a>
+   <a href="https://github.com/flushRoyale/compsci-refusal-study"><b>The code and data</b><span>R, Python, results, logs</span></a>
+  </nav>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>Jhon Castro and Ian, ECON 630-02, University of San Francisco, Fall 2026. Results are preliminary until the R vs Python cross-check (T7) passes. Wholesale values for simulated homes, not household bills. Built with Claude Code and Codex; every number comes from <a href="data.json">a data file</a> generated from the result files.</p>
+ </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+{
+const D = window.STORY || null;
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = v => (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
+
+/* hero drawing: houses with panels and batteries, wired into one plant */
+{
+ const g = $('#houses'), w = $('#wires'); let h = '', ww = '';
+ const xs = [30, 128, 226, 324, 422, 520];
+ xs.forEach((x, i) => {
+  const top = 112 + (i % 2) * 12, base = 244;
+  h += `<path d="M${x} ${base} V${top + 30} L${x + 39} ${top} L${x + 78} ${top + 30} V${base} Z" fill="var(--panel)"/>`;
+  h += `<path d="M${x + 12} ${top + 26} L${x + 34} ${top + 9} L${x + 50} ${top + 21} L${x + 28} ${top + 38} Z" fill="var(--grid)" opacity=".9"/>`;
+  h += `<path d="M${x + 18} ${top + 25} L${x + 42} ${top + 15}" stroke="var(--panel)" stroke-width="1"/>`;
+  h += `<rect x="${x + 14}" y="${top + 54}" width="16" height="22" fill="var(--bg)"/><rect x="${x + 48}" y="${top + 54}" width="16" height="22" fill="var(--bg)"/>`;
+  h += `<rect x="${x + 30}" y="${base - 34}" width="18" height="34" fill="var(--bg)"/>`;
+  h += `<rect x="${x + 62}" y="${base - 26}" width="10" height="22" rx="2" fill="var(--sun)" stroke="none"/>`;
+  ww += `<path d="M${x + 67} ${base + 4} V${base + 24} H680" stroke="var(--sun)" stroke-width="1.6" fill="none" opacity=".8"/>`;
+ });
+ ww += `<path d="M680 268 V180" stroke="var(--sun)" stroke-width="2" fill="none"/>`;
+ ww += `<path d="M664 270 L680 140 L696 270 M670 225 H690 M674 190 H686" stroke="var(--ink)" stroke-width="1.6" fill="none"/>`;
+ ww += `<text x="680" y="128" text-anchor="middle" style="font:600 14px Inter,sans-serif" fill="var(--ink)">grid</text>`;
+ g.innerHTML = h; w.innerHTML = ww;
+}
+
+/* scenarios */
+$('#scen').innerHTML = [
+ ['S1', 'No solar, no battery: every hour is bought from the grid.'],
+ ['S2', 'Solar, no battery: use your own power, export the rest.'],
+ ['S3', 'Solar and a battery, each home on its own.'],
+ ['S4', 'The same homes pooled into one VPP that sells at the wholesale price.']
+].map(([k, t]) => `<div><b>${k}</b><p>${t}</p></div>`).join('');
+
+/* bar rows helper */
+const barRows = (rows, max) => rows.map(r => r.group ? `<div class="group">${esc(r.group)}</div>` :
+ `<div class="row"><div class="lab"><span>${esc(r.label)}</span><b>${esc(r.text)}</b></div><div class="track"><div class="fill" style="--w:${Math.max(0, r.v) / max * 100}%;background:${r.c}"></div></div></div>`).join('');
+const figs = list => list.map(([n, t, c]) => `<div class="fig ${c || ''}"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
+
+/* small SVG helpers */
+const tipFor = box => { const t = document.createElement('div'); t.className = 'tip'; box.appendChild(t); return t; };
+const showTip = (t, x, y, html) => { t.innerHTML = html; t.style.left = x + 'px'; t.style.top = y + 'px'; t.style.opacity = 1; };
+
+/* daily low-to-high price, one panel per market on one shared scale */
+function drawRange(box, mk) {
+ const W = box.clientWidth, PH = 170, GAP = 34, L = 48, B = 26, T = 22;
+ const H = T + PH * 2 + GAP + B;
+ const all = mk.flatMap(m => m.d.flatMap(r => [r[1], r[3]]));
+ const lo = Math.min(0, ...all), hi = Math.max(...all) * 1.04;
+ const days = mk[0].d.map(r => r[0]);
+ const monthOf = s => s.slice(0, 7);
+ const gaps = []; days.forEach((d, i) => { if (i && monthOf(d) !== monthOf(days[i - 1])) gaps.push(i); });
+ const slots = days.length + gaps.length * 3;
+ const xi = i => { let k = i + gaps.filter(g => g <= i).length * 3; return L + (k + .5) / slots * (W - L); };
+ const bw = Math.max(1.5, (W - L) / slots - 1.2);
+ let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Daily price range by market">`;
+ mk.forEach((m, k) => {
+  const top = T + k * (PH + GAP), y = v => top + PH - (v - lo) / (hi - lo) * PH;
+  [0, .25, .5, .75].filter(v => v <= hi).forEach(v => s += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" ${v === 0 ? 'stroke-width="1.5" stroke="var(--mute)"' : ''}/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v === 0 ? '$0' : '$' + v.toFixed(2)}</text>`);
+  s += `<text class="lbl" x="${L}" y="${top - 6}">${esc(m.name)}</text>`;
+  m.d.forEach((r, i) => {
+   const x = xi(i) - bw / 2, y1 = y(r[3]), y0 = y(r[1]);
+   s += `<rect class="hit" data-k="${k}" data-i="${i}" x="${x}" y="${Math.min(y1, y0)}" width="${bw}" height="${Math.max(2, Math.abs(y0 - y1))}" rx="${Math.min(2, bw / 2)}" fill="${m.c}"/>`;
+  });
+ });
+ const names = {"04": 'Apr', "06": 'Jun', "07": 'Jul', "08": 'Aug', "10": 'Oct'};
+ [0, ...gaps].forEach(i => s += `<text x="${xi(i) - bw / 2}" y="${H - 6}">${names[days[i].slice(5, 7)] || ''}</text>`);
+ s += `</svg>`;
+ box.innerHTML = s; const t = tipFor(box);
+ box.querySelectorAll('.hit').forEach(el => {
+  const m = mk[+el.dataset.k], r = m.d[+el.dataset.i];
+  el.addEventListener('mousemove', e => { const b = box.getBoundingClientRect(); showTip(t, e.clientX - b.left, e.clientY - b.top, `${esc(m.name)}, ${esc(r[0])}<br>low $${r[1].toFixed(3)} · average $${r[2].toFixed(3)} · high $${r[3].toFixed(3)} per kWh`); });
+  el.addEventListener('mouseleave', () => t.style.opacity = 0);
+ });
+}
+
+function drawDays(box, days) {
+ const W = box.clientWidth, H = 220, L = 30, B = 26, T = 10;
+ const max = Math.max(...days.map(d => d.n)), bw = (W - L) / days.length;
+ const y = v => H - B - v / max * (H - B - T);
+ let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Logged steps per day">`;
+ [0, Math.round(max / 2), max].forEach(v => s += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`);
+ days.forEach((d, i) => {
+  const x = L + i * bw + 3, w = Math.max(2, bw - 6), hot = d.day === 11;
+  s += `<g class="hit" data-i="${i}"><rect x="${L + i * bw}" y="${T}" width="${bw}" height="${H - B - T}" fill="transparent"/>`;
+  if (d.n) s += `<path d="M${x} ${H - B} V${y(d.n) + 4} q0 -4 4 -4 H${x + w - 4} q4 0 4 4 V${H - B} Z" fill="${hot ? 'var(--sun)' : 'var(--grid)'}"/>`;
+  s += `</g>`;
+  if (W > 520 || i % 2 === 0) s += `<text x="${x + w / 2}" y="${H - 8}" text-anchor="middle">${i === 0 ? 'Dec ' : ''}${d.day}</text>`;
+ });
+ const k = days.findIndex(d => d.day === 11);
+ if (k >= 0) s += `<text class="lbl" x="${L + k * bw + bw / 2}" y="${y(days[k].n) - 8}" text-anchor="middle" style="fill:var(--sun)">pivot</text>`;
+ s += `</svg>`;
+ box.innerHTML = s; const t = tipFor(box);
+ box.querySelectorAll('.hit').forEach(g => {
+  const d = days[+g.dataset.i];
+  g.addEventListener('mousemove', e => { const r = box.getBoundingClientRect(); showTip(t, e.clientX - r.left, e.clientY - r.top, `Dec ${d.day}: <b>${d.n}</b> steps`); });
+  g.addEventListener('mouseleave', () => t.style.opacity = 0);
+ });
+}
+
+function drawLines(box, series, unit) {
+ const W = box.clientWidth, H = 260, L = 44, R = 92, B = 28, T = 14;
+ const all = series.flatMap(s => s.v), max = Math.max(...all) * 1.08, min = Math.min(0, ...all);
+ const x = h => L + h / 23 * (W - L - R), y = v => H - B - (v - min) / (max - min) * (H - B - T);
+ let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Average price by hour of day">`;
+ const ticks = [0, max / 2, max * .92].map(v => Math.round(v * 100) / 100);
+ ticks.forEach(v => s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">$${v.toFixed(2)}</text>`);
+ [0, 6, 12, 18, 23].forEach(h => s += `<text x="${x(h)}" y="${H - 8}" text-anchor="middle">${h === 0 ? 'midnight' : h === 12 ? 'noon' : h + ':00'}</text>`);
+ const ends = series.map(sr => y(sr.v[23]));
+ if (Math.abs(ends[0] - ends[1]) < 16) { const m = (ends[0] + ends[1]) / 2; ends[0] = m + (ends[0] > ends[1] ? 9 : -9); ends[1] = m + (ends[0] > m ? -9 : 9); }
+ series.forEach((sr, k) => {
+  s += `<path d="${sr.v.map((v, h) => (h ? 'L' : 'M') + x(h).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ')}" fill="none" stroke="${sr.c}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  s += `<text class="lbl" x="${W - R + 8}" y="${ends[k] + 4}" >${esc(sr.name)}</text>`;
+ });
+ s += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--soft)" opacity="0"/>`;
+ s += `<rect class="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - B - T}" fill="transparent"/></svg>`;
+ box.innerHTML = s; const t = tipFor(box), xh = box.querySelector('.xh');
+ const hit = box.querySelector('.hit');
+ hit.addEventListener('mousemove', e => {
+  const r = box.getBoundingClientRect(), h = Math.max(0, Math.min(23, Math.round((e.clientX - r.left - L) / (W - L - R) * 23)));
+  xh.setAttribute('x1', x(h)); xh.setAttribute('x2', x(h)); xh.setAttribute('opacity', .5);
+  showTip(t, x(h), T + 10, `${h}:00 · ` + series.map(sr => `${esc(sr.name)} $${sr.v[h].toFixed(3)}`).join(' · ') + ` ${unit}`);
+ });
+ hit.addEventListener('mouseleave', () => { t.style.opacity = 0; xh.setAttribute('opacity', 0); });
+}
+
+function drawMonths(box, data) {
+ const W = box.clientWidth, H = 230, L = 40, B = 28, T = 16, months = data[0].m.map(m => m.label);
+ const max = Math.max(...data.flatMap(d => d.m.map(m => m.v))) * 1.1, gw = (W - L) / months.length, bw = Math.min(28, (gw - 14) / 2);
+ const y = v => H - B - v / max * (H - B - T);
+ let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Value per home by month">`;
+ [0, Math.round(max / 2 / 100) * 100].forEach(v => s += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">$${v}</text>`);
+ months.forEach((mo, i) => {
+  const cx = L + i * gw + gw / 2;
+  data.forEach((d, k) => {
+   const v = d.m[i].v, x = cx - bw - 1 + k * (bw + 2);
+   s += `<g class="hit" data-k="${k}" data-i="${i}"><rect x="${x - 2}" y="${T}" width="${bw + 4}" height="${H - B - T}" fill="transparent"/><path d="M${x} ${H - B} V${y(v) + 4} q0 -4 4 -4 H${x + bw - 4} q4 0 4 4 V${H - B} Z" fill="${d.c}"/></g>`;
+  });
+  s += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${esc(mo)}</text>`;
+ });
+ s += `</svg>`; box.innerHTML = s; const t = tipFor(box);
+ box.querySelectorAll('.hit').forEach(g => {
+  const d = data[+g.dataset.k], m = d.m[+g.dataset.i];
+  g.addEventListener('mousemove', e => { const r = box.getBoundingClientRect(); showTip(t, e.clientX - r.left, e.clientY - r.top, `${esc(d.name)}, ${esc(m.label)}: <b>${usd(m.v)}</b> per home per year`); });
+  g.addEventListener('mouseleave', () => t.style.opacity = 0);
+ });
+}
+
+/* data -> page: story/data.js is made from data.json by make_datajs.py */
+if (D) {
+ const S = D, C = {sf: 'var(--sun)', nyc: 'var(--grid)'};
+ const v = S.value, vmax = Math.max(v.sf[0], v.nyc[0]);
+ const lab = ['Nothing for exports on its own', 'Half the wholesale price', 'The full wholesale price'];
+ $('#cValue').innerHTML = barRows(lab.flatMap((l, i) => [{group: l}, {label: 'San Francisco', v: v.sf[i], text: usd(v.sf[i]), c: C.sf}, {label: 'New York', v: v.nyc[i], text: usd(v.nyc[i]), c: C.nyc}]), vmax);
+ const rs = S.reserve, rmax = Math.max(...[rs.sf.mean, rs.sf.worst, rs.nyc.mean, rs.nyc.worst].flat().map(Math.abs));
+ const rrow = (label, a, c) => ({label, v: Math.abs(a), text: usd(a), c});
+ const pair = (g, a) => [{group: g}, rrow('20% reserve', a[0], 'var(--mute)'), rrow('40% reserve', a[1], 'var(--sun)')];
+ $('#cReserve').innerHTML = barRows([
+  ...pair('San Francisco, April: average daily cost', rs.sf.mean), ...pair("San Francisco, April: worst day's cost", rs.sf.worst),
+  ...pair('New York, July: average daily net revenue', rs.nyc.mean), ...pair("New York, July: worst day's net revenue", rs.nyc.worst)
+ ], rmax);
+ $('#figsBuild').innerHTML = figs(S.build);
+ $('#figsLog').innerHTML = figs(S.log);
+ $('#figsMkt').innerHTML = figs(S.mkt);
+ const draw = () => {
+  drawDays($('#cDays'), S.days);
+  drawRange($('#cRange'), [{name: 'San Francisco', d: S.range.sf, c: C.sf}, {name: 'New York', d: S.range.nyc, c: C.nyc}]);
+  drawLines($('#cPrice'), [{name: 'San Francisco', v: S.price.sf, c: C.sf}, {name: 'New York', v: S.price.nyc, c: C.nyc}], 'per kWh');
+  drawMonths($('#cMonths'), [{name: 'San Francisco', m: S.months.sf, c: C.sf}, {name: 'New York', m: S.months.nyc, c: C.nyc}]);
+ };
+ draw();
+ let last = 0; const ro = new ResizeObserver(() => { const w = $('#cRange').clientWidth; if (w !== last) { last = w; draw(); } }); ro.observe(document.body);
+} else {
+ document.querySelectorAll('.chart,.bars').forEach(el => el.innerHTML = '<p class="src">Chart data did not load (data.js).</p>');
+}
+}
+</script>
+</body>
+</html>
