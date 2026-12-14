@@ -199,7 +199,7 @@ footer p{max-width:90ch}
    <span class="tag">The results</span>
    <h2>Pooling is worth about $125 a year per home in San Francisco, and $306 in New York.</h2>
    <p>That is when a home earns nothing for its exports on its own. If it can already sell at half the wholesale price, the gain shrinks. If it can sell at the full price, the gain disappears.</p>
-   <p class="src">Value of joining the VPP per home per year, mean of the five months scaled to a year. Wholesale value with simulated homes, not a bill. Source: <a href="../vpp/results/R/">R runs on the shared households</a>.</p>
+   <p class="src">Value of joining the VPP per home per year: the cost of S3 minus the cost of S4, mean of the five months scaled to a year. Wholesale value with simulated homes, not a bill. Source: <a href="../vpp/results/R/">R runs on the shared households</a>.</p>
   </div>
   <div>
    <div class="bars" id="cValue"></div>
@@ -365,7 +365,8 @@ $('#scen').innerHTML = [
  ['S1', 'No solar, no battery: every hour is bought from the grid.'],
  ['S2', 'Solar, no battery: use your own power, export the rest.'],
  ['S3', 'Solar and a battery, each home on its own.'],
- ['S4', 'The same homes pooled into one VPP that sells at the wholesale price.']
+ ['S4', 'The same homes pooled into one VPP that sells at the wholesale price.'],
+ ['S4n', 'The same pool, still paid only what a home alone gets: separates coordinating the batteries from market access.']
 ].map(([k, t]) => `<div><b>${k}</b><p>${t}</p></div>`).join('');
 
 /* bar rows helper */
