@@ -1,0 +1,12 @@
+scenario,strategy,stress,total_cost,energy_cost,peak_cost,peak_kW,export_kWh,curtailed_kWh,simultaneous_hours,below_min_bid_hours,cvar95,worst_case,data,simultaneous_clock_hours,alpha
+S1,NA,NA,3327.23047067481,3327.23047067481,0,150.384618,0,0,0,NA,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), shared synthetic demand and solar (py-profiles-1)",0,
+S2,NA,NA,2368.24498585035,2368.24498585035,0,150.384618,0,28957.933242,0,NA,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), shared synthetic demand and solar (py-profiles-1)",0,0.0
+S3,NA,NA,841.52867731723,841.52867731723,0,293.457719772853,0,5664.68969801662,0,NA,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), shared synthetic demand and solar (py-profiles-1)",0,0.0
+S4,NA,NA,32.0066437132295,32.0066437132295,0,643.381056,49846.4013209997,0,0,85,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), shared synthetic demand and solar (py-profiles-1)",0,
+S4n,NA,NA,841.52867731723,841.52867731723,0,293.457719772853,0,5664.68969801662,0,0,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), shared synthetic demand and solar (py-profiles-1)",0,0.0
+S2,NA,NA,1750.0599870065,1750.0599870065,0,150.384618,28957.933242,0,0,NA,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), shared synthetic demand and solar (py-profiles-1)",0,0.5
+S3,NA,NA,633.765807373808,633.765807373808,0,327.829411797784,7477.173259729,0,0,NA,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), shared synthetic demand and solar (py-profiles-1)",0,0.5
+S4n,NA,NA,633.765807373808,633.765807373808,0,327.829411797784,7477.173259729,0,0,143,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), shared synthetic demand and solar (py-profiles-1)",0,0.5
+S2,NA,NA,1131.87498816264,1131.87498816264,0,150.384618,28957.933242,0,0,NA,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), shared synthetic demand and solar (py-profiles-1)",0,1.0
+S3,NA,NA,32.0066437132295,32.0066437132295,0,643.381056,49846.4013209997,0,0,NA,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), shared synthetic demand and solar (py-profiles-1)",0,1.0
+S4n,NA,NA,32.0066437132295,32.0066437132295,0,643.381056,49846.4013209997,0,0,85,NA,NA,"real prices (CAISO SLAP_PGSF-APND / NYISO N.Y.C.), shared synthetic demand and solar (py-profiles-1)",0,1.0

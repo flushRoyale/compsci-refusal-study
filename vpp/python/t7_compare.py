@@ -128,6 +128,58 @@ def auto_pairs(py_root: Path, stamp: str, r_root: Path) -> tuple[list, list]:
     return pairs, unpaired
 
 
+def merge_r_per_alpha(folders: list[Path], out: Path) -> Path:
+    """R writes one folder per alpha (alpha in run.json, no alpha column). Merge one market-month's
+    folders into the SPEC §9 layout: S2/S3/S4n keyed by alpha, S1 and S4 (alpha-independent) once,
+    taken from the lowest alpha. Returns the merged folder and writes r_consistency.csv, which checks
+    that S1 and S4 total_cost agree across the alpha folders (rel 1e-9)."""
+    out.mkdir(parents=True, exist_ok=True)
+    summ, val, cons, src = [], [], [], []
+    folders = sorted(folders, key=lambda d: float(json.loads((d / "run.json").read_text())["alpha"]))
+    first = {}
+    for d in folders:
+        a = float(json.loads((d / "run.json").read_text())["alpha"])
+        src.append({"alpha": a, "folder": d.name})
+        s = pd.read_csv(d / "summary.csv", dtype=str, keep_default_na=False)
+        for _, r in s.iterrows():
+            sc = r["scenario"]
+            if sc in ("S1", "S4"):
+                tc = float(r["total_cost"])
+                if sc not in first:
+                    first[sc] = tc
+                    summ.append({**r.to_dict(), "alpha": ""})
+                ok, diff, tol = close(tc, first[sc], 1e-9, 1e-9)
+                cons.append({"scenario": sc, "alpha_folder": a, "total_cost": tc, "first": first[sc], "passed": ok})
+            else:
+                summ.append({**r.to_dict(), "alpha": a})
+        v = pd.read_csv(d / "value.csv", dtype=str, keep_default_na=False)
+        val += v.to_dict("records")
+    pd.DataFrame(summ).to_csv(out / "summary.csv", index=False)
+    pd.DataFrame(val).to_csv(out / "value.csv", index=False)
+    pd.DataFrame(cons).to_csv(out / "r_consistency.csv", index=False)
+    pd.DataFrame(src).to_csv(out / "r_sources.csv", index=False)
+    return out
+
+
+def per_alpha_pairs(py_root: Path, stamp: str, r_root: Path, r_glob: str, merged_root: Path):
+    groups = {}
+    for d in sorted(r_root.glob(r_glob)):
+        if (d / "run.json").exists() and (d / "summary.csv").exists():
+            j = json.loads((d / "run.json").read_text())
+            groups.setdefault((str(j["market"]).upper(), j["month"]), []).append(d)
+    pairs, unpaired = [], []
+    for py_dir in sorted(py_root.glob(f"{stamp}_*")):
+        if not (py_dir / "summary.csv").exists():
+            continue
+        market, month = market_month(py_dir)
+        g = groups.get((market.upper(), month), [])
+        if not g:
+            unpaired.append((py_dir.name, f"no R folder for {market} {month}"))
+            continue
+        pairs.append((py_dir, merge_r_per_alpha(g, merged_root / f"R_merged_{market}_{month}")))
+    return pairs, unpaired
+
+
 def main(argv=None) -> int:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -138,11 +190,19 @@ def main(argv=None) -> int:
     ap.add_argument("--rel", type=float, default=REL_TOL)
     ap.add_argument("--abs", dest="abs_", type=float, default=ABS_TOL)
     ap.add_argument("--out", help="folder for t7_comparison.csv and t7_summary.json")
+    ap.add_argument("--r-per-alpha", action="store_true",
+                    help="R layout: one folder per alpha, alpha in run.json; merged into the §9 layout under --out")
+    ap.add_argument("--r-glob", default="*", help="with --r-per-alpha: which R folders to use, e.g. '*py-profiles-1_a*'")
     a = ap.parse_args(argv)
 
     pairs = [(Path(p), Path(r)) for p, r in a.pair]
     unpaired = []
-    if a.py_stamp:
+    if a.py_stamp and a.r_per_alpha:
+        if not a.out:
+            ap.error("--r-per-alpha needs --out (merged R tables are written there)")
+        more, unpaired = per_alpha_pairs(Path(a.py_root), a.py_stamp, Path(a.r_root), a.r_glob, Path(a.out))
+        pairs += more
+    elif a.py_stamp:
         more, unpaired = auto_pairs(Path(a.py_root), a.py_stamp, Path(a.r_root))
         pairs += more
     if not pairs:
@@ -153,9 +213,11 @@ def main(argv=None) -> int:
     t7 = df[df.kind == "T7"]
     n_fail = int((~t7.passed.astype(bool)).sum())
     info_diff = int((df[df.kind == "info"].note == "differs (info only)").sum())
-    summary = {"pairs": len(pairs), "t7_rows": len(t7), "t7_failed": n_fail, "info_rows_differing": info_diff,
+    cons = [pd.read_csv(r / "r_consistency.csv") for _, r in pairs if (r / "r_consistency.csv").exists()]
+    r_cons_failed = int((~pd.concat(cons).passed.astype(bool)).sum()) if cons else 0
+    summary = {"pairs": len(pairs), "r_alpha_folders_inconsistent": r_cons_failed, "t7_rows": len(t7), "t7_failed": n_fail, "info_rows_differing": info_diff,
                "unpaired_python_runs": [n for n, _ in unpaired], "rel_tol": a.rel, "abs_tol": a.abs_,
-               "passed": n_fail == 0 and not unpaired}
+               "passed": n_fail == 0 and not unpaired and r_cons_failed == 0}
     print(json.dumps(summary, indent=2))
     if n_fail:
         print(t7[~t7.passed.astype(bool)][["pair", "key", "python", "R", "abs_diff", "tol", "note"]].to_string(index=False))

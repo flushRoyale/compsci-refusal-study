@@ -82,3 +82,25 @@ def test_auto_pairing_and_cli(tmp_path, copy):
     pairs, unpaired = t7.auto_pairs(RUN.parent, "20261213T090325Z", r_root)
     assert [p.name for p, _ in pairs] == ["20261213T090325Z_SF_2026-04"]
     assert len(unpaired) == 9                        # the other market-months have no R folder here
+
+
+def test_r_per_alpha_layout_is_merged(tmp_path):
+    """R-like layout: one folder per alpha, alpha only in run.json, S1 and S4 repeated in each."""
+    if not RUN.exists():
+        pytest.skip("published Python run not present")
+    s = pd.read_csv(RUN / "summary.csv", dtype=str, keep_default_na=False)
+    v = pd.read_csv(RUN / "value.csv", dtype=str, keep_default_na=False)
+    r_root = tmp_path / "R"
+    for a in ("0.0", "0.5", "1.0"):
+        d = r_root / f"x_py-profiles-1_a{a}_sf_2026-04"
+        d.mkdir(parents=True)
+        rows = s[(s.alpha == a) | (s.alpha == "")].drop(columns="alpha")
+        rows.to_csv(d / "summary.csv", index=False)
+        v[(v.alpha == a) & (v.beta == "0.0")].to_csv(d / "value.csv", index=False)
+        (d / "run.json").write_text(f'{{"market": "sf", "month": "2026-04", "alpha": {a}}}')
+    pairs, unpaired = t7.per_alpha_pairs(RUN.parent, "20261213T090325Z", r_root, "*", tmp_path / "m")
+    assert len(pairs) == 1 and len(unpaired) == 9
+    df = t7.compare_runs(*pairs[0])
+    t = df.query("kind == 'T7'")
+    assert len(t) == 11 and t.passed.all()
+    assert pd.read_csv(pairs[0][1] / "r_consistency.csv").passed.all()
