@@ -25,7 +25,7 @@ ECON 630-02 (LLM Foundations and Economic Applications) final project by Jhon Ca
   R and Python give these numbers independently. In our model the value comes from market access, not from coordinating the batteries. Holding a larger battery reserve (40% vs 20%) raises average cost and barely helps on the worst day.
 - **Who gets the value (Program A):** with a $500 upfront payment, the home gets 40% of ten-year value in SF and 16% in NYC; the aggregator keeps the rest and carries the price risk. Computed by Ian in Python (`vpp/python/program_a.py`), checked against an independent R-side computation (`vpp/analysis/program_a/`, 144/144 rows). Program B (pay only in grid emergencies) is next work.
 - **How we present:** from the story page (decision D29): open `story/?present`, then ↓ / ↑ move one section at a time. The deck is the archive.
-- **Caveat:** these are wholesale values, not household bills. In California, net billing already pays households more than the wholesale price for exports. Ian's design for modeling that is [`vpp/PROPOSAL_v1.1.md`](vpp/PROPOSAL_v1.1.md), kept as next work.
+- **Caveat:** these are wholesale values, not household bills. In California, homes are already paid for exports through net billing, usually above the wholesale price (Ian fact-checked this against the CPUC avoided-cost documentation). New York is a price comparison only: its 10 kW-per-device rule would keep our 5 kW batteries out even when pooled. Ian's design for modeling that is [`vpp/PROPOSAL_v1.1.md`](vpp/PROPOSAL_v1.1.md), kept as next work.
 - Validation: [`vpp/VALIDATION.md`](vpp/VALIDATION.md). Decisions: [`report/index.html`](report/index.html) (D1–D28). Step log: [`report/process_log.csv`](report/process_log.csv).
 
 ## Reproduce

@@ -2619,16 +2619,16 @@
         "other": 0
       },
       "2026-12-14": {
-        "Jhon": 9,
-        "Ian": 1,
-        "Claude Code": 11,
-        "Codex": 4,
+        "Jhon": 22,
+        "Ian": 8,
+        "Claude Code": 31,
+        "Codex": 14,
         "ChatGPT": 0,
         "other": 0
       }
     },
-    "total_rows": 122,
-    "mistake_count": 18,
+    "total_rows": 152,
+    "mistake_count": 25,
     "mistakes": [
       {
         "id": "L19",
@@ -2711,6 +2711,36 @@
         "step": "Audit of the Codex paper run and review of the paper"
       },
       {
+        "id": "L105",
+        "date": "2026-12-14",
+        "step": "Data layer for the story page: build_data.py -> data.json, number checker check_story.py (merged from [Codex log C16])"
+      },
+      {
+        "id": "L113",
+        "date": "2026-12-14",
+        "step": "Jhon's decisions on the market access proposal recorded (SPEC change log, proposal); Program A computed from the Python runs as a second cross-check against…"
+      },
+      {
+        "id": "L126",
+        "date": "2026-12-14",
+        "step": "Paper made final: new section 'Who gets the value? Program A' (Ian's numbers), draft/preliminary status removed, T7 recorded, story page named as the…"
+      },
+      {
+        "id": "L128",
+        "date": "2026-12-14",
+        "step": "T10, R side: clean rerun of commit 8500fdc in a fresh clone (prices re-cleaned from raw, R tests, 30 shared-profile runs and 2 reserve runs, T7, Program A),…"
+      },
+      {
+        "id": "L129",
+        "date": "2026-12-14",
+        "step": "Fact check of the story page's net billing caveat (Ian: NBT is built on avoided costs, so is it really above wholesale?); caveat reworded; CPUC ACC 2026…"
+      },
+      {
+        "id": "L131",
+        "date": "2026-12-14",
+        "step": "Critique fixes applied (Jhon: all except point 6, the limits wording, kept as is): closing line no longer claims AI made research cheaper (time and money…"
+      },
+      {
         "id": "C15",
         "date": "2026-12-14",
         "step": "Write and verify the Dec 14 final paper draft"
@@ -2719,18 +2749,23 @@
         "id": "C16",
         "date": "2026-12-14",
         "step": "Build and verify the story page data layer and number checker"
+      },
+      {
+        "id": "C20",
+        "date": "2026-12-14",
+        "step": "Add Program A and final validation status to the paper"
       }
     ],
-    "decision_count": 28,
-    "last_decision_id": "D28",
+    "decision_count": 29,
+    "last_decision_id": "D29",
     "first_part2": {
       "timestamp": "2026-12-11T18:43:00",
       "id": "L16",
       "time_source": "file created"
     },
     "last_part2": {
-      "timestamp": "2026-12-14T12:29:00",
-      "id": "L106",
+      "timestamp": "2026-12-14T15:55:00",
+      "id": "L131",
       "time_source": "Mac clock (PST)"
     }
   },
@@ -2738,8 +2773,8 @@
     "r_result_folders": 32,
     "python_result_folders": 11,
     "r_test_files": 5,
-    "python_test_functions": 26,
-    "commit": "2d84fbe"
+    "python_test_functions": 27,
+    "commit": "92371e4"
   },
   "sources": {
     "headline": [
@@ -2858,6 +2893,8 @@
       "vpp/R/tests/testthat/test-risk.R",
       "vpp/python/conftest.py",
       "vpp/python/export_profiles.py",
+      "vpp/python/program_a.py",
+      "vpp/python/program_a_compare.py",
       "vpp/python/q8_cycling.py",
       "vpp/python/run.py",
       "vpp/python/t10_rerun.py",

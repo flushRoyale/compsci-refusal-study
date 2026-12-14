@@ -198,7 +198,7 @@ footer p{max-width:90ch}
   <div>
    <span class="tag">The results</span>
    <h2>Pooling is worth about $125 a year per home in San Francisco, and $306 in New York.</h2>
-   <p>That is when a home earns nothing for its exports on its own. If it can already sell at half the wholesale price, the gain shrinks. If it can sell at the full price, the gain disappears.</p>
+   <p>That is when a home earns nothing for its exports on its own. If it can already sell at half the wholesale price, the gain shrinks. If it can sell at the full price, the gain disappears. New York is a price comparison: its 10 kW-per-device rule would keep these 5 kW batteries out.</p>
    <p class="src">Value of joining the VPP per home per year: the cost of S3 minus the cost of S4, mean of the five months scaled to a year. Wholesale value with simulated homes, not a bill. Source: <a href="../vpp/results/R/">R runs on the shared households</a>.</p>
   </div>
   <div>
@@ -212,7 +212,7 @@ footer p{max-width:90ch}
  <div class="wrap split">
   <div>
    <h2>The value comes from market access, not from coordinating the batteries.</h2>
-   <p>When a home earns the same export price alone as the group does, the group's plan is exactly the sum of the homes' own plans, and the gain is zero. So in our model, pooling pays because it opens a market, not because it schedules batteries more cleverly.</p>
+   <p>When a home earns the same export price alone as the group does, the group's lowest cost equals the sum of the homes' own lowest costs, and the gain is zero. That part holds by design: with no peak charge and no shared grid limit, coordinating batteries cannot add value in this model. What the data decide is how large the market-access value is.</p>
    <p class="src">Source: <a href="../vpp/results/R/">R runs on the shared households</a>; the theory is in <a href="../vpp/SPEC.md">the spec</a> (test T6).</p>
   </div>
   <div>
@@ -226,7 +226,7 @@ footer p{max-width:90ch}
  <div class="wrap split">
   <div>
    <h2>A bigger safety reserve costs money and buys little protection.</h2>
-   <p>We planned the batteries on last week's prices and settled the plan at the prices that actually happened, once with 20% of each battery held back and once with 40%. Holding more back raised the average daily cost in both cities. It barely helped San Francisco's worst day and made New York's worst day worse.</p>
+   <p>We planned the batteries on last week's prices and settled the plan at the prices that actually happened, once with 20% of each battery held back and once with 40%. Holding more back raised the average daily cost in both cities. It barely improved the worst observed day in San Francisco and made New York's worst observed day worse. That is one month per city, not a measure of how often bad days happen.</p>
    <p class="src">Whole fleet of 100 homes, dollars per day: San Francisco in April (cost), New York in July (net revenue). Source: <a href="../vpp/results/R/risk_py-profiles-1_sf_2026-04/summary.csv">SF run</a>, <a href="../vpp/results/R/risk_py-profiles-1_nyc_2026-07/summary.csv">NYC run</a>, protocol in <a href="../vpp/RISK_RUN_PLAN.md">the risk plan</a>.</p>
   </div>
   <div>
@@ -272,7 +272,7 @@ footer p{max-width:90ch}
     <li><b>Five months, scaled to a year</b><span>April, June, July, August and October; no September or winter.</span></li>
     <li><b>Capacity payments</b><span>Being paid to stand ready at the peak (resource adequacy) is not counted, so value is understated.</span></li>
     <li><b>Charging at negative prices</b><span>The model can charge and discharge in the same hour; about 3% of the value at most.</span></li>
-    <li><b>Battery rules</b><span>New York wants at least 10 kW per device; our 5 kW batteries would not qualify there alone.</span></li>
+    <li><b>Battery rules</b><span>New York wants at least 10 kW per device, so our 5 kW batteries would not qualify even when pooled: New York is a price comparison, not a market this fleet could join.</span></li>
     <li><b>Who pays</b><span>Export credits and program payments come from other customers, so part of a home's gain is a transfer, not new value.</span></li>
    </ul>
    <p class="src">Source: <a href="../vpp/PROPOSAL_v1.1.md">Ian's proposal</a>; CAISO tariff §4.17.3(g); PG&amp;E net billing export rates, the CPUC <a href="https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/energy-division/documents/demand-side-management/2026-acc-models/2026-acc-documentation-v1b.pdf">Avoided Cost Calculator documentation</a> and NYISO rules, in <a href="../vpp/SOURCES_CHECK.md">source notes</a>; the cycling bound in <a href="../vpp/SPEC.md">the spec change log</a>.</p>
@@ -315,8 +315,8 @@ footer p{max-width:90ch}
 <section class="band">
  <div class="wrap">
   <span class="tag">The answer</span>
-  <h2 style="max-width:22ch">AI made building and checking cheap. Judgment stayed human.</h2>
-  <p class="lead" style="max-width:44ch">Two models, two agents and exact reruns in four days. Knowing what the model leaves out, and deciding what the numbers can claim, still took people.</p>
+  <h2 style="max-width:24ch">Two models agree, and we can show which checks changed the answer.</h2>
+  <p class="lead" style="max-width:46ch">We built two implementations, ran two AI agents and reran everything exactly in four days. We did not measure time or money saved. What the record shows is where people mattered: knowing what the model leaves out, and deciding what the numbers can claim.</p>
   <nav class="links" aria-label="Project files">
    <a href="../final-paper/"><b>The paper</b><span>The full write-up, every number sourced</span></a>
    <a href="../report/"><b>The process report</b><span>Timeline, decisions, mistakes caught</span></a>
