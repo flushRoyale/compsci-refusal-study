@@ -2619,16 +2619,16 @@
         "other": 0
       },
       "2026-12-14": {
-        "Jhon": 22,
+        "Jhon": 23,
         "Ian": 8,
-        "Claude Code": 31,
+        "Claude Code": 33,
         "Codex": 14,
         "ChatGPT": 0,
         "other": 0
       }
     },
-    "total_rows": 152,
-    "mistake_count": 25,
+    "total_rows": 154,
+    "mistake_count": 26,
     "mistakes": [
       {
         "id": "L19",
@@ -2741,6 +2741,11 @@
         "step": "Critique fixes applied (Jhon: all except point 6, the limits wording, kept as is): closing line no longer claims AI made research cheaper (time and money…"
       },
       {
+        "id": "L133",
+        "date": "2026-12-14",
+        "step": "Claude-critique fixes: step count pattern fixed (Codex rows with notes like '[Codex log C7; ...]' were counted twice); results headline states its condition;…"
+      },
+      {
         "id": "C15",
         "date": "2026-12-14",
         "step": "Write and verify the Dec 14 final paper draft"
@@ -2764,8 +2769,8 @@
       "time_source": "file created"
     },
     "last_part2": {
-      "timestamp": "2026-12-14T15:55:00",
-      "id": "L131",
+      "timestamp": "2026-12-14T16:07:00",
+      "id": "L133",
       "time_source": "Mac clock (PST)"
     }
   },
@@ -2774,7 +2779,7 @@
     "python_result_folders": 11,
     "r_test_files": 5,
     "python_test_functions": 27,
-    "commit": "92371e4"
+    "commit": "e6b2f2a"
   },
   "sources": {
     "headline": [

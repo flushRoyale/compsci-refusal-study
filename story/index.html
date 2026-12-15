@@ -185,8 +185,8 @@ footer p{max-width:90ch}
 <section class="band">
  <div class="wrap split">
   <div>
-   <h2>On an average day, power is cheap at midday and dear in the evening.</h2>
-   <p>That daily gap is what a battery earns from: charge on cheap solar hours, sell in the evening peak. San Francisco is the main market and New York the comparison. Household demand and solar are simulated, and labelled as such.</p>
+   <h2>On an average day, power is dearest in the evening: San Francisco is cheapest at midday, New York overnight.</h2>
+   <p>That daily gap is what a battery earns from: charge in the cheap hours (in San Francisco, the solar hours), sell in the evening peak. San Francisco is the main market and New York the comparison. Household demand and solar are simulated, and labelled as such.</p>
    <p class="src">Average day-ahead price by local hour, five months pooled. Same sources as above.</p>
   </div>
   <div class="chart" id="cPrice" aria-label="Line chart of the average wholesale price by hour of day in San Francisco and New York"></div>
@@ -197,7 +197,7 @@ footer p{max-width:90ch}
  <div class="wrap split">
   <div>
    <span class="tag">The results</span>
-   <h2>Pooling is worth about $125 a year per home in San Francisco, and $306 in New York.</h2>
+   <h2>When a home earns nothing for its exports on its own, pooling is worth about $125 a year in San Francisco and $306 in New York.</h2>
    <p>That is when a home earns nothing for its exports on its own. If it can already sell at half the wholesale price, the gain shrinks. If it can sell at the full price, the gain disappears. New York is a price comparison: its 10 kW-per-device rule would keep these 5 kW batteries out.</p>
    <p class="src">Value of joining the VPP per home per year: the cost of S3 minus the cost of S4, mean of the five months scaled to a year. Wholesale value with simulated homes, not a bill. Source: <a href="../vpp/results/R/">R runs on the shared households</a>.</p>
   </div>
@@ -241,7 +241,7 @@ footer p{max-width:90ch}
   <div>
    <span class="tag">The next question: who gets the value?</span>
    <h2>A $500 sign-up bonus hands homes 40% of the value in San Francisco and 16% in New York.</h2>
-   <p>Real VPPs pay homes in two ways. In the first, the aggregator pays a home once, here $500 like one real program, then sells the fleet's power for ten years and keeps the rest. The home gets a sure payment; the aggregator takes the price risk. Ten years of value is the most an aggregator could pay and still break even.</p>
+   <p>Real VPPs pay homes in two ways. In the first, the aggregator pays a home once, here $500 like one real program, then sells the fleet's power for ten years and keeps the rest. The home gets a sure payment; the aggregator takes the price risk. Ten years of value, before program costs, is the most an aggregator could pay and still break even.</p>
    <p>Even if every month were as weak as the weakest we saw, ten years would still cover the $500 when homes earn nothing for exports on their own: <span id="worstTxt">$787 in San Francisco and $1,126 in New York</span>, and still more than $500 at a 7% discount rate. If homes could already sell at half the wholesale price, discounting erases that cushion in San Francisco.</p>
    <div class="figs">
     <div class="fig s"><b>4.0 years</b><span>for the aggregator to earn back the $500 in San Francisco</span></div>
@@ -296,7 +296,7 @@ footer p{max-width:90ch}
  <div class="wrap split top">
   <div>
    <h2>People caught the errors that would have changed the answer.</h2>
-   <p>The AI tools did most of the mechanical work: data cleaning, two model builds, tests, reruns, pages and drafts. Every mistake we caught is logged with who caught it. The biggest one came from knowing the field, not from a test.</p>
+   <p>The AI tools did most of the mechanical work: data cleaning, two model builds, tests, reruns, pages and drafts. Every mistake we caught is logged with who caught it. Most were caught by the AI tools themselves; the two that changed the answer were caught by Ian, from knowing the field, not from a test.</p>
    <div class="figs" id="figsLog"></div>
   </div>
   <div>

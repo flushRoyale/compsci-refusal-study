@@ -19,7 +19,7 @@ pa = json.loads((ROOT / "vpp/analysis/program_a/program_a_summary.json").read_te
 
 main = list(csv.DictReader(open(ROOT / "report/process_log.csv", newline="")))
 codex = list(csv.DictReader(open(ROOT / "report/process_log_codex.csv", newline="")))
-merged = {m for r in main for m in re.findall(r"\[Codex log (C\d+)\]", r.get("notes") or "")}
+merged = {m for r in main for m in re.findall(r"\[Codex log (C\d+)[\];]", r.get("notes") or "")}
 rows = main + [r for r in codex if r["id"] not in merged]
 
 per_day = Counter(r["date"] for r in rows if r["date"].startswith("2026-12-"))
