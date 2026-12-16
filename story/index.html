@@ -146,6 +146,7 @@ footer p{max-width:90ch}
   </div>
   <div>
    <p class="lead" style="max-width:34ch">How does AI change the cost of producing reliable economic research, and what human skill is still needed?</p>
+   <p>The idea follows our professor's example of an LLM workflow that reproduces and extends published economics research (Schwartz, Andrews and Shapiro, 2026): here, two students and their AI tools build and check one study from scratch, and log what it took.</p>
    <p>We started on a different study: how a standard local language model and an "abliterated" copy with its refusals removed compare on safe questions and on benign coding tasks. We built the setup, the rules and one pilot. Then, four days before the talk, we asked a bigger question and pointed the AI tools at a real piece of economics instead, keeping a log of every step, time, mistake and decision along the way.</p>
   </div>
  </div>
@@ -321,8 +322,13 @@ footer p{max-width:90ch}
 <section class="band">
  <div class="wrap">
   <span class="tag">The answer</span>
-  <h2 style="max-width:24ch">Two models agree, and we can show which checks changed the answer.</h2>
-  <p class="lead" style="max-width:46ch">We built two implementations, ran two AI agents and reran everything exactly in four days. We did not measure time or money saved. What the record shows is where people mattered: knowing what the model leaves out, and deciding what the numbers can claim.</p>
+  <h2 style="max-width:26ch">Can AI help two students produce research you can trust? For building and checking it, yes. For knowing what is missing, it still took a person.</h2>
+  <div class="figs" style="margin:26px 0 22px">
+   <div class="fig s"><b>Dec 11–14</b><span>from the pivot to two models that agree</span></div>
+   <div class="fig g"><b>110 / 110</b><span>total costs that agree between the two models, built apart</span></div>
+   <div class="fig s"><b>2</b><span>errors that would have changed our answer, both caught by a person, not a test</span></div>
+  </div>
+  <p class="lead" style="max-width:48ch;color:var(--ink)">Did AI change the cost of doing this research? In our favour. In four days of finals week, two students changed direction in one evening and then produced two full models (about 2,200 lines of code and 800 lines of tests), 100 model runs and six web pages, with 120 logged steps. We did not run a version without AI, so how much it saved is our own estimate, not a measurement: weeks of work, not days. What AI did not do was notice that California already pays homes for exports, or decide what our numbers can and cannot claim.</p>
   <nav class="links" aria-label="Project files">
    <a href="../final-paper/"><b>The paper</b><span>The full write-up, every number sourced</span></a>
    <a href="../report/"><b>The process report</b><span>Timeline, decisions, mistakes caught</span></a>
